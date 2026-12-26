@@ -48,7 +48,9 @@ test("las 26 paginas (21 apps + Hub/Inicio/Acceso/Citas/Diagnostico) tienen CSP 
     const conn = getDirective(csp, "connect-src");
     assert.ok(!/(?:^|\s)https:(?:\s|$)/.test(conn), `${rel} conserva connect-src https: abierto (${conn})`);
     assert.equal(getDirective(csp, "object-src"), "'none'", `${rel} debe tener object-src 'none'`);
-    assert.equal(getDirective(csp, "frame-src"), "'none'", `${rel} debe tener frame-src 'none'`);
+    // El Recetario es la página principal: abre las otras apps adentro, y solo las de este mismo sitio (v1.68)
+    const marcos = rel === "apps/receta/index.html" ? "'self'" : "'none'";
+    assert.equal(getDirective(csp, "frame-src"), marcos, `${rel} debe tener frame-src ${marcos}`);
   }
 });
 

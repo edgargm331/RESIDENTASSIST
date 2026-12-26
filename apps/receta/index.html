@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="robots" content="noindex, nofollow, noarchive" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://residentassist-cloud.edgargm331.workers.dev https://*.residentassist.app http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://residentassist-cloud.edgargm331.workers.dev https://*.residentassist.app http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'self'" />
   <meta name="theme-color" content="#0b0b0c" id="meta-theme-color" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -15,6 +15,16 @@
   <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png" />
   <title>Recetario — Resident Assist</title>
   <script>
+    /* v1.68 · Dentro de la página principal, una app que «regresa al Recetario» solo avisa: no se abre otro Recetario adentro */
+    (function () {
+      try {
+        if (window.parent !== window && window.parent.RAPrincipal && window.parent.RAPrincipal.recibe(location.hash, window)) { window.stop(); return; }
+      } catch (_) {}
+      try {
+        var a = localStorage.getItem("ra_v1_principal");
+        if (a === "1" || (a !== "0" && !localStorage.getItem("ra_v1_receta_boveda"))) document.documentElement.dataset.pr = "espera";
+      } catch (_) {}
+    })();
     (function () {
       try {
         var t = localStorage.getItem("ra_v1_theme");
@@ -600,6 +610,7 @@
     }
   </style>
   <link rel="stylesheet" href="../../core/ra-ds-1.0.css" />
+  <link rel="stylesheet" href="./principal.css?v=1.68" />
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" class="hidden" aria-hidden="true">
@@ -626,7 +637,7 @@
       <div class="brand-left">
         <a href="../../" class="back-hub" aria-label="Volver al Hub de Resident Assist"><svg class="ic"><use href="#i-back"/></svg></a>
         <div class="brand-title">
-          <h1>Recetario <span class="spec-pill">v1.67</span></h1>
+          <h1>Recetario <span class="spec-pill">v1.68</span></h1>
           <span class="brand-sub" id="hdr-med-sub">Offline · Sesión cifrada · Sin IA</span>
         </div>
       </div>
@@ -791,8 +802,8 @@
           </div>
           <p class="muted">Solo respalda las claves del Recetario (`ra_v1_receta_*`) en sobre cifrado `a-v2` (PBKDF2 600,000 iter). Nunca incluye llaves externas, IA, tu PIN ni Face ID.</p>
           <div class="grid-2">
-            <input type="password" id="bk-pass" placeholder="Contraseña respaldo (>=8)" />
-            <input type="password" id="bk-pass2" placeholder="Repetir contraseña" />
+            <input type="password" id="bk-pass" aria-label="Contraseña del respaldo, de 8 caracteres o más" placeholder="Contraseña respaldo (>=8)" />
+            <input type="password" id="bk-pass2" aria-label="Repite la contraseña del respaldo" placeholder="Repetir contraseña" />
           </div>
           <div class="btn-duo">
             <button type="button" class="btn btn-secondary" id="btn-bk-crear">Exportar respaldo</button>
@@ -869,7 +880,7 @@
             <h3>Lista cifrada</h3>
             <span class="badge" id="px-count-badge">0</span>
           </div>
-          <input type="text" id="px-search" placeholder="Buscar por nombre o apellido..." />
+          <input type="text" id="px-search" aria-label="Buscar paciente por nombre o apellido" placeholder="Buscar por nombre o apellido..." />
           <div id="px-list" style="display:flex;flex-direction:column;gap:8px"></div>
         </div>
       </div>
@@ -887,7 +898,7 @@
             <span class="badge" id="rx-tpl-count">0</span>
           </div>
           <div class="grid-2">
-            <input type="text" id="rx-tpl-q" placeholder="Buscar padecimiento, especialidad o fármaco..." autocomplete="off" />
+            <input type="text" id="rx-tpl-q" aria-label="Buscar plantilla por padecimiento, especialidad o fármaco" placeholder="Buscar padecimiento, especialidad o fármaco..." autocomplete="off" />
             <select id="rx-tpl-esp" aria-label="Filtrar por especialidad"><option value="todas">Todas las especialidades</option></select>
           </div>
           <div class="pill-wrap" id="rx-tpl-kind">
@@ -923,8 +934,8 @@
             <span class="badge" id="rx-cat-count">403</span>
           </div>
           <div class="grid-2">
-            <input type="text" id="rx-cat-q" placeholder="Buscar fármaco o padecimiento (ej. amoxicilina, faringitis)..." />
-            <select id="rx-cat-cap">
+            <input type="text" id="rx-cat-q" aria-label="Buscar medicamento o padecimiento en el catálogo" placeholder="Buscar fármaco o padecimiento (ej. amoxicilina, faringitis)..." />
+            <select id="rx-cat-cap" aria-label="Capítulo del catálogo">
               <option value="">Todos los capítulos</option>
               <option value="Dolor, inflamación e infecciones">01 · Dolor e infecciones</option>
               <option value="Cardiometabólico, hematología y electrolitos">02 · Cardiometabólico / Hema</option>
@@ -1019,7 +1030,7 @@
             <button type="button" class="pill" data-kind="referencias">Referencias</button>
           </div>
           <p class="muted" id="hist-hint">Una receta emitida no se modifica: solo puedes generar su PDF, duplicarla o anularla.</p>
-          <input type="text" id="hist-search" placeholder="Filtrar por folio, paciente o diagnóstico..." />
+          <input type="text" id="hist-search" aria-label="Buscar en tus documentos por folio, paciente o diagnóstico" placeholder="Filtrar por folio, paciente o diagnóstico..." />
           <div id="hist-list" style="display:flex;flex-direction:column;gap:8px"></div>
         </div>
       </div>
@@ -1139,8 +1150,8 @@
 
       <div class="card">
         <div class="sec-head">
-          <h3>Autodiagnóstico determinístico (175 pruebas)</h3>
-          <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg> Ejecutar pruebas (175)</button>
+          <h3>Autodiagnóstico determinístico (183 pruebas)</h3>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg> Ejecutar pruebas (183)</button>
         </div>
         <div id="selftest-output"></div>
       </div>
@@ -1400,6 +1411,7 @@
       <div id="rec-show-mode" class="hidden" style="display:flex;flex-direction:column;gap:10px">
         <p class="muted">Guárdalo impreso o en papel en un lugar seguro. Es la única forma de recuperar tus datos si olvidas tu PIN y no tienes frase.</p>
         <div class="code-box" id="rec-code-display"></div>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-rec-copy">Copiar código</button>
         <div><label class="mini-label" for="rec-confirm-4">Para confirmar que lo anotaste, escribe los últimos 4 caracteres</label><input type="text" id="rec-confirm-4" maxlength="4" autocomplete="off" autocapitalize="characters" placeholder="XXXX" /></div>
         <button type="button" class="btn btn-primary" id="btn-rec-ack">Ya lo anoté</button>
       </div>
@@ -1488,7 +1500,7 @@
       </div>
       <div id="est-catalog" style="display:flex;flex-direction:column;gap:10px"></div>
       <div class="grid-2" style="grid-template-columns:minmax(0,1fr) auto">
-        <input type="text" id="est-free" placeholder="Otro estudio (texto libre)" />
+        <input type="text" id="est-free" aria-label="Otro estudio" placeholder="Otro estudio (texto libre)" />
         <button type="button" class="btn btn-secondary btn-sm" id="btn-est-free-add"><svg class="ic"><use href="#i-plus"/></svg> Agregar</button>
       </div>
       <div class="sec-head"><h3>Estudios solicitados</h3><span class="badge" id="est-count">0</span></div>
@@ -1617,7 +1629,7 @@
             <div><label class="mini-label" for="caja-metodo">Forma de pago</label><select id="caja-metodo"><option value="efectivo">Efectivo</option><option value="tarjeta">Tarjeta</option><option value="transferencia">Transferencia</option></select></div>
             <div><label class="mini-label" for="caja-px">Paciente (opcional)</label><select id="caja-px"></select></div>
           </div>
-          <input type="text" id="caja-nota" maxlength="80" placeholder="Detalle (opcional, sin diagnósticos)" />
+          <input type="text" id="caja-nota" aria-label="Detalle del cobro, opcional" maxlength="80" placeholder="Detalle (opcional, sin diagnósticos)" />
           <button type="button" class="btn btn-primary" id="btn-caja-guardar">Guardar cobro</button>
         </div>
       </details>
@@ -2012,8 +2024,9 @@
   <script src="../../core/ra-cloud-1.0.js"></script>
   <script src="../../core/ra-fhir-r4-1.0.js"></script>
   <script src="../../core/ra-qr-1.0.js"></script>
-  <script src="./catalogo.js?v=1.67"></script>
-  <script src="./plantillas.js?v=1.67"></script>
+  <script src="./catalogo.js?v=1.68"></script>
+  <script src="./plantillas.js?v=1.68"></script>
+  <script src="./principal.js?v=1.68"></script>
   <!-- v1.62: ../../core/ra-cie10-1.0.js y ./jspdf.umd.min.js se cargan bajo demanda (cargarCie10 / cargarJsPdf) -->
   <script>
     (function () {
@@ -2290,7 +2303,7 @@
       }
 
       function vaultKeyList() {
-        return [RK("boveda"), RK("pacientes"), RK("recetas"), RK("firma"), RK("imgs"), RK("estudios"), RK("referencias"), RK("agenda"), RK("plantillas"), RK("notas"), RK("hc"), RK("consent"), RK("resultados"), RK("caja")];
+        return [RK("boveda"), RK("pacientes"), RK("recetas"), RK("firma"), RK("imgs"), RK("estudios"), RK("referencias"), RK("agenda"), RK("plantillas"), RK("notas"), RK("hc"), RK("consent"), RK("resultados"), RK("caja"), RK("consulta")];
       }
 
       function aadFor(section, vId) {
@@ -2659,6 +2672,7 @@
           snap.forEach(([k, v]) => { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (_) {} });
           throw err;
         }
+        try { localStorage.removeItem(RK("consulta")); } catch (_) {} /* v1.68 · lo que otra cuenta dejó a medias no se abre con la llave nueva */
         vaultDek = dek;
         vaultId = vId;
         statePacientes = [];
@@ -2758,6 +2772,7 @@
       }
 
       function lockVault(reason) {
+        if (window.RAPrincipal) window.RAPrincipal.antesDeBloquear(reason); /* v1.68 · guarda cifrado lo que estabas escribiendo */
         credCtxClear();
         closePinSheet(true);
         unlockFrase = false;
@@ -2854,6 +2869,7 @@
           lactancia: !!r.lactancia,
           anafilaxiaBL: !!r.anafilaxiaBL,
           avisoPrivacidadFecha: r.avisoPrivacidadFecha || "",
+          ...(r.practica ? { practica: true } : {}), /* v1.68 · caso ficticio para practicar */
           creado: r.creado || new Date().toISOString(),
           actualizado: new Date().toISOString()
         };
@@ -3579,6 +3595,19 @@
         return { nextFolio: next, items: [rec].concat(state.items).slice(0, MAX_RECETAS) };
       }
 
+      /* v1.68 · ¿Es un caso de práctica? Lo que ya existe conserva su marca; lo nuevo la lleva solo en el perfil de estudiante */
+      function pxPractica(id) {
+        const px = id ? statePacientes.find((p) => p.id === id) : null;
+        return px ? !!px.practica : !!(window.RAPrincipal && window.RAPrincipal.estudiante());
+      }
+      const sinCedula = (faltan, practica) => (practica ? faltan.filter((x) => !/^Cédula/.test(x)) : faltan);
+      function pdfPractica(ctx) {
+        const { doc, L } = ctx;
+        pdfEnsure(ctx, 24);
+        doc.setFont("helvetica", "bold"); doc.setFontSize(11); doc.setTextColor(170, 30, 30);
+        doc.text(pdfSafe("CASO DE PRÁCTICA. PACIENTE FICTICIO, SIN VALIDEZ CLÍNICA"), L, ctx.y);
+        ctx.y += 18;
+      }
       function docPacienteCopy(px) {
         return {
           id: px.id,
@@ -3981,6 +4010,7 @@
         const ctx = pdfDocBegin(rec, title, membreteId, imgs, pdfFormatoDocs(formato));
         const { doc, L, R } = ctx;
         pdfPatientBlock(ctx);
+        if (rec.practica) pdfPractica(ctx); /* v1.68 · Expediente de práctica (estudiantes) */
         if (rec.estado === "anulada") {
           pdfEnsure(ctx, 24);
           doc.setFont("helvetica", "bold"); doc.setFontSize(11); doc.setTextColor(170, 30, 30);
@@ -4159,6 +4189,7 @@
         };
         const ctx = pdfDocBegin(pseudoRec, "HISTORIA CLÍNICA NOM-004-SSA3-2012", membreteId, imgs);
         pdfPatientBlock(ctx);
+        if (px && px.practica) pdfPractica(ctx); /* v1.68 */
         const ext = (hcDoc.extensiones && hcDoc.extensiones.contacto) || {};
         const extTxt = [
           (hcDoc.identificacion && hcDoc.identificacion.fnac) || ext.fechaNac ? "Fecha nac.: " + ((hcDoc.identificacion && hcDoc.identificacion.fnac) || ext.fechaNac) : "",
@@ -4691,7 +4722,7 @@
           const sgShort = [sg.ta ? "TA " + sg.ta : "", sg.imc ? "IMC " + sg.imc : ""].filter(Boolean).join(" · ");
           out.push({
             tipoEv: "nota", ts: evTsFrom(n, n.fecha, n.hora), fecha: n.fecha || "", hora: n.hora || "",
-            folio: n.folio, titulo: (n.tipo || "Nota clínica") + (n.diagnostico ? " · " + n.diagnostico + (n.cie10 ? " (" + n.cie10 + ")" : "") : ""),
+            folio: n.folio, titulo: (n.practica ? "Práctica · " : "") + (n.tipo || "Nota clínica") + (n.diagnostico ? " · " + n.diagnostico + (n.cie10 ? " (" + n.cie10 + ")" : "") : ""),
             resumen: [sgShort, n.motivo || n.subjetivo || n.plan].filter(Boolean).join(" — "),
             estado: n.estado || "emitida", adendas: Array.isArray(n.adendas) ? n.adendas.length : 0, raw: n
           });
@@ -4809,6 +4840,7 @@
         if ($("modal-expediente") && $("modal-expediente").classList.contains("open")) renderExpediente();
         if (vaultDek) renderCajaCard(); /* v1.38 · Caja de hoy */
         renderInboxUi();
+        if (window.RAPrincipal) window.RAPrincipal.pinta(); /* v1.68 */
       }
 
       /* v1.15 · Tarjeta «Iniciar sesión»: PIN primero; frase o código solo si se pide o si no hay PIN */
@@ -4872,6 +4904,14 @@
       $("btn-lock-now").addEventListener("click", () => { if (vaultDek) { lockVault("Sesión cerrada manualmente"); showToast("Sesión cerrada."); } else setTab("inicio"); });
       $("btn-vault-lock-dash").addEventListener("click", () => { lockVault("Sesión cerrada manualmente"); showToast("Sesión cerrada."); });
 
+      function mostrarCodigoNuevo(code) {
+        pedirPersistencia();
+        $("rec-code-display").textContent = code;
+        $("rec-confirm-4").value = "";
+        $("rec-show-mode").classList.remove("hidden");
+        $("rec-use-mode").classList.add("hidden");
+        $("modal-recovery").classList.add("open");
+      }
       $("btn-create-frase-toggle").addEventListener("click", () => $("create-frase-wrap").classList.toggle("hidden"));
       $("btn-vault-create").addEventListener("click", async () => {
         const pin = $("v-create-pin").value, pin2 = $("v-create-pin2").value;
@@ -4882,13 +4922,8 @@
         if (p1 !== p2) { showToast("Las frases no coinciden."); return; }
         try {
           const code = await createVault(p1, { pin });
-          pedirPersistencia();
           ["v-create-pin", "v-create-pin2", "v-create-pass", "v-create-pass2"].forEach((id) => { $(id).value = ""; });
-          $("rec-code-display").textContent = code;
-          $("rec-confirm-4").value = "";
-          $("rec-show-mode").classList.remove("hidden");
-          $("rec-use-mode").classList.add("hidden");
-          $("modal-recovery").classList.add("open");
+          mostrarCodigoNuevo(code);
         } catch (e) { showToast(e.message || "Error al crear la cuenta"); }
       });
 
@@ -4949,6 +4984,12 @@
       }
       $("btn-rec-close").addEventListener("click", recTryClose);
       $("btn-rec-ack").addEventListener("click", recTryClose);
+      $("btn-rec-copy").addEventListener("click", async () => {
+        const cod = ($("rec-code-display").textContent || "").trim();
+        if (!cod) return;
+        try { await navigator.clipboard.writeText(cod); showToast("Código copiado. Guárdalo en un lugar seguro."); }
+        catch (_) { showToast("Anótalo en papel o en un lugar seguro."); }
+      });
       $("btn-rec-recover").addEventListener("click", async () => {
         const pin = $("rec-new-pin").value;
         const bad = pinFormatoError(pin);
@@ -5117,7 +5158,8 @@
           tfg: $("px-tfg").value, hepatopatia: $("px-hepato").checked,
           embarazo: $("px-embarazo").checked, lactancia: $("px-lactancia").checked, anafilaxiaBL: $("px-anafilaxia-bl").checked,
           alergiasClases, alergiasTexto: $("px-alergia-txt").value,
-          avisoPrivacidadFecha: $("px-aviso-ok").checked ? fechaLocalStr() : ""
+          avisoPrivacidadFecha: $("px-aviso-ok").checked ? fechaLocalStr() : "",
+          practica: pxPractica($("px-id").value) /* v1.68 */
         });
         const nextList = statePacientes.some((p) => p.id === rec.id)
           ? statePacientes.map((p) => p.id === rec.id ? rec : p)
@@ -5155,7 +5197,7 @@
               <button type="button" class="btn btn-secondary btn-sm js-px-est">Estudios</button>
               <button type="button" class="btn btn-secondary btn-sm js-px-ref">Referencia</button>
               <button type="button" class="btn btn-secondary btn-sm js-px-cita"><svg class="ic"><use href="#i-cal"/></svg> Citas</button>
-              <button type="button" class="btn btn-danger btn-sm js-px-del"><svg class="ic"><use href="#i-trash"/></svg></button>
+              <button type="button" class="btn btn-danger btn-sm js-px-del" aria-label="Borrar paciente"><svg class="ic"><use href="#i-trash"/></svg></button>
             </div>`;
           el.querySelector(".js-px-exp").onclick = () => openExpediente(p.id);
           el.querySelector(".js-px-use").onclick = () => { activePxId = p.id; renderAll(); setTab("receta"); };
@@ -5917,7 +5959,7 @@
           el.className = "list-item";
           const falta = itemIncompleto(it);
           const nz = (v) => (Number(v) > 0 ? v : "—");
-          el.innerHTML = `<div class="sec-head"><strong>${idx + 1}. ${esc(it.gen || "Medicamento")} — ${esc(it.pres || "sin presentación")}</strong><button type="button" class="btn btn-danger btn-sm js-del"><svg class="ic"><use href="#i-trash"/></svg></button></div>
+          el.innerHTML = `<div class="sec-head"><strong>${idx + 1}. ${esc(it.gen || "Medicamento")} — ${esc(it.pres || "sin presentación")}</strong><button type="button" class="btn btn-danger btn-sm js-del" aria-label="Quitar ${esc(it.gen || "medicamento")}"><svg class="ic"><use href="#i-trash"/></svg></button></div>
             <div class="muted">${esc(it.dosis || "—")} · Vía ${esc(it.via || "—")} · c/${esc(nz(it.freqH))} h x ${esc(nz(it.dias))} días · Surtir ${esc(nz(it.cant))}${Number(it.cant) > 0 && rxUnidad(it) ? " " + esc(rxUnidad(it)) : ""}${Number(it.cant) > 0 ? " (" + esc(numeroEnLetras(it.cant)) + ")" : ""}${it.libre ? " · Sin verificación de alertas" : ""}</div>${falta ? '<div class="btn-row"><span class="badge warn">Por completar</span><button type="button" class="btn btn-secondary btn-sm js-comp">Completar</button></div>' : ""}${falta && it.sigOrigen ? `<div class="muted">Texto de la app de origen: «${esc(it.sigOrigen)}»</div>` : ""}`;
           el.querySelector(".js-del").onclick = () => { rxDraftItems.splice(idx, 1); renderRxItems(); };
           const bComp = el.querySelector(".js-comp");
@@ -6207,7 +6249,7 @@
           const el = document.createElement("div");
           el.className = "list-item";
           el.innerHTML = `<div class="sec-head"><strong>${idx + 1}. ${esc(e.nombre)}</strong><button type="button" class="btn btn-danger btn-sm js-del" aria-label="Quitar"><svg class="ic"><use href="#i-trash"/></svg></button></div>
-            <input type="text" maxlength="120" placeholder="Nota corta (opcional)" value="${esc(e.nota || "")}" />`;
+            <input type="text" maxlength="120" aria-label="Nota corta de ${esc(e.nombre)}" placeholder="Nota corta (opcional)" value="${esc(e.nota || "")}" />`;
           el.querySelector("input").addEventListener("input", (ev) => { e.nota = ev.target.value; });
           el.querySelector(".js-del").onclick = () => { estDraft.splice(idx, 1); renderEstSelected(); };
           host.appendChild(el);
@@ -6679,7 +6721,7 @@
           Object.keys(ATENDER_APPS).forEach((k) => { const o = document.createElement("option"); o.value = k; o.textContent = ATENDER_APPS[k]; sel.appendChild(o); });
           sel.value = atenderAppPreferida();
         }
-        btn.textContent = "Atender en " + (ATENDER_APPS[sel.value] || "MG");
+        btn.textContent = window.RAPrincipal && window.RAPrincipal.activa() ? (window.RAPrincipal.estudiante() ? "Practicar" : "Atender") : "Atender en " + (ATENDER_APPS[sel.value] || "MG");
       }
       function buildAtenderPayload(px, destino, ahoraMs) {
         if (!px || !px.id || !Object.prototype.hasOwnProperty.call(ATENDER_APPS, destino)) return null;
@@ -6707,6 +6749,7 @@
         };
       }
       $("btn-exp-atender").addEventListener("click", () => {
+        if (window.RAPrincipal && window.RAPrincipal.activa()) { window.RAPrincipal.atender(expPxId); return; } /* v1.68 · sin salir de la página */
         const px = statePacientes.find((p) => p.id === expPxId) || null;
         const destino = $("exp-atender-app") && $("exp-atender-app").value ? $("exp-atender-app").value : "mg"; /* v1.49 */
         const b = buildAtenderPayload(px, destino);
@@ -6805,11 +6848,12 @@
         const px = statePacientes.find((p) => p.id === $("nota-px").value);
         const m = readMedico();
         const v = (id) => $(id).value.trim();
-        const missing = validateNota({
+        const practica = !!(px && px.practica); /* v1.68 */
+        const missing = sinCedula(validateNota({
           pacienteNombre: px ? (px.nombres + " " + px.apellidos).trim() : "",
           subjetivo: v("nota-subj"), exploracion: v("nota-expl"),
           diagnostico: v("nota-diag"), plan: v("nota-plan")
-        }, m);
+        }, m), practica);
         if (missing.length) { showToast("Falta: " + missing.join(", ")); return; }
         const rec = buildNotaRecord({
           folioNum: stateNotas.nextFolio, px, medico: m, tipo: $("nota-tipo").value,
@@ -6817,6 +6861,7 @@
           signos: { ta: v("nota-ta"), fc: v("nota-fc"), fr: v("nota-fr"), temp: v("nota-temp"), sat: v("nota-sat"), glu: v("nota-glu"), peso: v("nota-peso"), talla: v("nota-talla") },
           diagnostico: v("nota-diag"), cie10: v("nota-cie10"), plan: v("nota-plan"), pronostico: v("nota-pron")
         });
+        if (practica) rec.practica = true;
         try {
           const doc = buildNotaPdfDoc(rec, stateFirma, readMembrete(), stateImgs);
           await saveAndEmitDoc("notas", rec);
@@ -6837,6 +6882,7 @@
           }
           renderAll();
           showToast(`Nota ${rec.folio} emitida y guardada cifrada.`);
+          if (window.RAPrincipal) window.RAPrincipal.notaEmitida(px.id, goReceta); /* v1.68 */
           if (sigueReceta) setTimeout(openImportSheet, 0);
           else if (notaVolverCtx && !goReceta) hcEncadenar(notaVolverCtx.app, px.id); /* v1.57 · fase D */
         } catch (e) { showToast(e.message || "Error al emitir la nota."); }
@@ -8376,7 +8422,7 @@
         $("modal-cita-acc").classList.remove("open");
         $("modal-agenda").classList.remove("open");
         renderAll();
-        openNota(null, px.id);
+        if (!(window.RAPrincipal && window.RAPrincipal.activa() && window.RAPrincipal.atender(px.id))) openNota(null, px.id); /* v1.68 */
         showToast("Consulta de " + ((px.identificacion && px.identificacion.iniciales) || px.nombres) + ": cita marcada como atendida.");
       });
       $("btn-ca-cobrar").addEventListener("click", () => {
@@ -8598,6 +8644,13 @@
         return !(it && it.gen && it.pres && it.via && it.dosis && Number(it.freqH) > 0 && Number(it.dias) > 0 && Number(it.cant) > 0);
       }
       function recetaVersionOk(r) { return !!r && (r.version === "1.0.0" || r.version === "1.1.0"); }
+      /* v1.68 · con la página principal, «Volver a MG» la abre aquí mismo; sin ella, como siempre */
+      function volverA(app) {
+        const url = volverUrl(app);
+        if (!url) return;
+        if (window.RAPrincipal && window.RAPrincipal.abrir(app)) { volverCtx = null; notaVolverCtx = null; renderInboxUi(); return; }
+        window.location.assign(url);
+      }
       function volverUrl(id) { return typeof id === "string" && Object.prototype.hasOwnProperty.call(NOTA_APPS, id) ? "../" + id + "/" : null; }
 
       function validateBorrador(input, nowMs) {
@@ -9332,8 +9385,8 @@
         const g = (id) => $(id);
         if (g("btn-origen-revisar")) g("btn-origen-revisar").onclick = openImportSheet;
         if (g("btn-origen-quitar")) g("btn-origen-quitar").onclick = () => { rxImportCtx = null; renderRxItems(); renderInboxUi(); showToast("Se quitaron los datos del borrador de las alertas."); };
-        if (g("btn-origen-volver")) g("btn-origen-volver").onclick = () => { const url = volverUrl(volverCtx && volverCtx.app); if (url) window.location.assign(url); };
-        if (g("btn-nota-rx-volver")) g("btn-nota-rx-volver").onclick = () => { const url = volverUrl(notaVolverCtx && notaVolverCtx.app); if (url) window.location.assign(url); };
+        if (g("btn-origen-volver")) g("btn-origen-volver").onclick = () => volverA(volverCtx && volverCtx.app);
+        if (g("btn-nota-rx-volver")) g("btn-nota-rx-volver").onclick = () => volverA(notaVolverCtx && notaVolverCtx.app);
         if (g("btn-origen-actualizar")) g("btn-origen-actualizar").onclick = () => {
           const px = statePacientes.find((p) => p.id === activePxId);
           if (!px || !rxImportCtx) return;
@@ -9375,7 +9428,7 @@
           open.className = "card";
           open.innerHTML = `<div class="alert ok" style="margin:0">Nota clínica integrada desde <strong>${esc(nApp)}</strong>.</div>` +
             `<div class="btn-row"><button type="button" class="btn btn-primary btn-sm" id="btn-nota-volver"><svg class="ic"><use href="#i-back"/></svg> Volver a ${esc(nApp)}</button><button type="button" class="btn btn-secondary btn-sm" id="btn-nota-volver-cerrar">Ocultar</button></div>`;
-          $("btn-nota-volver").onclick = () => { const url = volverUrl(notaVolverCtx && notaVolverCtx.app); if (url) window.location.assign(url); };
+          $("btn-nota-volver").onclick = () => volverA(notaVolverCtx && notaVolverCtx.app);
           $("btn-nota-volver-cerrar").onclick = () => { notaVolverCtx = null; renderInboxUi(); };
         }
         if (notaHashPending && rdn.ok && unlocked) { notaHashPending = false; openNotaImportSheet(rdn.b); }
@@ -9457,8 +9510,9 @@
       }
       async function selfTestGuard(fn) {
         const mem = memSnapshot(), ls = lsSnapshotRa();
+        if (window.RAPrincipal) window.RAPrincipal.pausa(true); /* v1.68 · las pruebas abren y cierran cuentas de mentira */
         try { return await fn(); }
-        finally { lsRestoreRa(ls); memRestore(mem); renderAll(); }
+        finally { lsRestoreRa(ls); memRestore(mem); if (window.RAPrincipal) window.RAPrincipal.pausa(false); renderAll(); }
       }
 
       /* --------------------------------------------------- 99 Pruebas determinísticas */
@@ -9615,6 +9669,8 @@
           get "nombreCita"() { return nombreCita; },
           get "normalizeCita"() { return normalizeCita; },
           get "normalizePaciente"() { return normalizePaciente; },
+          get "sinCedula"() { return sinCedula; },
+          get "ALLERGY_CLASSES"() { return ALLERGY_CLASSES; },
           get "normalizeRecCode"() { return normalizeRecCode; },
           get "notaImportCtx"() { return notaImportCtx; },
           get "notaVolverCtx"() { return notaVolverCtx; },
@@ -9721,7 +9777,7 @@
         return new Promise((listo, falla) => {
           if (raCargarPruebas.listo) { listo(); return; } /* solo lo que cargó este mismo onload */
           const s = document.createElement("script");
-          s.src = "./selftest.js?v=1.67";
+          s.src = "./selftest.js?v=1.68";
           s.onload = () => { raCargarPruebas.listo = true; listo(); };
           s.onerror = () => {
             const msj = "No se pudo cargar el autodiagnóstico (selftest.js). Abre la app con internet una vez para guardarlo sin conexión.";
@@ -9768,6 +9824,68 @@
           reg.addEventListener("updatefound", () => swVigilar(reg.installing));
         }).catch(() => {});
       }
+
+      /* v1.68 · Página principal (principal.js). Usa estas funciones, las mismas del resto del Recetario */
+      const prUltimos = (n) => {
+        const t = new Map(), dx = new Map();
+        [stateNotas, stateRecetas, stateEstudios, stateRefs, stateResultados].forEach((st) => (st.items || []).forEach((r) => {
+          const id = r.paciente && r.paciente.id, iso = String(r.creada || r.emitida || r.fecha || "");
+          if (!id || r.estado === "anulada" || (t.has(id) && iso <= t.get(id))) return;
+          t.set(id, iso); if (r.diagnostico) dx.set(id, r.diagnostico);
+        }));
+        return statePacientes.map((p, i) => ({ p, i, u: t.get(p.id) || "", dx: dx.get(p.id) || "" })).sort((a, b) => (a.u < b.u ? 1 : a.u > b.u ? -1 : a.i - b.i)).slice(0, n);
+      };
+      const prBase = {
+        esc, toast: showToast, confirmar: appConfirm, setTab, renderAll, actividad: touchActivity, atenderKey: ATENDER_KEY,
+        abierta: () => !!vaultDek, hayCuenta: () => !!localStorage.getItem(RK("boveda")), bloquear: () => { lockVault("Sesión cerrada"); showToast("Sesión cerrada."); },
+        hayPendiente: () => !!(accionHashPending || importHashPending || notaHashPending || readInbox().ok || readNotaInbox().ok),
+        medico: readMedico, pinError: pinFormatoError, appPreferida: atenderAppPreferida, tema: () => $("btn-theme").click(),
+        guardarMedico: (m) => { if (m.nombre) safeSet(MK("med_nombre"), m.nombre); if (m.cedula) safeSet(MK("med_cedula"), m.cedula); loadMedicoUi(); renderAll(); },
+        crearCuenta: async (pin) => { mostrarCodigoNuevo(await createVault("", { pin })); },
+        recuperar: async (txt, pass) => { await importRecetaBackup(JSON.parse(txt), pass); lockVault("Cuenta recuperada"); },
+        sinPin: () => !$("pin-promo-card").classList.contains("hidden"), crearPin: () => $("btn-promo-pin").click(),
+        pacientes: () => statePacientes, activo: () => activePxId, fijarActivo: (id) => { activePxId = id; }, expediente: () => expPxId, recientes: prUltimos, edadMeses: (p) => pedEdadMeses(p), alergias: ALLERGY_CLASSES, alergiasTxt: pxAlergiasTxt,
+        abrirExpediente: (id) => openExpediente(id), cerrarExpediente: () => $("modal-expediente").classList.remove("open"),
+        editarPaciente: (id) => { const p = statePacientes.find((x) => x.id === id); if (p) fillPxForm(p); },
+        guardarPaciente: async (raw) => {
+          const em = raw.fechaNac ? pedEdadMeses({ fechaNac: raw.fechaNac }) : null;
+          const rec = normalizePaciente(Object.assign({}, raw, em !== null && !raw.edad ? { edad: em >= 12 ? Math.floor(em / 12) : "", edadMeses: em < 12 ? em : "" } : {}));
+          const nueva = [rec].concat(statePacientes);
+          await persistSection("pacientes", nueva);
+          statePacientes = nueva; activePxId = rec.id; renderAll();
+          return rec;
+        },
+        sembrar: async (lista) => { const nueva = lista.map((x) => normalizePaciente(x)).concat(statePacientes); await persistSection("pacientes", nueva); statePacientes = nueva; },
+        guardarNota: async (n) => {
+          const px = statePacientes.find((p) => p.id === n.pxId), m = readMedico(), practica = !!(px && px.practica);
+          const faltan = sinCedula(validateNota({ pacienteNombre: px ? (px.nombres + " " + px.apellidos).trim() : "", subjetivo: n.nota, exploracion: n.exploracion, diagnostico: n.dx, plan: n.plan }, m), practica);
+          if (faltan.length) return { ok: false, faltan };
+          const rec = buildNotaRecord({ folioNum: stateNotas.nextFolio, px, medico: m, tipo: n.tipo, motivo: n.motivo, subjetivo: n.nota, exploracion: n.exploracion, signos: n.signos, diagnostico: n.dx, cie10: n.cie10, plan: n.plan, pronostico: n.pronostico });
+          if (practica) rec.practica = true;
+          await saveAndEmitDoc("notas", rec);
+          activePxId = px.id; renderAll();
+          return { ok: true, folio: rec.folio };
+        },
+        notaCompleta: (n, id) => openNota(Object.assign({ paciente: { id } }, n, { tipo: n.tipo || "Consulta externa" }), id),
+        guardarBorradores: (x) => persistSection("consulta", x), leerBorradores: () => decryptSection("consulta", localStorage.getItem(RK("consulta")), vaultDek, vaultId, {}),
+        payload: buildAtenderPayload,
+        leerNota: () => { const r = readNotaInbox(); return r.ok ? r.b : null; }, notaRecibida: () => { clearNotaInbox(); renderInboxUi(); },
+        importar: (h) => { if (/^#accion=/.test(h)) { accionHashPending = parseAccionHash(h); renderInboxUi(); } else if (/nota/.test(h)) openNotaImportSheet(); else openImportSheet(); },
+        /* Consulta completa: después de la nota, la receta o la Historia clínica que mandó la misma especialidad */
+        siguePendiente: (app, id) => {
+          if (!app) return false;
+          const r = readInbox();
+          if (r.ok && r.b.origen.app === app && (!r.b.paciente.pacienteId || r.b.paciente.pacienteId === id)) { notaVolverCtx = { app }; setTimeout(openImportSheet, 0); return true; }
+          return hcEncadenar(app, id);
+        },
+        receta: (dx, cie) => { $("rx-diag").value = dx || ""; $("rx-cie10").value = cie || ""; renderAll(); },
+        medicamentos: (t, n) => CATALOG.filter((m) => foldGen(m.gen).indexOf(foldGen(t)) >= 0).map((m) => m.gen).filter((x, i, a) => a.indexOf(x) === i).slice(0, n),
+        buscarMedicamento: (t) => { $("rx-cat-q").value = t; $("rx-cat-q").dispatchEvent(new Event("input", { bubbles: true })); },
+        cie10: (dx, cod) => { cargarCie10().then(() => { window.RACIE10.attach({ diagInput: dx, codeInput: cod }); if (dx.value && document.activeElement === dx) dx.dispatchEvent(new Event("input", { bubbles: true })); }).catch(() => {}); },
+        citasHoy: () => citasDelDia(stateAgenda.items, fechaLocalStr()).filter((c) => c.estado !== "cancelada"), nombreCita: (c) => nombreCita(c, statePacientes), abrirCita: openCitaAcc, abrirAgenda: openAgenda, abrirCaja: openCaja,
+        hoy: () => fechaLocalStr(), sumaDias: addDaysStr, fechaCorta
+      };
+      if (window.RAPrincipal) { window.RAPrincipal.registro(window.location.hash); window.RAPrincipal.iniciar(prBase); }
 
       importHashPending = window.location.hash === "#importar";
       notaHashPending = window.location.hash === "#importar-nota";

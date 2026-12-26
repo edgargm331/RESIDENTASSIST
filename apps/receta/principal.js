@@ -1,0 +1,1024 @@
+/* Recetario · Página principal (docs/PLAN-PAGINA-PRINCIPAL.md)
+   Un solo registro (médico general, residente o estudiante), el Expediente a la mano y la app de tu especialidad abierta aquí mismo.
+   - Las 15 especialidades, Study, ENARM, Las 5 y Ritmo se abren dentro de esta página (marcos del mismo sitio): la sesión no se cierra
+     y no se vuelve a pedir el PIN. Cuando una de ellas «regresa al Recetario», el <head> avisa aquí con RAPrincipal.recibe().
+   - El paciente viaja con el contrato ra-atender y la nota regresa con ra-nota-borrador, los de siempre: no hubo que cambiar esas apps.
+   - La consulta que se está escribiendo se guarda sola y cifrada (sección «consulta» de la bóveda): el bloqueo no la pierde.
+   index.html entrega sus funciones una sola vez en iniciar(base); nada del paciente queda en window. */
+(function () {
+  "use strict";
+  const VERSION = "1.0.0";
+  const K = { activa: "ra_v1_principal", rol: "ra_v1_perfil_rol", esp: "ra_v1_principal_esp", guia: "ra_v1_principal_guia" };
+  const MAX_MARCOS = 3, MAX_BORRADORES = 20;
+
+  const ROLES = {
+    general: ["Médico general", "Consulta, expediente y recetas. También si ya eres especialista."],
+    residente: ["Residente", "Guardia, pacientes y estudio"],
+    estudiante: ["Estudiante", "ENARM, clases y casos de práctica"]
+  };
+  /* id: [especialidad, app, seis herramientas con el botón de la app que las abre]. Lo vigila pruebas/principal.test.cjs */
+  const Q = (x) => '[data-qact="' + x + '"]', C = (x) => '[data-calc="' + x + '"]', J = (x) => '.quick-chip[data-jump="' + x + '"]', U = (x) => '.quick-chip[data-jump-sub="' + x + '"]', G = (x) => '[data-panel="' + x + '"]';
+  const ES = {
+    mg: ["Medicina General", "MG Assist", [["NEWS2", Q("urg-news2")], ["Función renal", C("renal")], ["Centor / McIsaac", C("centor")], ["FINDRISC", C("findrisc")], ["Presión arterial y metas", C("hta")], ["Nota de consulta", Q("nota-ce")]]],
+    pedi: ["Pediatría", "Pedi Assist", [["mg/kg → mL", Q("calc-dosis")], ["Vitales por edad", Q("calc-vitales")], ["Líquidos IV", Q("calc-liq")], ["Crecimiento", C("crec")], ["Vacunación MX", Q("calc-vac")], ["Nota pediátrica", Q("nota-pedi")]]],
+    gyo: ["Ginecología", "GyO Assist", [["SDG y FPP", Q("calc-sdg")], ["Preeclampsia", Q("urg-pree")], ["Índice de Bishop", C("bishop")], ["Código Mater", Q("urg-hpp")], ["Diabetes gestacional", C("dmg")], ["Nota de parto", Q("nota-parto")]]],
+    mi: ["Medicina Interna", "MI Assist", [["Gasometría", Q("calc-gaso")], ["Sodio y osmolaridad", Q("calc-sodio")], ["Insulina en piso", Q("calc-insulina")], ["CHA₂DS₂-VASc", C("fa")], ["Child · MELD", C("hepato")], ["Nota SOAP", Q("nota-soap")]]],
+    cx: ["Cirugía", "Cx Assist", [["Alvarado", Q("urg-alvarado")], ["Tokio TG18", Q("urg-tg18")], ["BISAP", Q("urg-bisap")], ["Caprini", C("caprini")], ["Clavien-Dindo", C("clavien")], ["Nota postquirúrgica", Q("nota-postqx")]]],
+    tyo: ["Traumatología", "TyO Assist", [["Clasificación de fracturas", Q("calc-clasif")], ["Fractura expuesta", Q("rx-expuesta")], ["Caprini", C("caprini")], ["Compartimental", Q("calc-compart")], ["Función renal", Q("calc-renal")], ["Evolución rápida", Q("nota-evol")]]],
+    urg: ["Urgencias", "Urg Assist", [["Vasoactivos", U("calc-bombas")], ["ACLS", U("crit-acls")], ["Sepsis 1 h", U("crit-sepsis")], ["Código EVC", U("calc-evc")], ["Secuencia rápida", U("calc-sri")], ["Nota NOM-004", '.quick-chip[data-jump-tab="tab-notas"]']]],
+    anest: ["Anestesiología", "Anest Assist", [["Vía aérea difícil", C("c-va")], ["ASA · Lee · Apfel", C("c-riesgo")], ["Bombas TIVA", C("c-tiva")], ["Anestésicos locales", C("c-al")], ["Ventilación protectora", C("c-vent")], ["Pesos e inducción", C("c-pesos")]]],
+    uci: ["Terapia Intensiva", "UCI Assist", [["SOFA", Q("sofa")], ["P/F", Q("pf")], ["VT 6 mL/kg", Q("vt")], ["Noradrenalina", Q("norad")], ["APACHE II", C("apache")], ["RASS · CAM-ICU", Q("rass")]]],
+    psiq: ["Psiquiatría", "Psiq Assist", [["PHQ-9", '[data-scale="phq9"]'], ["GAD-7", '[data-scale="gad7"]'], ["C-SSRS", J("scale:suicida")], ["CIWA-Ar", J("urg:ciwa")], ["QTc", J("scale:qtc")], ["Nota NOM-004", J("tab:notas")]]],
+    geri: ["Geriatría", "Geri Assist", [["4AT", J("agudos:ag-delirium")], ["Barthel", J("vgi:vgi-barthel")], ["Lawton y Katz", G("vgi-lawton")], ["ACB · Beers", J("vgi:vgi-acb")], ["Renal geriátrico", G("vgi-renal")], ["Nota VGI", J("notas:")]]],
+    orl: ["Otorrino", "ORL Assist", [["HINTS", Q("urg-hints")], ["Centor", Q("calc-centor")], ["Epistaxis", Q("urg-epi")], ["House-Brackmann", Q("calc-bell")], ["Audiometría", Q("more-audio")], ["Nota de consulta", Q("nota-ce")]]],
+    oftalmo: ["Oftalmología", "Oftalmo Assist", [["Ojo rojo", Q("rojo")], ["Trauma · OTS", Q("ots")], ["Glaucoma agudo", Q("acg")], ["Pérdida visual", Q("pvs")], ["Agudeza visual", Q("av")], ["Nota de consulta", Q("nota")]]],
+    derma: ["Dermatología", "Derma Assist", [["SCORTEN", Q("calc-scorten")], ["PASI", C("pasi")], ["SCORAD", C("scorad")], ["ABCDE", C("abcde")], ["Corticoide y FTU", Q("calc-ctop")], ["Nota", Q("nota-ce")]]],
+    radio: ["Radiología", "Radio Assist", [["TI-RADS", Q("tirads")], ["BI-RADS", Q("birads")], ["Lung-RADS", Q("lung")], ["Fleischner", Q("fleischner")], ["TFG y contraste", Q("tfg")], ["Rx de tórax", Q("rxtor")]]]
+  };
+  /* Dónde escribe cada app lo que mandas con «Enviar a nota»; en las demás es #nota-input */
+  const CAMPO_NOTA = { psiq: ["nota-raw"], urg: ["note-hpi", "note-exam", "note-results", "note-plan"], anest: ["nota-editor"], radio: ["radio-informe-input"] };
+  const ESTUDIO = {
+    las5: ["Las 5 de hoy", "Cinco preguntas tipo ENARM", "../../diagnostico/", "enarm"],
+    enarm: ["ENARM Assist", "Bloques de 10 y simulacros", "../enarm/", "enarm"],
+    study: ["Resident Study", "Temas y videoclases", "../study/", "study"],
+    ritmo: ["Ritmo", "Tus guardias y tu semana", "../ritmo/", "ritmo"],
+    apps: ["Todas las apps", "Las 21, por especialidad", "../../?apps#sec-especialidades", ""]
+  };
+  /* Casos ficticios del Expediente de práctica (estudiantes) */
+  const PRACTICA = [
+    { practica: true, nombres: "Mateo", apellidos: "Caso de práctica 1", edad: 4, sexo: "M", peso: 16.5, talla: 102, alergiasClases: ["betalactamico_penicilina"] },
+    { practica: true, nombres: "Karla", apellidos: "Caso de práctica 2", edad: 34, sexo: "F", peso: 71, talla: 160, embarazo: true },
+    { practica: true, nombres: "Elena", apellidos: "Caso de práctica 3", edad: 78, sexo: "F", peso: 58, talla: 152 }
+  ];
+
+  const S = { base: null, abierta: false, pausa: false, armada: false, capas: [], escalones: 0, ignoraPop: 0, turno: Promise.resolve(), reg: { paso: 0, pintado: -1 }, borradores: {}, consulta: null, marcos: {}, orden: [], panel: null, firma: "", invitado: false, retomar: null, vuelve: null, auto: false, tGuarda: 0 };
+  const $ = (id) => document.getElementById(id);
+  const lee = (k) => { try { return localStorage.getItem(k); } catch (_) { return null; } };
+  const pon = (k, v) => { try { localStorage.setItem(k, v); return true; } catch (_) { return false; } };
+  const esc = (s) => S.base.esc(s);
+  const ic = (id) => '<svg class="ic" aria-hidden="true"><use href="#' + id + '"/></svg>';
+  const SIMBOLO = '<svg viewBox="0 0 245.05 328" aria-hidden="true"><path d="M55 118L55 22A22 22 0 0 1 99 22L99 118ZM55 188L55 298A22 22 0 0 0 99 298L99 188Z"/><path d="M112 19L150 19A78 78 0 0 1 150 175L42 175L42 231.28A50.5 50.5 0 0 1 50.5 131L150 131A34 34 0 0 0 150 63L112 63ZM112 189.29A126 126 0 0 1 190.52 233.01L239.9 291.86A22 22 0 0 1 206.2 320.14L156.82 261.29A82 82 0 0 0 112 234Z"/></svg>';
+  const MARCA = '<div class="pr-marca">' + SIMBOLO + "Resident Assist</div>";
+  const icono = (app) => '<img src="../' + app + '/icon.svg" alt="" width="40" height="40">';
+  const norm = (s) => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\s+/g, " ").trim();
+
+  /* ---------- Quién eres y qué especialidad usas ---------- */
+  const activa = () => lee(K.activa) === "1";
+  const rol = () => (ROLES[lee(K.rol)] ? lee(K.rol) : "general");
+  const esEstudiante = () => rol() === "estudiante";
+  const esp = () => { const e = lee(K.esp); if (ES[e]) return e; const p = S.base ? S.base.appPreferida() : "mg"; return ES[p] ? p : "mg"; };
+
+  /* ---------- Textos ---------- */
+  function saludo(h) { return h >= 5 && h < 12 ? "Buenos días" : h >= 12 && h < 19 ? "Buenas tardes" : "Buenas noches"; }
+  /* «Dra. Sofía Márquez Ruiz» → «Dra. Márquez» · «Sofía Márquez» → «Sofía» */
+  function nombreCorto(nombre) {
+    const t = String(nombre || "").trim().replace(/\s+/g, " ");
+    if (!t) return "";
+    const m = /^(dra?|mtr[oa]|lic|m\.?\s?c)\b\.?\s*/i.exec(t), resto = (m ? t.slice(m[0].length) : t).split(" ").filter(Boolean);
+    if (!resto.length) return t;
+    if (!m) return resto[0];
+    const titulo = /^dra/i.test(m[1]) ? "Dra." : /^dr/i.test(m[1]) ? "Dr." : m[0].trim();
+    const i = resto.length >= 3 ? resto.length - 2 : resto.length - 1;
+    let ini = i;
+    while (ini > 1 && /^(de|del|la|las|los|san|santa)$/i.test(resto[ini - 1])) ini--;
+    return titulo + " " + resto.slice(ini, i + 1).join(" ");
+  }
+  const iniciales = (p) => ((String(p.nombres || "").trim()[0] || "") + (String(p.apellidos || "").trim()[0] || "")).toUpperCase();
+  const nombrePx = (p) => (String(p.nombres || "") + " " + String(p.apellidos || "")).trim();
+  function edadPx(p) {
+    const a = Number(p.edad), m = Number(p.edadMeses);
+    if (a > 0) return a + (a === 1 ? " año" : " años");
+    if (m > 0) return m + (m === 1 ? " mes" : " meses");
+    const x = S.base ? S.base.edadMeses(p) : null;
+    if (x === null || x === undefined || !Number.isFinite(x)) return "";
+    return x >= 24 ? Math.floor(x / 12) + " años" : x + (x === 1 ? " mes" : " meses");
+  }
+  const tieneAlergia = (p) => (p.alergiasClases || []).length > 0 || !!String(p.alergiasTexto || "").trim();
+  const alergiaPx = (p) => (tieneAlergia(p) ? "Alergia: " + S.base.alergiasTxt(p) : "");
+  const datosPx = (p) => [edadPx(p), p.peso ? p.peso + " kg" : "", p.embarazo ? "embarazo" : "", p.practica && !esEstudiante() ? "práctica" : ""].filter(Boolean).join(" · ");
+  /* Un caso ficticio lleva su marca en la ficha: aunque cambies de perfil, nunca se confunde con un paciente real */
+  const tituloExp = () => (esEstudiante() && S.base.pacientes().every((p) => p.practica) ? "Expediente de práctica" : "Expediente");
+  const dePractica = (id) => { const p = S.base.pacientes().find((x) => x.id === id); return !!(p && p.practica); };
+  /* Lo que la app agregó a su nota desde que se abrió */
+  function agregado(antes, ahora) {
+    const a = String(antes || "").trim(), b = String(ahora || "").trim();
+    if (!b || a === b) return "";
+    return a && b.indexOf(a) === 0 ? b.slice(a.length).trim() : b;
+  }
+  const juntar = (a, b) => [String(a || "").trim(), String(b || "").trim()].filter(Boolean).join("\n");
+
+  /* ¿Dónde está abierta? En iPhone, Safari y el ícono de inicio NO comparten datos (y Safari puede borrarlos si pasa una semana sin usarse);
+     el navegador interno de Instagram, Facebook o TikTok también guarda aparte. Se avisa antes de registrarse, no después */
+  function dondeEsta(ua, toques, instalada) {
+    const red = /Instagram/i.test(ua) ? "Instagram" : /FBAN|FBAV|FB_IAB/.test(ua) ? "Facebook" : /musical_ly|Bytedance|TikTok/i.test(ua) ? "TikTok" : "";
+    if (red) return red;
+    return (/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && toques > 1)) && !instalada ? "safari" : "";
+  }
+  const aqui = () => dondeEsta(navigator.userAgent, navigator.maxTouchPoints || 0, navigator.standalone === true || window.matchMedia("(display-mode: standalone)").matches);
+
+  /* ---------- Guardia (Ritmo o TyO, vía RARitmo) ---------- */
+  function guardiaTxt() {
+    const R = window.RARitmo, B = S.base;
+    if (!R || !R.guardiasDe) return "";
+    try {
+      const hoy = B.hoy();
+      for (let i = 0; i < 15; i++) {
+        const d = B.sumaDias(hoy, i), g = R.guardiasDe(d)[0];
+        if (!g) continue;
+        const hora = /^\d\d?:\d\d$/.test(g.ent || "") ? " a las " + g.ent.replace(/^0/, "") : "";
+        return i === 0 ? "Hoy estás de guardia" : i === 1 ? "Guardia mañana" + hora : "Próxima guardia: " + B.fechaCorta(d);
+      }
+    } catch (_) {}
+    return "";
+  }
+
+  /* ==================================================== Armado (una sola vez) */
+  function arma() {
+    if (S.armada) return;
+    S.armada = true;
+    const crea = (html) => { const t = document.createElement("template"); t.innerHTML = html.trim(); return t.content.firstChild; };
+    document.body.prepend(crea('<svg class="hidden" aria-hidden="true"><symbol id="pr-i-lupa" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol><symbol id="pr-i-libro" viewBox="0 0 24 24"><path d="M12 6c-2-1.6-5-2-8-2v14c3 0 6 .4 8 2 2-1.6 5-2 8-2V4c-3 0-6 .4-8 2zM12 6v14"/></symbol><symbol id="pr-i-mas" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol><symbol id="pr-i-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol><symbol id="pr-i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol></svg>'));
+    document.querySelector(".app-header-in").prepend(crea('<div class="pr-cab" id="pr-cab"></div>'));
+    const inicio = $("tab-inicio");
+    inicio.prepend(crea('<div class="pr-ini" id="pr-inicio"></div>'));
+    inicio.prepend(crea('<div class="pr-registro" id="pr-registro"></div>'));
+    inicio.append(crea('<div class="pr-ligas pr-afuera"><a class="pr-liga" href="' + ESTUDIO.apps[2] + '">Usar las apps sin entrar</a></div>'));
+    const main = document.querySelector("main");
+    main.append(crea('<section class="tab-pane" id="tab-estudio" aria-label="Estudio"><div class="pr-pane" id="pr-estudio"></div></section>'));
+    main.append(crea('<section class="tab-pane" id="tab-mas" aria-label="Más"><div class="pr-pane" id="pr-mas"></div></section>'));
+    const nav = crea('<nav class="nav-bar pr-nav" id="pr-nav" aria-label="Navegación principal"></nav>');
+    document.querySelector(".nav-bar").after(nav);
+    document.body.append(
+      crea('<div class="pr-capa" id="pr-consulta" role="dialog" aria-modal="true" aria-label="Consulta"></div>'),
+      crea('<div class="pr-capa" id="pr-panel" role="dialog" aria-modal="true" aria-label="App de tu especialidad"><div class="pr-tira" id="pr-p-tira"></div><div class="pr-marcos" id="pr-marcos"></div></div>'),
+      crea('<div class="pr-velo" id="pr-velo"><div class="pr-hoja" id="pr-hoja" role="dialog" aria-modal="true" aria-label="Opciones" tabindex="-1"></div></div>')
+    );
+    $("pr-velo").addEventListener("click", (e) => { if (e.target === $("pr-velo")) cierra("hoja"); });
+    document.addEventListener("click", alToque);
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape" || !S.capas.length || document.querySelector(".modal-backdrop.open")) return;
+      e.preventDefault(); cierra(S.capas[S.capas.length - 1].n);
+    });
+    window.addEventListener("popstate", () => {
+      if (S.ignoraPop > 0) { S.ignoraPop--; return; }
+      if (S.escalones > 0) S.escalones--;
+      if (S.capas.length) cierra(S.capas[S.capas.length - 1].n);
+    });
+    /* El Expediente de siempre también se cierra con «atrás» */
+    const ex = $("modal-expediente");
+    new MutationObserver(() => {
+      const o = ex.classList.contains("open");
+      if (o && activa() && !enCapa("exp")) { S.capas.push({ n: "exp", foco: null }); capasListas(); } else if (!o && enCapa("exp")) cierra("exp");
+    }).observe(ex, { attributes: true, attributeFilter: ["class"] });
+    window.addEventListener("load", () => { S.firma = ""; pinta(); }); /* RARitmo llega con defer: ya se puede decir la guardia */
+    document.addEventListener("visibilitychange", () => { if (document.hidden) guardaYa(); });
+    window.addEventListener("pagehide", guardaYa);
+    window.addEventListener("online", reintenta);
+    setInterval(() => { if (S.abierta && Object.keys(S.marcos).some((k) => enUso(S.marcos[k]))) S.base.actividad(); }, 20000);
+    if (window.visualViewport) window.visualViewport.addEventListener("resize", () => { clearTimeout(S.tTeclado); S.tTeclado = setTimeout(() => { Object.keys(S.marcos).forEach((k) => { if (S.marcos[k].listo) muesca(S.marcos[k]); }); campoALaVista(); }, 120); });
+  }
+  /* El consultorio completo de siempre se acomoda en Pacientes y en «Más»; ningún id cambia */
+  function acomoda() {
+    if ($("pr-px-completo")) return;
+    const d = document.createElement("details");
+    d.id = "pr-px-completo"; d.innerHTML = "<summary>Alta completa, edición y documentos</summary>";
+    $("px-workspace").before(d); d.append($("px-workspace"));
+    $("btn-px-new").addEventListener("click", () => { if (!d.open) { d.open = true; setTimeout(() => d.scrollIntoView({ block: "start" }), 0); } }); /* «Nuevo paciente» desde el Hub */
+    const p = document.createElement("div"); p.className = "pr-pane"; p.id = "pr-pacientes";
+    $("tab-pacientes").prepend(p);
+    const m = document.createElement("details");
+    m.id = "pr-mas-todo"; m.innerHTML = "<summary></summary>";
+    $("tab-mas").append(m); m.append($("vault-open-dash"));
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "btn btn-secondary btn-sm"; b.id = "pr-exp-editar"; b.textContent = "Editar datos";
+    b.addEventListener("click", () => { S.base.cerrarExpediente(); S.base.editarPaciente(S.base.expediente()); ve("pacientes"); d.open = true; d.scrollIntoView({ block: "start" }); });
+    $("btn-exp-atender").after(b);
+  }
+
+  /* Si la agregas a tu pantalla de inicio, queda como «Resident Assist» con su símbolo; en la vista clásica, como Recetario */
+  function deCasa(si) {
+    if (S.casa === si) return;
+    S.casa = si;
+    [['link[rel="manifest"]', "href", "../../manifest.json"], ['link[rel="apple-touch-icon"]', "href", "../../icon-180.png"], ['meta[name="apple-mobile-web-app-title"]', "content", "Resident Assist"]].forEach((x) => {
+      const e = document.querySelector(x[0]);
+      if (!e) return;
+      if (!e.dataset.pr0) e.dataset.pr0 = e.getAttribute(x[1]);
+      e.setAttribute(x[1], si ? x[2] : e.dataset.pr0);
+    });
+    if (!S.titulo) S.titulo = document.title;
+    document.title = si ? "Resident Assist" : S.titulo;
+  }
+
+  /* ==================================================== Pintado: lo llama renderAll() */
+  function pinta() {
+    const B = S.base;
+    if (!B || S.pausa) return;
+    const cuenta = B.hayCuenta(), ab = B.abierta(), on = activa() && cuenta, reg = !cuenta && lee(K.activa) !== "0", cl = document.body.classList;
+    cl.toggle("pr-reg", reg); cl.toggle("pr-on", on); cl.toggle("pr-abierta", on && ab); cl.toggle("pr-estudiante", on && esEstudiante());
+    document.documentElement.dataset.pr = "lista";
+    deCasa(reg || on);
+    if (reg) { $("pr-cab").innerHTML = MARCA; pintaRegistro(); return; }
+    if (!on) {
+      if (ab && lee(K.activa) === null && !S.invitado && !B.hayPendiente()) { S.invitado = true; setTimeout(invita, 500); }
+      if (cuenta && !$("pr-activar")) {
+        const d = document.createElement("div");
+        d.className = "card"; d.id = "pr-activar";
+        d.innerHTML = '<div class="sec-head"><h3>Página principal</h3></div><p class="muted">Tu expediente y la app de tu especialidad en una sola pantalla.</p><button type="button" class="btn btn-secondary" data-pr="activar">Activarla</button>';
+        $("tab-perfil").append(d);
+      }
+      return;
+    }
+    acomoda();
+    const at = $("btn-exp-atender");
+    if (at) { at.classList.add("btn-primary"); at.classList.remove("btn-secondary"); }
+    if (ab !== S.abierta) { S.abierta = ab; if (ab) alAbrir(); else alCerrar(); }
+    if (!ab) { $("pr-cab").innerHTML = MARCA; return; }
+    pintaCab(); pintaNav(); pintaInicio(); pintaPacientes(); pintaEstudio(); pintaMas();
+    if (S.consulta && enCapa("consulta")) pintaTira();
+  }
+  function pintaCab() {
+    const e = ES[esp()], m = S.base.medico(), n = String(m.nombre || "").replace(/^(dra?|mtr[oa]|lic)\b\.?\s*/i, "").split(/\s+/).filter(Boolean);
+    const av = ((n[0] || "")[0] || "") + ((n.length > 2 ? n[n.length - 2] : n[1] || "")[0] || "");
+    $("pr-cab").innerHTML = chipEsp(esp(), esEstudiante() ? "Tu rotación · Cambiar" : "Cambiar especialidad", "Cambiar de especialidad. Ahora: " + e[0]) +
+      '<button type="button" class="pr-ava" data-pr="perfil" aria-label="Tu perfil">' + (av ? esc(av.toUpperCase()) : ic("i-user")) + "</button>";
+  }
+  const chipEsp = (id, sub, etiqueta) => '<button type="button" class="pr-esp" data-pr="cambiar" aria-label="' + esc(etiqueta) + '">' + icono(id) + "<span><b>" + ES[id][0] + "</b>" + (sub ? "<small>" + sub + "</small>" : "") + '</span><span class="pr-esp-dn" aria-hidden="true">' + ic("pr-i-down") + "</span></button>";
+  function pintaNav() {
+    const f = esp(), corto = ES[f][1].replace(" Assist", "");
+    if ($("pr-nav").dataset.f === f) return;
+    $("pr-nav").dataset.f = f;
+    const act = (document.querySelector(".tab-pane.active") || {}).id || "tab-inicio";
+    const b = (tab, icn, txt) => '<button type="button" class="nav-btn' + (act === "tab-" + tab ? " active" : "") + '" data-tab="' + tab + '" data-pr="tab">' + icn + txt + "</button>";
+    $("pr-nav").innerHTML = b("inicio", ic("i-home"), "Inicio") + b("pacientes", ic("i-users"), "Pacientes") +
+      '<button type="button" class="nav-btn" data-pr="app">' + icono(f) + esc(corto) + "</button>" + b("estudio", ic("pr-i-libro"), "Estudio") + b("mas", ic("pr-i-mas"), "Más");
+  }
+  function ve(tab) {
+    S.base.setTab(tab);
+    window.scrollTo(0, 0);
+    if (/^(receta|historial|perfil)$/.test(tab)) { const m = document.querySelector('#pr-nav [data-tab="mas"]'); if (m) m.classList.add("active"); }
+  }
+
+  /* ---------- Inicio ---------- */
+  const herrHtml = (id, chica) => '<div class="pr-herr' + (chica ? " pr-herr-sm" : "") + '">' + ES[id][2].map((h, i) => '<button type="button" data-pr="herr" data-i="' + i + '"><span>' + h[0] + '</span><span class="pr-chev" aria-hidden="true">' + ic("pr-i-chev") + "</span></button>").join("") + "</div>";
+  function appCardHtml(id) {
+    const sub = esEstudiante() ? "Tu rotación · escalas y notas de práctica" : "Escalas, protocolos y notas de " + ES[id][0];
+    return '<button type="button" class="pr-app-card" data-pr="app">' + icono(id) + "<div><b>Abrir " + ES[id][1] + '</b><span class="pr-l2">' + sub + '</span></div><span class="pr-chev" aria-hidden="true">' + ic("pr-i-chev") + "</span></button>";
+  }
+  function guiaInicioHtml(id) {
+    if (lee(K.guia) === "1") return "";
+    if (!esEstudiante() && S.base.pacientes().length > 0) return "";
+    const pasos = esEstudiante()
+      ? ["<b>Tu rotación:</b> abre " + ES[id][1] + " aquí o abajo para escalas y guías.", "<b>Casos de práctica:</b> toca cualquiera para practicar historia clínica y nota.", "<b>Cambia arriba:</b> rota por las 15 especialidades cuando quieras."]
+      : ["<b>Tu especialidad:</b> abre " + ES[id][1] + " directo aquí o abajo.", "<b>Nueva consulta:</b> crea ficha y nota; todo viaja con tu especialidad.", "<b>Cambia arriba:</b> alterna entre las 15 especialidades sin perder nada."];
+    return '<div class="pr-guia" id="pr-guia"><div class="pr-guia-top"><b>Primeros pasos</b><button type="button" class="btn btn-secondary btn-sm" data-pr="guia-ok">Entendido</button></div><ol class="pr-guia-lista">' + pasos.map((p, i) => '<li><span class="pr-num" aria-hidden="true">' + (i + 1) + "</span><span>" + p + "</span></li>").join("") + "</ol></div>";
+  }
+  function hojaGuia() {
+    const e = ES[esp()];
+    hoja('<h2 class="pr-h2">Cómo funciona esta página</h2><p class="pr-mut">Todo lo que usas en guardia y consultorio, en un solo lugar y sin internet.</p><ol class="pr-guia-lista pr-guia-hoja">' +
+      '<li><span class="pr-num" aria-hidden="true">1</span><span><b>Abre tu especialidad:</b> desde Inicio («Abrir ' + e[1] + '») o en el centro de la barra. Cambia arriba entre las 15 especialidades cuando quieras.</span></li>' +
+      '<li><span class="pr-num" aria-hidden="true">2</span><span><b>Nueva consulta:</b> elige o registra un paciente para llevar su expediente. Al abrir tu especialidad, el paciente viaja solo y lo que envíes a nota regresa aquí.</span></li>' +
+      '<li><span class="pr-num" aria-hidden="true">3</span><span><b>Privado y cifrado:</b> todo queda en este teléfono protegido con tu PIN. Para cambiar de celular, exporta tu respaldo en Más → Todo el Recetario.</span></li></ol>' +
+      '<button type="button" class="btn btn-primary pr-cta" data-pr="hoja-cerrar" style="margin-top:6px">Listo</button>');
+  }
+  function filaPx(p, hora, l2) {
+    const al = alergiaPx(p), seg = al || l2 || "Sin consultas todavía", dt = datosPx(p);
+    return '<button type="button" class="pr-fila" data-pr="px" data-id="' + esc(p.id) + '">' + (hora ? '<span class="pr-hora">' + esc(hora) + "</span>" : '<span class="pr-ini-px" aria-hidden="true">' + esc(iniciales(p)) + "</span>") +
+      "<div><b>" + esc(nombrePx(p)) + "</b>" + (dt ? " <span>" + esc(dt) + "</span>" : "") + '<span class="pr-l2' + (al ? " pr-alerta" : "") + '">' + esc(seg) + '</span></div><span class="pr-chev" aria-hidden="true">' + ic("pr-i-chev") + "</span></button>";
+  }
+  function listaPx(n) {
+    const L = S.base.recientes(n);
+    return L.length ? '<div class="pr-lista">' + L.map((x) => filaPx(x.p, "", x.dx)).join("") + "</div>" : "";
+  }
+  function pendientesHtml() {
+    const B = S.base, sinPin = B.sinPin() ? '<div class="pr-aviso"><div><b>Crea tu PIN</b><span class="pr-l2 pr-mut pr-chico">Para entrar rápido en este teléfono</span></div><button type="button" class="btn btn-secondary btn-sm" data-pr="pin">Crear</button></div>' : "", L = Object.keys(S.borradores).map((id) => B.pacientes().find((p) => p.id === id)).filter(Boolean);
+    return sinPin + L.map((p) => '<div class="pr-aviso"><div><b>Consulta sin guardar</b><span class="pr-l2 pr-mut pr-chico">' + esc(nombrePx(p)) + '</span></div><button type="button" class="btn btn-secondary btn-sm" data-pr="seguir" data-id="' + esc(p.id) + '">Continuar</button></div>').join("");
+  }
+  function pintaInicio() {
+    const B = S.base, r = rol(), e = esp(), nom = nombreCorto(B.medico().nombre), h = new Date().getHours(), guia = guiaInicioHtml(e);
+    let x = "";
+    if (r === "estudiante") {
+      const pila = String(B.medico().nombre || "").replace(/^(dra?|lic)\b\.?\s*/i, "").split(" ")[0];
+      x = '<h2 class="pr-h2">Hola' + (pila ? ", " + esc(pila) : "") + '.</h2><div class="pr-hero-act"><button type="button" class="btn btn-primary pr-cta" data-pr="pag" data-k="las5">Haz las 5 de hoy</button>' + appCardHtml(e) + "</div>" + guia + pendientesHtml() +
+        '<div class="pr-sec"><h3 class="pr-h3">' + tituloExp() + '</h3><button type="button" class="pr-liga" data-pr="tab" data-tab="pacientes">Ver todos</button></div>' + (listaPx(3) || vacio()) +
+        '<p class="pr-mut pr-chico">Casos ficticios para practicar tu historia clínica y tu nota. No captures pacientes reales.</p>' +
+        '<div class="pr-sec"><h3 class="pr-h3">Para estudiar ' + ES[e][0] + '</h3></div><div class="pr-herr"><button type="button" data-pr="pag" data-k="enarm"><span>ENARM: bloque de 10</span><span class="pr-chev" aria-hidden="true">' + ic("pr-i-chev") + '</span></button><button type="button" data-pr="pag" data-k="study"><span>Temas y videoclases</span><span class="pr-chev" aria-hidden="true">' + ic("pr-i-chev") + "</span></button></div>";
+    } else {
+      const citas = r === "general" ? B.citasHoy() : [], g = r === "residente" ? guardiaTxt() : "", hayPx = B.pacientes().length > 0;
+      x = '<div class="pr-greet"><h2 class="pr-h2">' + saludo(h) + (nom ? ", " + esc(nom) : "") + "</h2>";
+      if (r === "residente") x += '<button type="button" class="pr-guardia-pill" data-pr="pag" data-k="ritmo">' + ic("i-cal") + "<span>" + esc(g || "Pon tu rol de guardias en Ritmo") + '</span><span class="pr-chev" aria-hidden="true">' + ic("pr-i-chev") + "</span></button>";
+      x += '</div><div class="pr-hero-act"><button type="button" class="btn btn-primary pr-cta" data-pr="nueva">Nueva consulta</button>' + appCardHtml(e) + '</div><button type="button" class="pr-busca" data-pr="buscar">' + ic("pr-i-lupa") + "Paciente, escala o medicamento</button>" + guia + pendientesHtml();
+      if (r === "general") x += '<div class="pr-sec"><h3 class="pr-h3">Hoy</h3><button type="button" class="pr-liga" data-pr="agenda">Ver agenda</button></div>';
+      if (r === "general" && citas.length) x += '<div class="pr-lista">' + citas.slice(0, 8).map((c) => {
+        const p = B.pacientes().find((y) => y.id === c.pacienteId);
+        return p ? filaPx(p, c.hora, c.motivo || "Consulta") : '<button type="button" class="pr-fila" data-pr="cita" data-id="' + esc(c.id) + '"><span class="pr-hora">' + esc(c.hora) + "</span><div><b>" + esc(B.nombreCita(c)) + '</b><span class="pr-l2">' + esc(c.motivo || "Consulta") + "</span></div></button>";
+      }).join("") + "</div>";
+      else if (r === "general") x += '<p class="pr-mut">No tienes citas para hoy.</p>';
+      if ((r === "residente" || !citas.length) && (hayPx || !guia)) x += '<div class="pr-sec"><h3 class="pr-h3">' + (r === "residente" ? "Tus pacientes" : "Pacientes recientes") + "</h3>" + (hayPx ? '<button type="button" class="pr-liga" data-pr="tab" data-tab="pacientes">Ver todos</button>' : "") + "</div>" + (listaPx(r === "residente" ? 6 : 4) || vacio());
+    }
+    x += '<div class="pr-sec"><h3 class="pr-h3">En ' + ES[e][1] + '</h3><button type="button" class="pr-liga" data-pr="app">Abrir completa</button></div>' + herrHtml(e);
+    if (x !== S.firma) { S.firma = x; $("pr-inicio").innerHTML = x; }
+  }
+  const vacio = () => '<div class="pr-lista"><p class="pr-vacio pr-mut">' + (esEstudiante() ? "Aquí van tus casos de práctica." : "Aquí van a aparecer tus pacientes. Toca «Nueva consulta» para registrar al primero.") + "</p></div>";
+
+  function pintaPacientes() {
+    const host = $("pr-pacientes"), B = S.base;
+    if (!host) return;
+    if (!host.firstChild) {
+      host.innerHTML = '<div class="pr-sec" style="margin-top:0"><h2 class="pr-h2" id="pr-px-t"></h2><button type="button" class="btn btn-secondary btn-sm" data-pr="nuevo">' + ic("i-plus") + ' Paciente</button></div><div class="pr-search-wrap">' + ic("pr-i-lupa") + '<input type="text" id="pr-px-q" placeholder="Buscar paciente" aria-label="Buscar paciente" autocomplete="off"></div><div id="pr-px-l"></div>';
+      $("pr-px-q").addEventListener("input", pintaPacientes);
+    }
+    $("pr-px-t").textContent = tituloExp();
+    const t = norm($("pr-px-q").value), L = B.recientes(9999).filter((x) => !t || norm(nombrePx(x.p)).includes(t));
+    $("pr-px-l").innerHTML = L.length ? '<div class="pr-lista">' + L.slice(0, 200).map((x) => filaPx(x.p, "", x.dx)).join("") + "</div>" : t ? '<p class="pr-mut">Nadie coincide con «' + esc($("pr-px-q").value.trim()) + "».</p>" : vacio();
+  }
+  function pintaEstudio() {
+    const h = $("pr-estudio");
+    if (h.dataset.f === esp()) return;
+    h.dataset.f = esp();
+    const fila = (k, sub) => '<button type="button" class="pr-fila" data-pr="pag" data-k="' + k + '">' + icono(ESTUDIO[k][3]) + "<div><b>" + ESTUDIO[k][0] + '</b><span class="pr-l2">' + sub + '</span></div><span class="pr-chev" aria-hidden="true">' + ic("pr-i-chev") + "</span></button>";
+    h.innerHTML = '<h2 class="pr-h2">Estudio</h2><button type="button" class="btn btn-primary pr-cta" data-pr="pag" data-k="las5">Haz las 5 de hoy</button><div class="pr-lista">' +
+      fila("enarm", ESTUDIO.enarm[1]) + fila("study", "Temas y videoclases de " + ES[esp()][0]) + fila("ritmo", ESTUDIO.ritmo[1]) + "</div>";
+  }
+  function pintaMas() {
+    const r = rol(), claro = !document.body.classList.contains("dark"), f = r + claro, h = $("pr-mas");
+    if (h.dataset.f === f) return;
+    h.dataset.f = f;
+    $("pr-mas-todo").firstChild.textContent = r === "estudiante" ? "Historia clínica, respaldo y seguridad" : "Todo el Recetario: documentos, respaldo y seguridad";
+    const fila = (a, icn, t, s) => '<button type="button" class="pr-fila" ' + a + '><span class="pr-ini-px">' + ic(icn) + "</span><div><b>" + t + "</b>" + (s ? '<span class="pr-l2">' + s + "</span>" : "") + '</div><span class="pr-chev" aria-hidden="true">' + ic("pr-i-chev") + "</span></button>";
+    h.innerHTML = '<h2 class="pr-h2">Más</h2><div class="pr-lista">' +
+      (r === "estudiante" ? "" : fila('data-pr="tab" data-tab="receta"', "i-rx", "Nueva receta", "Catálogo, plantillas y PDF") + fila('data-pr="tab" data-tab="historial"', "i-hist", "Recetas y documentos", "Todo lo que has emitido") + fila('data-pr="agenda"', "i-cal", "Agenda", "") + fila('data-pr="caja"', "i-pdf", "Caja del consultorio", "")) +
+      fila('data-pr="pag" data-k="apps"', "i-home", "Todas las apps", "Las 21, por especialidad") + '</div><div class="pr-lista">' +
+      fila('data-pr="perfil"', "i-user", "Mi perfil", r === "estudiante" ? "Nombre y cédula" : "Datos, firma, papel y pruebas") + fila('data-pr="quien-soy"', "i-users", "Quién soy", ROLES[r][0]) +
+      fila('data-pr="guia"', "pr-i-libro", "Cómo funciona esta página", "Guía rápida en 3 pasos") +
+      fila('data-pr="tema"', "i-sun", claro ? "Usar tema oscuro" : "Usar tema claro", "") + fila('data-pr="cerrar"', "i-lock", "Cerrar sesión", "") + "</div>";
+  }
+
+  /* ==================================================== Capas y botón «atrás» del teléfono */
+  const EL = { consulta: "pr-consulta", panel: "pr-panel", hoja: "pr-velo", exp: "modal-expediente" };
+  const enCapa = (n) => S.capas.some((c) => c.n === n);
+  function abre(n) {
+    if (enCapa(n)) return;
+    S.capas.push({ n, foco: document.activeElement });
+    $(EL[n]).classList.add("abierta");
+    capasListas();
+    const b = n === "hoja" ? null : $(EL[n]).querySelector("button");
+    if (b) b.focus({ preventScroll: true });
+  }
+  function cierra(n) {
+    const i = S.capas.findIndex((c) => c.n === n);
+    if (i < 0) return;
+    if (n === "panel") cerrandoPanel();
+    if (n === "consulta") guardaYa();
+    const c = S.capas.splice(i, 1)[0];
+    $(EL[n]).classList.remove(n === "exp" ? "open" : "abierta");
+    if (n === "hoja") $("pr-hoja").innerHTML = "";
+    if (n === "consulta") S.consulta = null;
+    capasListas();
+    if (c.foco && c.foco.isConnected) { try { c.foco.focus({ preventScroll: true }); } catch (_) {} }
+    if (n !== "hoja") { S.firma = ""; pinta(); }
+  }
+  function capasListas() {
+    const hay = S.capas.length > 0, alta = hay ? S.capas[S.capas.length - 1].n : "";
+    document.querySelectorAll(".app-header, main, .nav-bar").forEach((e) => { e.inert = hay; });
+    ["consulta", "panel"].forEach((n) => { $(EL[n]).inert = enCapa(n) ? alta !== n : true; });
+    document.body.style.overflow = S.capas.some((c) => c.n !== "exp") ? "hidden" : "";
+    clearTimeout(S.tHist); S.tHist = setTimeout(ajustaAtras, 0);
+  }
+  /* Tantos escalones en el historial como capas abiertas. Si una app adentro agregó los suyos, no se retrocede sobre ellos */
+  function ajustaAtras() {
+    let falta = S.capas.length - S.escalones;
+    try {
+      if (falta > 0) { while (falta-- > 0) { S.escalones++; history.pushState({ pr: S.escalones }, ""); } S.largo = history.length; }
+      else if (falta < 0) { S.escalones = S.capas.length; if (history.length === S.largo && history.state && history.state.pr) { S.ignoraPop++; history.go(falta); } }
+    } catch (_) {}
+  }
+  function hoja(html, alMontar) {
+    $("pr-hoja").innerHTML = html;
+    const h2 = $("pr-hoja").querySelector(".pr-h2");
+    if (h2 && !h2.parentElement.classList.contains("pr-hoja-head")) {
+      const head = document.createElement("div");
+      head.className = "pr-hoja-head";
+      h2.before(head);
+      head.append(h2);
+      const x = document.createElement("button");
+      x.type = "button"; x.className = "pr-hoja-x"; x.dataset.pr = "hoja-cerrar"; x.setAttribute("aria-label", "Cerrar");
+      x.innerHTML = ic("i-x");
+      head.append(x);
+    }
+    $("pr-hoja").setAttribute("aria-label", h2 ? h2.textContent : "Opciones");
+    abre("hoja");
+    $("pr-hoja").scrollTop = 0;
+    if (alMontar) alMontar($("pr-hoja"));
+    const f = $("pr-hoja").querySelector("[data-foco]");
+    if (f) f.focus({ preventScroll: true }); else $("pr-hoja").focus({ preventScroll: true });
+  }
+
+  /* ==================================================== Registro */
+  const rejilla = (id, sel) => '<div class="pr-rej">' + Object.keys(ES).map((e) => '<button type="button" data-pr="' + id + '" data-e="' + e + '" aria-pressed="' + (e === sel) + '">' + icono(e) + ES[e][0] + "</button>").join("") + "</div>";
+  const rolesHtml = (sel) => Object.keys(ROLES).map((r) => '<button type="button" class="pr-rol" data-pr="rol" data-r="' + r + '" aria-pressed="' + (r === sel) + '"><div><b>' + ROLES[r][0] + '</b><span class="pr-mut">' + ROLES[r][1] + '</span></div><span class="pr-chev" aria-hidden="true">' + ic("pr-i-chev") + "</span></button>").join("");
+  function avisoLugar() {
+    const l = aqui();
+    if (!l) return "";
+    return '<div class="pr-extra pr-lugar">' + (l === "safari" ? "<b>En iPhone, primero ponla en tu pantalla de inicio</b>\nToca Compartir y luego «Agregar a inicio». Ábrela desde el ícono y regístrate ahí: lo que guardas en Safari no pasa al ícono."
+      : "<b>Ábrela en tu navegador</b>\nEstás dentro de " + l + " y lo que registres aquí se puede perder. Toca los tres puntos y elige abrir en el navegador.") + "</div>";
+  }
+  function pintaRegistro() {
+    const p = S.reg.paso, h = $("pr-registro");
+    if (S.reg.pintado === p) return;
+    S.reg.pintado = p;
+    const pasos = '<div class="pr-pasos" role="img" aria-label="Paso ' + (p + 1) + ' de 3">' + [0, 1, 2].map((i) => '<i class="' + (i <= p ? "ya" : "") + '"></i>').join("") + "</div>";
+    const atras = p ? '<button type="button" class="btn btn-secondary btn-sm pr-atras" data-pr="reg-atras">' + ic("i-back") + " Atrás</button>" : "";
+    if (p === 0) h.innerHTML = "<div>" + pasos + '<h2 class="pr-h2">¿Quién eres?</h2><p class="pr-mut" style="margin-top:8px">Con esto armamos tu página principal. La puedes cambiar después.</p>' + avisoLugar() + rolesHtml("") + '<div class="pr-ligas"><button type="button" class="pr-liga" data-pr="respaldo">Ya tengo cuenta: recuperarla con mi respaldo</button><a class="pr-liga" href="' + ESTUDIO.apps[2] + '">Ver las apps sin registrarme</a></div></div>';
+    else if (p === 1) h.innerHTML = "<div>" + pasos + atras + '<h2 class="pr-h2" style="margin-top:16px">' + (rol() === "estudiante" ? "¿Qué estás rotando?" : rol() === "residente" ? "¿Cuál es tu especialidad?" : "¿Con qué especialidad empiezas?") + '</h2><p class="pr-mut" style="margin-top:8px">Es la app que abrirás desde tu inicio. Puedes cambiar cuando quieras.</p>' + rejilla("reg-esp", lee(K.esp)) + "</div>";
+    else {
+      const m = S.base.medico();
+      h.innerHTML = "<div>" + pasos + atras + '<h2 class="pr-h2" style="margin-top:16px">Tu nombre y tu PIN</h2><p class="pr-mut" style="margin-top:8px">Tu expediente queda cifrado solo en este teléfono. No pedimos correo.</p><form id="pr-alta" autocomplete="off">' +
+        '<label class="pr-campo"><span>Tu nombre</span><input type="text" id="pr-r-nombre" autocomplete="name" placeholder="' + (rol() === "estudiante" ? "Sofía Márquez" : "Dra. Sofía Márquez") + '" value="' + esc(m.nombre || "") + '"></label>' +
+        (rol() === "estudiante" ? '<p class="pr-mut pr-chico" style="margin-top:14px">Tendrás un expediente de práctica. Las recetas se activan cuando registres tu cédula.</p>' : '<label class="pr-campo"><span>Cédula profesional (opcional)</span><input type="text" id="pr-r-cedula" inputmode="numeric" maxlength="12" placeholder="Puedes ponerla después en Perfil" value="' + esc(m.cedula || "") + '"></label>') +
+        '<label class="pr-campo"><span>PIN de 6 dígitos</span><input type="password" id="pr-r-pin" inputmode="numeric" maxlength="6" pattern="[0-9]*" autocomplete="new-password"></label><label class="pr-campo"><span>Repite tu PIN</span><input type="password" id="pr-r-pin2" inputmode="numeric" maxlength="6" pattern="[0-9]*" autocomplete="new-password"></label>' +
+        '<p class="pr-error" id="pr-r-error" role="alert" hidden></p><button type="submit" class="btn btn-primary pr-cta" id="pr-r-ok" style="margin-top:20px">Entrar a mi página</button></form><p class="pr-mut pr-chico" style="margin-top:14px">Al entrar te daremos un código de respaldo por si algún día olvidas tu PIN.</p></div>';
+      $("pr-alta").addEventListener("submit", (e) => { e.preventDefault(); alta(); });
+    }
+    window.scrollTo(0, 0);
+  }
+  async function alta() {
+    const B = S.base, v = (id) => ($(id) ? $(id).value.trim() : ""), dice = (t) => { $("pr-r-error").textContent = t; $("pr-r-error").hidden = !t; };
+    const nombre = v("pr-r-nombre"), pin = v("pr-r-pin");
+    if (!nombre) { dice("Escribe tu nombre."); $("pr-r-nombre").focus(); return; }
+    const mal = B.pinError(pin);
+    if (mal) { dice(mal); $("pr-r-pin").focus(); return; }
+    if (pin !== v("pr-r-pin2")) { dice("Los dos PIN no coinciden."); $("pr-r-pin2").focus(); return; }
+    dice("");
+    const ok = $("pr-r-ok"); ok.disabled = true; ok.textContent = "Creando tu página…";
+    try {
+      B.guardarMedico({ nombre, cedula: v("pr-r-cedula") });
+      pon(K.rol, rol()); pon(K.esp, esp()); pon(K.activa, "1");
+      await B.crearCuenta(pin);
+      S.reg = { paso: 0, pintado: -1 };
+      if (esEstudiante() && !B.pacientes().length) await B.sembrar(PRACTICA);
+      B.renderAll();
+    } catch (e) { dice((e && e.message) || "No se pudo crear tu página. Intenta otra vez."); ok.disabled = false; ok.textContent = "Entrar a mi página"; }
+  }
+  /* Teléfono nuevo, o de Safari al ícono de inicio: la cuenta vuelve con el respaldo cifrado de siempre */
+  function recuperar() {
+    hoja('<h2 class="pr-h2">Recupera tu cuenta</h2><p class="pr-mut">Elige el archivo de respaldo que exportaste y escribe su contraseña. Después entras con tu código de recuperación o tu frase.</p><form id="pr-resp" autocomplete="off"><label class="pr-campo" style="margin-top:0"><span>Archivo de respaldo</span><input type="file" id="pr-resp-f" accept=".json,application/json"></label><label class="pr-campo"><span>Contraseña del respaldo</span><input type="password" id="pr-resp-c" autocomplete="off"></label><p class="pr-error" id="pr-resp-e" role="alert" hidden></p><button type="submit" class="btn btn-primary pr-cta" style="margin-top:18px">Recuperar mi cuenta</button></form>', () => {
+      $("pr-resp").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const f = $("pr-resp-f").files[0], dice = (t) => { $("pr-resp-e").textContent = t; $("pr-resp-e").hidden = !t; };
+        if (!f) { dice("Elige tu archivo de respaldo."); return; }
+        dice("");
+        try { await S.base.recuperar(await f.text(), $("pr-resp-c").value); cierra("hoja"); S.base.toast("Listo. Entra con tu código de recuperación o tu frase."); }
+        catch (x) { dice(x instanceof SyntaxError ? "Ese archivo no es un respaldo de Resident Assist." : (x && x.message) || "No se pudo recuperar. Revisa la contraseña."); }
+      });
+    });
+  }
+  /* Cuentas que ya existían: se les ofrece una vez; todo lo suyo queda igual */
+  function invita() {
+    if (activa() || !S.base.abierta() || S.capas.length || document.querySelector(".modal-backdrop.open")) { S.invitado = false; return; }
+    hoja('<h2 class="pr-h2">Estrena tu página principal</h2><p class="pr-mut">Tu expediente y la app de tu especialidad en una sola pantalla. Tus pacientes y tus recetas quedan igual. ¿Quién eres?</p>' + rolesHtml(lee(K.rol) || "") + '<button type="button" class="pr-liga" data-pr="ahora-no">Ahora no. La puedo activar después en Perfil</button>');
+    S.trasRol = () => cambiarEsp((e) => { pon(K.esp, e); pon(K.activa, "1"); S.abierta = false; S.base.renderAll(); ve("inicio"); S.base.toast("Tu página principal está lista."); }, "¿Con qué especialidad empiezas?", "Es la app que verás al entrar.");
+  }
+
+  /* ==================================================== Cambiar de especialidad */
+  function cambiarEsp(alElegir, titulo, sub) {
+    const act = S.panel && S.panel.app ? S.panel.app : S.consulta ? S.consulta.esp : esp();
+    S.alElegir = alElegir || null;
+    hoja('<h2 class="pr-h2">' + (titulo || "¿Qué especialidad usas ahora?") + '</h2><p class="pr-mut">' + (sub || (S.consulta ? "El paciente y tu nota se quedan." : "Tus pacientes y tu trabajo se quedan igual.")) + "</p>" + rejilla("elegir-esp", act));
+  }
+  function elegida(e) {
+    const f = S.alElegir; S.alElegir = null;
+    cierra("hoja");
+    if (f) { f(e); return; }
+    if (S.panel && S.panel.app) {
+      if (S.consulta) S.consulta.esp = e; else pon(K.esp, e);
+      abrirApp(e); if (S.consulta) { pintaConsulta(true); marcaCambio(); }
+    } else if (S.consulta) { S.consulta.esp = e; pintaConsulta(true); marcaCambio(); prepara(e, S.consulta.pxId); }
+    else { pon(K.esp, e); S.firma = ""; pinta(); S.base.toast("Ahora ves " + ES[e][1] + "."); prepara(e); }
+  }
+
+  /* ==================================================== Nueva consulta: ¿a quién? */
+  function quien(directoNuevo) {
+    const B = S.base, nino = esp() === "pedi", alBtn = (a) => '<button type="button" class="pill" data-pr="q-al" data-al="' + a[0] + '" aria-pressed="false">' + esc(a[1]) + "</button>";
+    const alTop = B.alergias.slice(0, 4), alMas = B.alergias.slice(4);
+    hoja('<h2 class="pr-h2">' + (esEstudiante() ? "¿Qué caso practicas?" : "¿A quién vas a atender?") + '</h2><div id="pr-q-lista"><div class="pr-search-wrap">' + ic("pr-i-lupa") + '<input type="text" id="pr-q-b" placeholder="Buscar por nombre" aria-label="Buscar paciente por nombre" autocomplete="off"></div><div id="pr-q-r" style="margin-top:12px"></div><button type="button" class="btn btn-secondary" style="width:100%;margin-top:12px" data-pr="q-nuevo">' + ic("i-plus") + (esEstudiante() ? " Caso nuevo" : " Paciente nuevo") + '</button></div>' +
+      '<form id="pr-q-form" hidden autocomplete="off"><div class="pr-pill2"><label class="pr-campo"><span>Nombre(s)</span><input type="text" id="pr-q-nom"></label><label class="pr-campo"><span>Apellidos</span><input type="text" id="pr-q-ape"></label></div>' +
+      '<div class="pr-pill2">' + (nino ? '<label class="pr-campo"><span>Fecha de nacimiento</span><input type="date" id="pr-q-fnac"></label>' : '<label class="pr-campo"><span>Edad (años)</span><input type="number" id="pr-q-edad" inputmode="numeric" min="0" max="125"></label>') + '<label class="pr-campo"><span>Peso (kg)</span><input type="number" id="pr-q-peso" inputmode="decimal" step="0.1" min="0" max="350"></label></div>' +
+      '<div class="pr-campo"><span id="pr-q-sx">Sexo</span><div class="pill-wrap" role="group" aria-labelledby="pr-q-sx"><button type="button" class="pill" data-pr="q-sexo" data-s="F" aria-pressed="false">Femenino</button><button type="button" class="pill" data-pr="q-sexo" data-s="M" aria-pressed="false">Masculino</button></div></div>' +
+      '<div class="pr-campo"><span id="pr-q-al">Alergias frecuentes (te avisa al recetar)</span><div class="pill-wrap" role="group" aria-labelledby="pr-q-al">' + alTop.map(alBtn).join("") + '</div></div>' +
+      '<details class="pr-mas-al"><summary>Otras ' + alMas.length + ' alergias (metamizol, macrólidos, látex…)</summary><div class="pill-wrap" style="margin-top:8px">' + alMas.map(alBtn).join("") + '</div><label class="pr-campo"><span>Otra alergia</span><input type="text" id="pr-q-alt" placeholder="Ej. látex, mariscos"></label></details>' +
+      '<p class="pr-error" id="pr-q-error" role="alert" hidden></p><button type="submit" class="btn btn-primary pr-cta" style="margin-top:18px">' + (esEstudiante() ? "Guardar y practicar" : "Guardar y atender") + "</button></form>", () => {
+      const pinta2 = () => { const t = norm($("pr-q-b").value), L = B.recientes(9999).filter((x) => !t || norm(nombrePx(x.p)).includes(t)).slice(0, 25); $("pr-q-r").innerHTML = L.length ? '<div class="pr-lista">' + L.map((x) => filaPx(x.p, "", x.dx).replace('data-pr="px"', 'data-pr="q-px"')).join("") + "</div>" : '<p class="pr-mut">' + (t ? "Nadie coincide. Regístralo como paciente nuevo." : "Todavía no hay pacientes.") + "</p>"; };
+      $("pr-q-b").addEventListener("input", pinta2); pinta2();
+      $("pr-q-form").addEventListener("submit", (e) => { e.preventDefault(); altaRapida(); });
+      if (directoNuevo || !B.pacientes().length) formNuevo();
+    });
+  }
+  function formNuevo() {
+    const t = $("pr-q-b") ? $("pr-q-b").value.trim().split(/\s+/) : [];
+    $("pr-q-lista").hidden = true; $("pr-q-form").hidden = false;
+    $("pr-hoja").querySelector(".pr-h2").textContent = esEstudiante() ? "Caso nuevo" : "Paciente nuevo";
+    if (t[0]) { $("pr-q-nom").value = t[0]; $("pr-q-ape").value = t.slice(1).join(" "); }
+    $("pr-q-nom").focus({ preventScroll: true });
+  }
+  async function altaRapida() {
+    const B = S.base, v = (id) => ($(id) ? $(id).value.trim() : ""), dice = (t) => { $("pr-q-error").textContent = t; $("pr-q-error").hidden = !t; };
+    const nom = v("pr-q-nom"), ape = v("pr-q-ape");
+    if (!nom || !ape) { dice("Escribe nombre y apellidos."); (nom ? $("pr-q-ape") : $("pr-q-nom")).focus(); return; }
+    const clases = [...document.querySelectorAll('#pr-q-form [data-pr="q-al"][aria-pressed="true"]')].map((x) => x.dataset.al), sx = document.querySelector('#pr-q-form [data-pr="q-sexo"][aria-pressed="true"]');
+    const igual = B.pacientes().find((p) => norm(nombrePx(p)) === norm(nom + " " + ape));
+    if (igual && await B.confirmar("Ya existe ese paciente", nombrePx(igual) + " ya está en tu expediente. Confirma para usar el que ya tienes, o cancela para registrar a otra persona con el mismo nombre.")) { cierra("hoja"); atender(igual.id); return; }
+    try {
+      const p = await B.guardarPaciente({ nombres: nom, apellidos: ape, edad: v("pr-q-edad"), fechaNac: v("pr-q-fnac"), peso: v("pr-q-peso"), sexo: sx ? sx.dataset.s : "", alergiasClases: clases, alergiasTexto: v("pr-q-alt"), practica: esEstudiante() });
+      cierra("hoja"); atender(p.id);
+    } catch (e) { dice((e && e.message) || "No se pudo guardar."); }
+  }
+
+  /* ==================================================== Consulta */
+  function atender(pxId, idEsp) {
+    const B = S.base, p = B.pacientes().find((x) => x.id === pxId);
+    if (!p) return false;
+    if (S.consulta) guardaYa();
+    B.cerrarExpediente(); B.fijarActivo(pxId);
+    const b = S.borradores[pxId];
+    S.consulta = Object.assign({ pxId, esp: esp(), nota: "", dx: "", cie10: "", plan: "", extra: null }, b || {}, idEsp ? { esp: idEsp } : {});
+    if (!ES[S.consulta.esp]) S.consulta.esp = esp();
+    abre("consulta");
+    pintaConsulta();
+    prepara(S.consulta.esp, pxId);
+    return true;
+  }
+  function pintaTira() {
+    const p = S.base.pacientes().find((x) => x.id === S.consulta.pxId);
+    if (!p || !$("pr-c-tira")) return;
+    $("pr-consulta").setAttribute("aria-label", "Consulta de " + nombrePx(p));
+    $("pr-c-tira").innerHTML = '<button type="button" class="pr-volver" data-pr="c-atras" aria-label="Volver">' + ic("i-back") + "<span>Volver</span></button>" + tiraPx(p, "pr-c-px");
+  }
+  /* Dentro de una app hay menos lugar: el nombre completo arriba y abajo la alergia o, si no tiene, edad y peso */
+  const tiraPx = (p, id, corta, duda) => "<div><b id=\"" + id + '">' + esc(nombrePx(p)) + (!corta && datosPx(p) ? " <span>" + esc(datosPx(p)) + "</span>" : "") + '</b><span class="pr-chico ' + (duda || tieneAlergia(p) ? "pr-alerta" : "pr-mut") + '">' + (duda ? "La app no tiene a este paciente" : esc(alergiaPx(p) || (corta && datosPx(p)) || "Sin alergias registradas")) + "</span></div>";
+  function pintaConsulta(soloEsp) {
+    const c = S.consulta, el = $("pr-consulta");
+    if (!c) return;
+    if (soloEsp && $("pr-c-esp")) { $("pr-c-esp").innerHTML = consultaEsp(); return; }
+    el.innerHTML = '<div class="pr-tira" id="pr-c-tira"></div><div class="pr-cuerpo"><div id="pr-c-esp" class="pr-pane">' + consultaEsp() + '</div><div class="pr-sec"><h3 class="pr-h3">Nota de hoy</h3><button type="button" class="pr-liga" data-pr="completa">Nota completa (signos, SOAP)</button></div>' +
+      '<textarea id="pr-nota" aria-label="Nota de hoy" placeholder="Motivo de consulta, evolución y exploración"></textarea><div id="pr-c-extra"></div>' +
+      '<label class="pr-campo" style="margin-top:0"><span>Diagnóstico</span><input type="text" id="pr-dx" placeholder="Escribe para buscar código CIE-10" autocomplete="off"></label><input type="hidden" id="pr-cie10"><label class="pr-campo" style="margin-top:0"><span>Plan</span><textarea id="pr-plan" placeholder="Indicaciones, tratamiento y datos de alarma" style="min-height:76px"></textarea></label>' +
+      '<p class="pr-error" id="pr-c-error" role="alert" hidden></p><button type="button" class="btn btn-primary pr-cta" data-pr="guardar">Guardar en el expediente</button>' + (dePractica(c.pxId) ? '<p class="pr-mut pr-chico">Es un caso de práctica: la nota queda marcada así.</p>' : '<button type="button" class="btn btn-secondary" data-pr="guardar-rx">Guardar y recetar</button>') + "</div>";
+    pintaTira();
+    $("pr-nota").value = c.nota; $("pr-dx").value = c.dx; $("pr-cie10").value = c.cie10; $("pr-plan").value = c.plan;
+    pintaExtra();
+    ["pr-nota", "pr-dx", "pr-plan"].forEach((id) => $(id).addEventListener("input", marcaCambio));
+    $("pr-dx").addEventListener("change", marcaCambio);
+    $("pr-dx").addEventListener("focus", () => S.base.cie10($("pr-dx"), $("pr-cie10")), { once: true });
+  }
+  const consultaEsp = () => '<div class="pr-c-esp-card"><div class="pr-c-esp-top"><button type="button" class="pr-c-app-go" data-pr="app">' + icono(S.consulta.esp) + "<span><b>" + ES[S.consulta.esp][1] + "</b><small>Abrir completa con este paciente</small></span></button>" +
+    '<button type="button" class="pr-esp pr-esp-sm" data-pr="cambiar" aria-label="Cambiar de especialidad. Ahora: ' + ES[S.consulta.esp][0] + '"><span><b>Cambiar</b></span></button></div>' + herrHtml(S.consulta.esp, true) + "</div>";
+  /* Lo que regresó de una especialidad (signos, exploración, pronóstico) se ve aquí antes de guardar */
+  function extraTxt(x) {
+    if (!x) return "";
+    const s = x.signos || {}, sg = [s.ta && "TA " + s.ta, s.fc && "FC " + s.fc, s.fr && "FR " + s.fr, s.temp && "T " + s.temp, s.sat && "SatO₂ " + s.sat, s.glu && "Glu " + s.glu, s.peso && s.peso + " kg", s.talla && s.talla + " cm"].filter(Boolean).join(" · ");
+    return [x.motivo && "Motivo: " + x.motivo, sg && "Signos: " + sg, x.exploracion && "Exploración: " + x.exploracion, x.pronostico && "Pronóstico: " + x.pronostico].filter(Boolean).join("\n");
+  }
+  function pintaExtra() {
+    const c = S.consulta, t = extraTxt(c.extra);
+    $("pr-c-extra").innerHTML = t ? '<div class="pr-extra"><b>De ' + esc(c.extra.de) + "</b>\n" + esc(t) + '\n<button type="button" class="pr-liga" data-pr="quita-extra">Quitar</button></div>' : "";
+  }
+  const hayAlgo = (c) => !!(c && (c.nota.trim() || c.dx.trim() || c.plan.trim() || c.extra));
+  function leeConsulta() {
+    const c = S.consulta;
+    if (!c || !$("pr-nota")) return c;
+    c.nota = $("pr-nota").value; c.dx = $("pr-dx").value; c.cie10 = $("pr-cie10").value; c.plan = $("pr-plan").value;
+    return c;
+  }
+  function marcaCambio() { leeConsulta(); clearTimeout(S.tGuarda); S.tGuarda = setTimeout(guardaYa, 700); }
+  function guardaYa() {
+    clearTimeout(S.tGuarda);
+    const c = leeConsulta();
+    if (!c || !S.base || !S.base.abierta()) return;
+    const antes = JSON.stringify(S.borradores);
+    if (hayAlgo(c)) S.borradores[c.pxId] = Object.assign({}, c, { ts: Date.now() }); else delete S.borradores[c.pxId];
+    persiste(antes);
+  }
+  function persiste(antes) {
+    const ids = Object.keys(S.borradores).sort((a, b) => (S.borradores[b].ts || 0) - (S.borradores[a].ts || 0));
+    ids.slice(MAX_BORRADORES).forEach((id) => delete S.borradores[id]);
+    if (antes === JSON.stringify(S.borradores)) return Promise.resolve();
+    return S.base.guardarBorradores(S.borradores).catch((e) => S.base.toast((e && e.message) || "No se pudo guardar tu consulta."));
+  }
+  async function guardar(recetar) {
+    const B = S.base, c = leeConsulta(), dice = (t) => { $("pr-c-error").textContent = t; $("pr-c-error").hidden = !t; };
+    if (!c) return;
+    dice("");
+    if (!c.nota.trim() && !c.plan.trim() && !(c.extra && c.extra.exploracion)) { dice("Escribe tu nota antes de guardar."); $("pr-nota").focus(); return; }
+    if (!c.dx.trim()) { dice("Falta el diagnóstico."); $("pr-dx").focus(); return; }
+    const m = B.medico();
+    if (!m.nombre || (!m.cedula && !dePractica(c.pxId))) { pideCedula(() => guardar(recetar)); return; }
+    const x = c.extra || {};
+    try {
+      const r = await B.guardarNota({ pxId: c.pxId, tipo: x.tipo || (rol() === "residente" ? "Evolución" : "Consulta externa"), motivo: x.motivo || "", nota: c.nota, exploracion: x.exploracion || "", signos: x.signos || {}, dx: c.dx, cie10: c.cie10, plan: c.plan, pronostico: x.pronostico || "" });
+      if (!r.ok) { dice("Falta: " + r.faltan.join(", ") + "."); return; }
+      const px = c.pxId, de = x.app || "";
+      delete S.borradores[px]; await persiste("");
+      S.consulta = null; cierra("consulta");
+      if (recetar) { B.receta(c.dx, c.cie10); ve("receta"); B.toast("Nota " + r.folio + " guardada. Sigue la receta."); return; }
+      B.toast("Guardado en el expediente.");
+      if (!B.siguePendiente(de, px)) B.abrirExpediente(px);
+    } catch (e) { dice((e && e.message) || "No se pudo guardar. Tu nota sigue aquí."); }
+  }
+  function pideCedula(sigue) {
+    const m = S.base.medico();
+    hoja('<h2 class="pr-h2">Tus datos para firmar la nota</h2><p class="pr-mut">Solo se piden una vez. La NOM-004 exige nombre y cédula de quien la hace.</p><form id="pr-ced"><label class="pr-campo" style="margin-top:0"><span>Nombre</span><input type="text" id="pr-ced-n" value="' + esc(m.nombre || "") + '"></label><label class="pr-campo"><span>Cédula profesional</span><input type="text" id="pr-ced-c" inputmode="numeric" maxlength="12" value="' + esc(m.cedula || "") + '" data-foco></label><button type="submit" class="btn btn-primary pr-cta" style="margin-top:18px">Guardar y seguir</button></form>', () => {
+      $("pr-ced").addEventListener("submit", (e) => { e.preventDefault(); const n = $("pr-ced-n").value.trim(), c = $("pr-ced-c").value.trim(); if (!n || !c) { S.base.toast("Escribe tu nombre y tu cédula."); return; } S.base.guardarMedico({ nombre: n, cedula: c }); cierra("hoja"); sigue(); });
+    });
+  }
+
+  /* ==================================================== Apps dentro de la página */
+  function marco(clave, url, titulo) {
+    let m = S.marcos[clave];
+    if (m) { S.orden = S.orden.filter((x) => x !== clave).concat(clave); return m; }
+    const f = document.createElement("iframe");
+    f.title = titulo; f.setAttribute("allow", "microphone; camera; clipboard-write; fullscreen; web-share; autoplay");
+    m = S.marcos[clave] = { clave, url, el: f, listo: false, cola: [], px: "", nota0: [] };
+    S.orden.push(clave);
+    while (S.orden.length > MAX_MARCOS) {
+      const libres = S.orden.filter((x) => x !== clave && !(S.panel && S.panel.clave === x)), viejo = libres.find((x) => !ocupado(S.marcos[x])) || libres[0];
+      if (!viejo) break;
+      quitaMarco(viejo);
+    }
+    f.addEventListener("load", () => alCargar(m));
+    return m;
+  }
+  /* Una clase que se reproduce o una consulta que se graba también es estar usando la página: no se bloquea a la mitad */
+  function enUso(m) {
+    try {
+      const w = m.el.contentWindow;
+      return (!!m.mic && m.mic.getTracks().some((t) => t.readyState === "live")) || (!!w.speechSynthesis && w.speechSynthesis.speaking && S.panel && S.panel.clave === m.clave) ||
+        [...w.document.querySelectorAll("video, audio")].some((v) => !v.paused && !v.ended);
+    } catch (_) { return false; }
+  }
+  const ocupado = (m) => enUso(m) || (/^app:/.test(m.clave) && leeNota(m, m.clave.slice(4)).some((x) => x.trim()));
+  function quitaMarco(clave) { const m = S.marcos[clave]; if (m) { m.el.remove(); delete S.marcos[clave]; } S.orden = S.orden.filter((x) => x !== clave); }
+  function carga(m) {
+    if (m.el.isConnected) { if (!m.fallo) { sigueAhi(m); return; } m.el.remove(); }
+    m.fallo = false; m.listo = false;
+    m.el.src = m.url;
+    $("pr-marcos").append(m.el);
+    clearTimeout(m.t); m.t = setTimeout(() => { if (!m.listo) fallo(m); }, 20000);
+    if (navigator.onLine === false) sigueAhi(m); else setTimeout(() => sigueAhi(m), 4000);
+  }
+  /* Safari no avisa cuando un marco no carga. Si tarda, se revisa: ¿está guardada en el teléfono o el sitio contesta? Si ninguna de las dos, se dice de una vez */
+  function sigueAhi(m) {
+    if (m.listo || m.fallo || m.revisa || !m.el.isConnected) return;
+    m.revisa = true;
+    const u = new URL(m.url, window.location.href).href.split("#")[0], fin = (hay) => { m.revisa = false; if (!hay && !m.listo && m.el.isConnected) fallo(m); };
+    (window.caches ? window.caches.match(u, { ignoreSearch: true }).catch(() => null) : Promise.resolve(null)).then((r) => r || fetch(u, { method: "HEAD", cache: "no-store" })).then(() => fin(true), () => fin(false));
+  }
+  function alCargar(m) {
+    let d = null, w = null;
+    try { d = m.el.contentDocument; w = m.el.contentWindow; if (!d || !d.body || w.location.href === "about:blank") d = null; } catch (_) { d = null; }
+    if (!d || !d.body.childElementCount) { if (m.el.isConnected && !m.paso) fallo(m); return; }
+    m.paso = false;
+    if (/\/apps\/receta\/$/.test(w.location.pathname)) return; /* va de paso: recibe() ya la regresa a su app */
+    clearTimeout(m.t); m.listo = true; m.fallo = false;
+    ["click", "keydown", "input", "pointerdown"].forEach((ev) => d.addEventListener(ev, S.base.actividad, { passive: true, capture: true }));
+    muesca(m);
+    m.mic = null;
+    try { const md = w.navigator.mediaDevices, pide = md && md.getUserMedia && md.getUserMedia.bind(md); if (pide) md.getUserMedia = (c) => pide(c).then((s) => { m.mic = s; return s; }); } catch (_) {}
+    m.cola.splice(0).forEach((fn) => { try { fn(); } catch (_) {} });
+    pintaEspera();
+  }
+  /* iPhone con muesca: la tira de arriba ya deja ese margen. Si la app de adentro también lo suma en su encabezado, se sube lo que sobra; abajo, cada app usa el suyo */
+  function muesca(m) {
+    try {
+      const w = m.el.contentWindow, d = w.document, q = d.createElement("div"), relleno = (x, lado) => parseFloat(w.getComputedStyle(x)["padding" + lado]) || 0;
+      q.style.cssText = "position:fixed;visibility:hidden;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)";
+      d.body.append(q);
+      const arriba = relleno(q, "Top"), abajo = relleno(q, "Bottom"), cab = d.querySelector("header");
+      q.remove();
+      const sobra = arriba && cab && cab.offsetHeight && [cab, cab.firstElementChild].some((x) => x && relleno(x, "Top") >= arriba) ? arriba : 0;
+      m.el.style.top = -sobra + "px";
+      m.el.style.height = "calc(100% + " + sobra + "px" + (abajo ? ")" : " - env(safe-area-inset-bottom))");
+    } catch (_) {}
+  }
+  function fallo(m) { m.fallo = true; m.listo = false; pintaEspera(); }
+  function reintenta() { const m = S.panel && S.marcos[S.panel.clave]; if (m && m.fallo) { carga(m); pintaEspera(); } }
+  const cuandoListo = (m, fn) => { if (m.listo) fn(); else m.cola.push(fn); };
+  function pintaEspera() {
+    const p = S.panel, viejo = $("pr-espera");
+    if (viejo) viejo.remove();
+    if (!p) return;
+    const m = S.marcos[p.clave];
+    if (!m || (m.listo && !m.fallo && !m.enviando)) return;
+    const d = document.createElement("div");
+    d.className = "pr-espera"; d.id = "pr-espera"; d.setAttribute("role", "status");
+    d.innerHTML = (p.icono ? icono(p.icono) : "") + (m.fallo ? "<p>" + esc(p.titulo) + ' no pudo abrir. La primera vez necesita internet; después ya funciona sin señal.</p><button type="button" class="btn btn-secondary" data-pr="reintentar">Intentar otra vez</button>' : "<p>Abriendo " + esc(p.titulo) + "…</p>");
+    $("pr-marcos").append(d);
+  }
+  /* El paciente de la app y el de la consulta tienen que ser el mismo: nunca una dosis con el peso de otro. Las 15 apps enseñan las iniciales
+     de su paciente activo (una por palabra; TyO, solo dos): se comparan al mandarlo y cada vez que vuelves a abrir la app */
+  const letras = (s) => String(s || "").normalize("NFC").replace(/[^\p{L}]/gu, "").toUpperCase();
+  const mismasIniciales = (chip, nombre) => { const c = letras(String(chip || "").split("·")[0]); return !!c && letras(String(nombre || "").trim().split(/\s+/).map((x) => x.charAt(0)).join("")).indexOf(c) === 0; };
+  function tieneA(m, p) {
+    try { const d = m.el.contentDocument, e = d.querySelector("#px-chip-label, #px-chip-lbl") || d.querySelector(".px-strip"); return !!e && !!p && mismasIniciales(e.textContent, nombrePx(p)); } catch (_) { return false; }
+  }
+  function mandaPaciente(m, app, pxId) {
+    const B = S.base, px = () => B.pacientes().find((x) => x.id === pxId);
+    if (m.px === pxId && (m.enviando || (m.listo && tieneA(m, px())))) return;
+    m.px = pxId; m.enviando = true; m.duda = false;
+    cuandoListo(m, () => {
+      S.turno = S.turno.then(() => new Promise((sigue) => {
+        const p = B.abierta() && m.px === pxId ? px() : null, b = p ? B.payload(p, app) : null, t0 = Date.now(), pendiente = () => { try { return sessionStorage.getItem(B.atenderKey) !== null; } catch (_) { return false; } };
+        const fin = (entro) => {
+          m.enviando = false; m.nota0 = leeNota(m, app);
+          if (p && !entro) { m.px = ""; m.duda = true; try { sessionStorage.removeItem(B.atenderKey); } catch (_) {} }
+          if (S.panel && S.panel.clave === m.clave) { muestraPanel(); if (m.duda) B.toast(ES[app][1] + " no recibió a " + p.nombres + ". Revisa quién aparece adentro antes de calcular."); }
+          sigue();
+        };
+        if (!b) { fin(false); return; }
+        try { sessionStorage.setItem(B.atenderKey, JSON.stringify(b)); m.el.contentWindow.location.replace(m.url + "#atender"); } catch (_) { fin(false); return; }
+        (function mira() {
+          if (!pendiente() && tieneA(m, p)) setTimeout(() => fin(true), 50);
+          else if (Date.now() - t0 > 4000 || !m.el.isConnected) fin(false);
+          else setTimeout(mira, 40);
+        })();
+      }));
+    });
+  }
+  /* Si desde adentro se fue a otra página (Study, otra app), al volver a abrirla regresa a la suya */
+  function enCasa(m) {
+    if (!m.listo) return;
+    try { if (m.el.contentWindow.location.pathname === new URL(m.url, window.location.href).pathname) return; } catch (_) {}
+    m.listo = false; m.px = ""; m.enviando = false; m.nota0 = [];
+    try { m.el.contentWindow.location.replace(m.url); } catch (_) {}
+  }
+  /* Deja lista la app antes de que la toques: con el paciente puesto si hay consulta */
+  function prepara(app, pxId) {
+    clearTimeout(S.tPrepara);
+    S.tPrepara = setTimeout(() => {
+      if (!S.base.abierta() || S.panel) return;
+      const m = marco("app:" + app, "../" + app + "/", ES[app][1]);
+      carga(m);
+      enCasa(m);
+      if (pxId) mandaPaciente(m, app, pxId);
+    }, pxId ? 350 : 2600);
+  }
+  function abrirApp(app, sel, texto) {
+    const px = S.consulta ? S.consulta.pxId : "", m = marco("app:" + app, "../" + app + "/", ES[app][1]);
+    traeNota();
+    carga(m);
+    enCasa(m);
+    if (px) mandaPaciente(m, app, px);
+    S.panel = { clave: m.clave, app, titulo: ES[app][1], icono: app, px };
+    muestraPanel();
+    cuandoListo(m, () => { S.turno = S.turno.then(() => {
+      if (!S.panel || S.panel.clave !== m.clave) return;
+      m.nota0 = leeNota(m, app);
+      if (sel) toca(m, sel);
+      if (texto) buscaEn(m, texto);
+    }); });
+  }
+  function abrirPag(k) {
+    const e = ESTUDIO[k], url = e[2] + (k === "study" ? "#mod=" + encodeURIComponent(esp()) : ""), m = marco("pag:" + k, url, e[0]);
+    carga(m);
+    enCasa(m);
+    S.panel = { clave: m.clave, app: "", titulo: e[0], icono: e[3], px: "" };
+    muestraPanel();
+  }
+  function muestraPanel() {
+    const p = S.panel, px = p.px ? S.base.pacientes().find((x) => x.id === p.px) : null;
+    $("pr-p-tira").innerHTML = '<button type="button" class="pr-volver" data-pr="p-atras" aria-label="' + (px ? "Volver a la consulta" : "Volver a tu página principal") + '">' + ic("i-back") + "<span>" + (px ? "Consulta" : "Inicio") + "</span></button>" +
+      (px ? tiraPx(px, "pr-p-t", true, S.marcos[p.clave].duda) : '<div><b id="pr-p-t">' + esc(p.titulo) + "</b></div>") +
+      (p.app ? '<button type="button" class="pr-esp" data-pr="cambiar" aria-label="Cambiar de especialidad. Ahora: ' + ES[p.app][0] + '">' + icono(p.app) + "<span><small>Cambiar</small></span></button>" : "");
+    Object.keys(S.marcos).forEach((k) => { const v = k === p.clave, f = S.marcos[k].el; f.classList.toggle("visible", v); f.inert = !v; f.setAttribute("aria-hidden", String(!v)); });
+    $("pr-panel").setAttribute("aria-label", p.titulo + (px ? " con " + nombrePx(px) : ""));
+    abre("panel");
+    pintaEspera();
+  }
+  /* Va a la pestaña donde vive el botón de la herramienta, lo toca y deja la herramienta arriba de la pantalla */
+  function toca(m, sel) {
+    try {
+      const d = m.el.contentDocument, b = d.querySelector(sel);
+      if (!b) return false;
+      const pes = b.closest(".tab-panel"), nav = pes && !pes.classList.contains("active") && [pes.id, pes.id.replace("tab-", "")].map((t) => d.querySelector('.nav-btn[data-tab="' + t + '"]')).find(Boolean); /* Psiq y Geri escriben la pestaña sin «tab-» */
+      if (nav) nav.click();
+      b.click();
+      arriba(m);
+      return true;
+    } catch (_) { return false; }
+  }
+  /* La herramienta abierta: .calc-panel (13 apps), .subpanel (Urg) o #motor-stage (Anest). Sin ninguna (notas, recetas) la app ya se acomodó sola */
+  function abierto(d) {
+    return [...d.querySelectorAll(".tab-panel.active .calc-panel.active, .tab-panel.active .subpanel.active, .tab-panel.active #motor-stage")].find((x) => x.offsetParent) || null;
+  }
+  function arriba(m) {
+    const w = m.el.contentWindow, d = m.el.contentDocument;
+    let suelta = false;
+    const sube = () => {
+      const h = !suelta && abierto(d), cab = d.querySelector("header");
+      if (h) w.scrollTo({ top: Math.max(0, h.getBoundingClientRect().top + w.scrollY - (cab ? cab.offsetHeight : 0) - 10), behavior: "instant" });
+    };
+    sube();
+    /* Varias apps se mueven con animación al cambiar de pestaña: se corrige al terminar, salvo que ya la estés usando */
+    ["pointerdown", "wheel", "keydown"].forEach((e) => d.addEventListener(e, () => { suelta = true; }, { once: true, passive: true, capture: true }));
+    [120, 450].forEach((t) => setTimeout(() => { try { sube(); } catch (_) {} }, t));
+  }
+  function buscaEn(m, t) {
+    try { const d = m.el.contentDocument, i = d.getElementById("quick-jump-input"), casa = d.querySelector(".nav-btn"); if (!i) return; if (!i.offsetParent && casa) casa.click(); i.value = t; i.focus(); i.dispatchEvent(new m.el.contentWindow.Event("input", { bubbles: true })); } catch (_) {}
+  }
+  function leeNota(m, app) {
+    try { const d = m.el.contentDocument; return (CAMPO_NOTA[app] || ["nota-input"]).map((id) => (d.getElementById(id) || {}).value || ""); } catch (_) { return []; }
+  }
+  /* «Enviar a nota» en la app: al volver, ese texto ya está en la nota de la consulta */
+  function traeNota(callada) {
+    const p = S.panel, c = S.consulta;
+    if (!p || !p.app || !c || p.px !== c.pxId) return;
+    const m = S.marcos[p.clave];
+    if (!m || !m.listo || m.enviando || !tieneA(m, S.base.pacientes().find((x) => x.id === c.pxId))) return; /* si adentro cambiaste a otro paciente, esa nota no es de esta consulta */
+    const ahora = leeNota(m, p.app), t = ahora.map((x, i) => agregado(m.nota0[i], x)).filter(Boolean).join("\n");
+    m.nota0 = ahora;
+    if (!t) return;
+    c.nota = juntar($("pr-nota").value, t); $("pr-nota").value = c.nota;
+    marcaCambio();
+    if (!callada) S.base.toast("Se agregó a tu nota lo que enviaste desde " + ES[p.app][1] + ".");
+  }
+  function escondeMarcos() { Object.keys(S.marcos).forEach((k) => { const f = S.marcos[k].el; f.classList.remove("visible"); f.inert = true; f.setAttribute("aria-hidden", "true"); }); const e = $("pr-espera"); if (e) e.remove(); }
+  function cerrandoPanel() {
+    traeNota();
+    const m = S.marcos[S.panel.clave];
+    S.panel = null;
+    escondeMarcos();
+    /* Una clase no sigue sonando cuando sales de ella; una grabación de consulta sí continúa */
+    if (m && /^pag:/.test(m.clave)) try { m.el.contentDocument.querySelectorAll("video, audio").forEach((v) => v.pause()); if (m.el.contentWindow.speechSynthesis) m.el.contentWindow.speechSynthesis.cancel(); } catch (_) {}
+  }
+  /* Con el teclado abierto la página se encoge: el campo en el que escribes sigue a la vista, aquí y dentro de una app */
+  function campoALaVista() {
+    try {
+      const m = S.panel && S.marcos[S.panel.clave], d = m ? m.el.contentDocument : document, e = d.activeElement;
+      if (!S.capas.length || !e || !/^(INPUT|TEXTAREA|SELECT)$/.test(e.tagName)) return;
+      const r = e.getBoundingClientRect();
+      if (r.top < 64 || r.bottom > d.defaultView.innerHeight - 8) e.scrollIntoView({ block: "center" });
+    } catch (_) {}
+  }
+
+  /* Una app «regresó al Recetario» (o al Hub) dentro de su marco: se atiende aquí y el marco vuelve a su app */
+  function recibe(hash, win) {
+    if (!S.base || !activa()) return false;
+    const m = Object.keys(S.marcos).map((k) => S.marcos[k]).find((x) => x.el.contentWindow === win);
+    if (!m) return false;
+    m.listo = false; m.paso = true; m.px = ""; m.enviando = false; m.nota0 = [];
+    setTimeout(() => {
+      const B = S.base, visible = S.panel && S.panel.clave === m.clave;
+      try { win.location.replace(m.url); } catch (_) { quitaMarco(m.clave); }
+      if (!visible) return;
+      const nb = /^#importar-nota/.test(hash) ? B.leerNota() : null;
+      if (nb && S.consulta && (!nb.paciente || !nb.paciente.pacienteId || nb.paciente.pacienteId === S.consulta.pxId)) { fundeNota(nb); cierra("panel"); return; }
+      cierra("panel");
+      if (/^#(importar|accion=)/.test(hash)) { if (S.consulta) cierra("consulta"); B.importar(hash); }
+    }, 0);
+    return true;
+  }
+  function fundeNota(nb) {
+    const c = S.consulta, n = nb.nota || {};
+    leeConsulta();
+    c.nota = juntar(c.nota, n.subjetivo); c.plan = juntar(c.plan, n.plan);
+    if (!c.dx.trim()) { c.dx = n.diagnostico || ""; c.cie10 = n.cie10 || ""; }
+    c.extra = { de: ES[nb.origen.app] ? ES[nb.origen.app][1] : "tu especialidad", app: nb.origen.app, tipo: n.tipo || "", motivo: n.motivo || "", exploracion: n.exploracion || "", signos: n.signos || {}, pronostico: n.pronostico || "" };
+    if (!extraTxt(c.extra)) c.extra = Object.assign(c.extra, { motivo: "Nota de " + c.extra.de });
+    S.base.notaRecibida();
+    pintaConsulta(); marcaCambio();
+    S.base.toast("Tu nota de " + c.extra.de + " ya está aquí. Revísala y guarda.");
+  }
+
+  /* ==================================================== Buscar */
+  function buscar() {
+    const B = S.base;
+    hoja('<h2 class="pr-h2">Buscar</h2><div class="pr-search-wrap">' + ic("pr-i-lupa") + '<input type="text" id="pr-b-q" placeholder="Paciente, escala o medicamento" aria-label="Buscar paciente, escala o medicamento" autocomplete="off" data-foco></div><div id="pr-b-r" class="pr-pane"></div>', () => {
+      const act = () => {
+        const crudo = $("pr-b-q").value.trim(), t = norm(crudo), sec = (x, h) => (h ? '<div class="pr-sec"><h3 class="pr-h3" style="font-size:17px">' + x + '</h3></div><div class="pr-lista">' + h + "</div>" : "");
+        if (t.length < 2) { $("pr-b-r").innerHTML = '<p class="pr-mut">Escribe al menos dos letras.</p>'; return; }
+        const px = B.recientes(9999).filter((x) => norm(nombrePx(x.p)).includes(t)).slice(0, 6).map((x) => filaPx(x.p, "", x.dx).replace('data-pr="px"', 'data-pr="b-px"')).join("");
+        const orden = [esp()].concat(Object.keys(ES).filter((e) => e !== esp())), vistas = [];
+        orden.forEach((e) => ES[e][2].forEach((h, i) => { if (norm(h[0]).includes(t) || (norm(ES[e][0]).includes(t) && i === 0)) vistas.push([e, i, norm(h[0]).includes(t) ? h[0] : ES[e][0]]); }));
+        const he = vistas.slice(0, 7).map((x) => '<button type="button" class="pr-fila" data-pr="b-herr" data-e="' + x[0] + '" data-i="' + (x[2] === ES[x[0]][0] ? -1 : x[1]) + '">' + icono(x[0]) + "<div><b>" + x[2] + '</b><span class="pr-l2">' + ES[x[0]][1] + '</span></div><span class="pr-chev" aria-hidden="true">' + ic("pr-i-chev") + "</span></button>").join("");
+        const md = esEstudiante() ? "" : B.medicamentos(t, 5).map((x) => '<button type="button" class="pr-fila" data-pr="b-med" data-m="' + esc(x) + '"><span class="pr-ini-px">' + ic("i-rx") + "</span><div><b>" + esc(x) + '</b><span class="pr-l2">Recetar</span></div><span class="pr-chev" aria-hidden="true">' + ic("pr-i-chev") + "</span></button>").join("");
+        $("pr-b-r").innerHTML = sec("Pacientes", px) + sec("Herramientas", he) + sec("Medicamentos", md) + (esp() === "anest" ? (px || he || md ? "" : '<p class="pr-mut">Nada coincide con «' + esc(crudo.slice(0, 40)) + "».</p>") : '<button type="button" class="btn btn-secondary" data-pr="b-app">Buscar «' + esc(crudo.slice(0, 40)) + "» en " + ES[esp()][1] + "</button>"); /* Anest no tiene buscador */
+      };
+      $("pr-b-q").addEventListener("input", act); act();
+    });
+  }
+
+  /* ==================================================== Toques */
+  function alToque(ev) {
+    const b = ev.target.closest ? ev.target.closest("[data-pr]") : null;
+    if (!b || !S.base || b === document.documentElement) return;
+    const a = b.dataset.pr, B = S.base;
+    if (a === "tab") ve(b.dataset.tab);
+    else if (a === "rol") { pon(K.rol, b.dataset.r); if (!B.hayCuenta()) { S.reg.paso = 1; pinta(); } else { const f = S.trasRol; S.trasRol = null; cierra("hoja"); if (f) f(); else { S.firma = ""; ["pr-mas", "pr-estudio"].forEach((x) => { $(x).dataset.f = ""; }); B.renderAll(); B.toast("Listo: " + ROLES[rol()][0] + "."); } } }
+    else if (a === "reg-esp") { pon(K.esp, b.dataset.e); S.reg.paso = 2; pinta(); }
+    else if (a === "reg-atras") { S.reg.paso = Math.max(0, S.reg.paso - 1); pinta(); }
+    else if (a === "activar") { if (!B.abierta()) { B.setTab("inicio"); B.toast("Entra con tu PIN para activarla."); try { localStorage.removeItem(K.activa); } catch (_) {} S.invitado = false; } else window.RAPrincipal.invitar(); }
+    else if (a === "clasica") { pon(K.activa, "0"); window.location.reload(); }
+    else if (a === "respaldo") recuperar();
+    else if (a === "pin") B.crearPin();
+    else if (a === "ahora-no") { pon(K.activa, "0"); cierra("hoja"); }
+    else if (a === "cambiar") cambiarEsp();
+    else if (a === "elegir-esp") elegida(b.dataset.e);
+    else if (a === "app") abrirApp(S.consulta ? S.consulta.esp : esp());
+    else if (a === "herr") { const e = S.consulta ? S.consulta.esp : esp(); abrirApp(e, ES[e][2][+b.dataset.i][1]); }
+    else if (a === "pag") abrirPag(b.dataset.k);
+    else if (a === "p-atras") cierra("panel");
+    else if (a === "reintentar") reintenta();
+    else if (a === "px") B.abrirExpediente(b.dataset.id);
+    else if (a === "seguir") atender(b.dataset.id);
+    else if (a === "cita") B.abrirCita(b.dataset.id);
+    else if (a === "nueva") quien();
+    else if (a === "nuevo") quien(true);
+    else if (a === "q-nuevo") formNuevo();
+    else if (a === "q-px") { cierra("hoja"); atender(b.dataset.id); }
+    else if (a === "q-al" || a === "q-sexo") { const on = b.getAttribute("aria-pressed") !== "true"; if (a === "q-sexo") document.querySelectorAll('[data-pr="q-sexo"]').forEach((x) => { x.setAttribute("aria-pressed", "false"); x.classList.remove("active"); }); b.setAttribute("aria-pressed", String(on)); b.classList.toggle("active", on); }
+    else if (a === "c-atras") cierra("consulta");
+    else if (a === "guardar") guardar(false);
+    else if (a === "guardar-rx") guardar(true);
+    else if (a === "quita-extra") { S.consulta.extra = null; pintaExtra(); marcaCambio(); }
+    else if (a === "completa") { const c = leeConsulta(), x = c.extra || {}; guardaYa(); B.notaCompleta({ tipo: x.tipo, motivo: x.motivo, signos: x.signos, exploracion: x.exploracion, pronostico: x.pronostico, subjetivo: c.nota, diagnostico: c.dx, cie10: c.cie10, plan: c.plan }, c.pxId); }
+    else if (a === "buscar") buscar();
+    else if (a === "b-px") { cierra("hoja"); B.abrirExpediente(b.dataset.id); }
+    else if (a === "b-herr") { cierra("hoja"); const h = ES[b.dataset.e][2][+b.dataset.i]; abrirApp(b.dataset.e, h ? h[1] : ""); }
+    else if (a === "b-med") { cierra("hoja"); B.buscarMedicamento(b.dataset.m); ve("receta"); }
+    else if (a === "b-app") { const t = $("pr-b-q").value.trim(); cierra("hoja"); abrirApp(esp(), "", t); }
+    else if (a === "agenda") B.abrirAgenda();
+    else if (a === "caja") B.abrirCaja();
+    else if (a === "perfil") ve("perfil");
+    else if (a === "guia-ok") { pon(K.guia, "1"); S.firma = ""; pinta(); }
+    else if (a === "guia") hojaGuia();
+    else if (a === "hoja-cerrar") cierra("hoja");
+    else if (a === "quien-soy") hoja('<h2 class="pr-h2">¿Quién eres?</h2><p class="pr-mut">Cambia lo que ves primero. Tus datos no se tocan.</p>' + rolesHtml(rol()) + '<button type="button" class="pr-liga" data-pr="clasica">Usar la vista clásica del Recetario</button>');
+    else if (a === "tema") { B.tema(); $("pr-mas").dataset.f = ""; pinta(); temaEnMarcos(); }
+    else if (a === "cerrar") B.bloquear();
+  }
+  function temaEnMarcos() { const o = document.body.classList.contains("dark"); Object.keys(S.marcos).forEach((k) => { try { S.marcos[k].el.contentDocument.body.classList.toggle("dark", o); } catch (_) {} }); }
+
+  /* ==================================================== Sesión */
+  function alAbrir() {
+    S.base.leerBorradores().then((x) => {
+      S.borradores = x && typeof x === "object" ? x : {};
+      const r = S.retomar, v = S.vuelve;
+      S.retomar = S.vuelve = null;
+      if (r && S.base.pacientes().some((p) => p.id === r)) atender(r); else { S.firma = ""; pinta(); }
+      /* Se bloqueó sola con una app abierta: regresa a la app, tal como estaba */
+      if (v && S.marcos[v.clave] && !S.panel && v.px === (S.consulta ? S.consulta.pxId : "")) { S.panel = v; muestraPanel(); }
+    }).catch(() => { S.borradores = {}; });
+    prepara(esp());
+  }
+  /* Al bloquear nada del paciente queda a la vista; la consulta abierta se retoma con el PIN */
+  function antesDeBloquear(razon) {
+    if (!S.base || S.pausa || !activa()) return;
+    S.auto = /sin uso|segundo plano/.test(String(razon || ""));
+    if (S.panel) traeNota(true);
+    if (S.consulta) S.retomar = S.consulta.pxId;
+    S.vuelve = S.auto && S.panel && S.panel.app ? S.panel : null;
+    guardaYa();
+  }
+  /* Si se bloqueó sola (5 min sin uso o 60 s en segundo plano), las apps siguen vivas pero ocultas y regresan tal cual: no se pierde una grabación
+     ni lo que ibas llenando. Una clase o Las 5 no tienen datos de pacientes: siguen a la vista. Si cierras tú la sesión, se cierra todo */
+  function alCerrar() {
+    clearTimeout(S.tGuarda); clearTimeout(S.tPrepara);
+    const queda = S.auto && S.panel && !S.panel.app;
+    S.consulta = null; S.borradores = {}; S.firma = "";
+    S.capas = S.capas.filter((c) => { if (queda && c.n === "panel") return true; $(EL[c.n]).classList.remove(c.n === "exp" ? "open" : "abierta"); return false; });
+    if (!queda) { S.panel = null; escondeMarcos(); }
+    if (!S.auto) Object.keys(S.marcos).forEach(quitaMarco);
+    capasListas();
+    ["pr-inicio", "pr-pacientes", "pr-consulta", "pr-hoja"].forEach((id) => { if ($(id)) $(id).innerHTML = ""; });
+    S.base.setTab("inicio");
+  }
+
+  window.RAPrincipal = {
+    version: VERSION,
+    activa,
+    estudiante: () => activa() && esEstudiante(),
+    abrir(app) { if (!activa() || !S.abierta || !ES[app]) return false; abrirApp(app); return true; },
+    recibe,
+    atender,
+    antesDeBloquear,
+    pinta,
+    notaEmitida(pxId, aReceta) {
+      if (!activa() || S.pausa || (!S.borradores[pxId] && !(S.consulta && S.consulta.pxId === pxId))) return;
+      delete S.borradores[pxId]; persiste("");
+      if (S.consulta && S.consulta.pxId === pxId) { S.consulta = null; cierra("consulta"); if (!aReceta) S.base.abrirExpediente(pxId); }
+    },
+    pausa(x) { S.pausa = !!x; if (!x) S.firma = ""; },
+    /* #registro o #registro=residente: el Hub y la portada mandan aquí con el perfil ya elegido */
+    registro(h) {
+      const m = /^#registro(?:=(general|residente|estudiante))?$/.exec(String(h || ""));
+      if (!m) return false;
+      if (lee(K.activa) === "0") { try { localStorage.removeItem(K.activa); } catch (_) {} }
+      if (m[1] && !lee("ra_v1_receta_boveda")) { pon(K.rol, m[1]); S.reg.paso = aqui() ? 0 : Math.max(S.reg.paso, 1); }
+      try { window.history.replaceState(window.history.state, "", window.location.pathname + window.location.search); } catch (_) {}
+      return true;
+    },
+    invitar() { S.invitado = true; if (lee(K.activa) === "0") { try { localStorage.removeItem(K.activa); } catch (_) {} } invita(); },
+    iniciar(base) { S.base = base; arma(); pinta(); },
+    /* Puras, para el autodiagnóstico */
+    util: { saludo, nombreCorto, agregado, juntar, extraTxt, dondeEsta, mismasIniciales, ES, ESTUDIO, CAMPO_NOTA, ROLES, PRACTICA, K }
+  };
+})();

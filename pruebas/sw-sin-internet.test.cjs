@@ -132,7 +132,7 @@ test("Recetario: la página, el catálogo, las plantillas y las pruebas son siem
   const v = html.match(/<h1>Recetario <span class="spec-pill">v([\d.]+)<\/span>/)[1];
   assert.match(sw, new RegExp(`const CACHE_NAME = "receta-assist-v${v.replace(".", "\\.")}";`));
   assert.match(sw, new RegExp(`const V = "\\?v=${v.replace(".", "\\.")}";`));
-  for (const f of ["catalogo.js", "plantillas.js", "selftest.js"]) assert.deepEqual([...html.matchAll(new RegExp(`"\\./${f.replace(".", "\\.")}([^"]*)"`, "g"))].map((m) => m[1]), [`?v=${v}`], f);
+  for (const f of ["catalogo.js", "plantillas.js", "selftest.js", "principal.js", "principal.css"]) assert.deepEqual([...html.matchAll(new RegExp(`"\\./${f.replace(".", "\\.")}([^"]*)"`, "g"))].map((m) => m[1]), [`?v=${v}`], f);
   // Ya instalada, se publica otra versión: ¿de cuál publicación es lo que recibe cada página?
   const n = navegador("/apps/receta/"), de = async (u) => { const r = await n.pedir(u); return r.status !== 200 ? "estado " + r.status : /NUEVA/.test(await r.text()) ? "nueva" : "instalada"; };
   await n.instalar(); await n.activar(); n.red.publicado = "NUEVA";
@@ -151,7 +151,7 @@ test("Recetario: la página, el catálogo, las plantillas y las pruebas son siem
 
 test("Recetario: lo que lleva ?v= no cambia sin subir la versión", () => {
   const sw = fs.readFileSync(path.join(RAIZ, "apps/receta/sw.js"), "utf8"), v = sw.match(/const V = "\?v=([\d.]+)";/)[1];
-  for (const f of ["catalogo.js", "plantillas.js", "selftest.js"]) {
+  for (const f of ["catalogo.js", "plantillas.js", "selftest.js", "principal.js", "principal.css"]) {
     const es = createHash("sha256").update(fs.readFileSync(path.join(RAIZ, "apps/receta", f), "utf8").replace(/\r\n/g, "\n")).digest("hex").slice(0, 12);
     assert.ok(sw.includes(`${f} ${es}`), `apps/receta/${f} cambió y la versión sigue en ${v}: los teléfonos no lo volverían a pedir. Sube la versión (CACHE_NAME, V y los ?v= de index.html) y pon su huella en sw.js: ${f} ${es}`);
   }

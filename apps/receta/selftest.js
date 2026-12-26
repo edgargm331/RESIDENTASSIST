@@ -2140,6 +2140,54 @@ window.RA_SELFTEST["receta"] = function (__raAmbito) {
           });
           return nuevasEsp && adSinRojo && pedSinRojo;
         });
+        t("176. v1.68 Página principal: las 15 especialidades de «Atender» están, cada una con seis herramientas distintas", () => {
+          const E = window.RAPrincipal.util.ES, ids = Object.keys(E), hoja = document.createDocumentFragment();
+          return ids.slice().sort().join() === Object.keys(ATENDER_APPS).sort().join() && ids.length === 15 && ids.every((k) => /\S Assist$/.test(E[k][1]) && E[k][2].length === 6 &&
+            [0, 1].every((c) => new Set(E[k][2].map((h) => h[c])).size === 6) && E[k][2].every((h) => hoja.querySelector(h[1]) === null));
+        });
+        t("177. v1.68 Página principal: te saluda por tu apellido, y al volver de una app solo entra a tu nota lo que agregaste ahí", () => {
+          const u = window.RAPrincipal.util;
+          return u.nombreCorto("Dra. Sofía Márquez Ruiz") === "Dra. Márquez" && u.nombreCorto("Dr. Juan de la Cruz Pérez") === "Dr. de la Cruz" && u.nombreCorto("Sofía Márquez") === "Sofía" && u.nombreCorto("") === "" &&
+            u.saludo(7) === "Buenos días" && u.saludo(13) === "Buenas tardes" && u.saludo(3) === "Buenas noches" &&
+            u.agregado("A", "A\nB") === "B" && u.agregado("A", "A") === "" && u.agregado("", "X") === "X" && u.agregado("A", "") === "" && u.juntar("Tos", "Dosis 5 mL") === "Tos\nDosis 5 mL" && u.juntar("", "X") === "X";
+        });
+        t("178. v1.68 La app de adentro tiene al mismo paciente que la consulta: se compara por iniciales, con acentos, partículas y las dos letras de TyO", () => {
+          const u = window.RAPrincipal.util.mismasIniciales;
+          return u("RFL", "Rosa Ficticia Lara") && u("R.F.L.", "Rosa Ficticia Lara") && u("RF · 61a", "Rosa Ficticia Lara") && u("ÁÑ · 90k", "Ángel Ñáñez") && u("M.D.L.L.P. · Qx · Peso 74 kg", "María de la Luz Pérez") &&
+            !u("MIC", "Rosa Ficticia Lara") && !u("Px", "Rosa Ficticia Lara") && !u("", "Rosa Ficticia Lara") && !u(null, "Rosa") && !u("RFL", "") && !u("RFLX", "Rosa Ficticia Lara");
+        });
+        t("179. v1.68 Caso de práctica: la marca vive en la ficha del paciente; su nota no pide cédula y la de un paciente real sí", () => {
+          const a = normalizePaciente({ nombres: "Mateo", apellidos: "Caso", practica: true }), b = normalizePaciente({ nombres: "Eva", apellidos: "Real" });
+          const falta = validateNota({ pacienteNombre: "X", subjetivo: "s", diagnostico: "d", plan: "p" }, { nombre: "Ana" });
+          return a.practica === true && normalizePaciente(a).practica === true && !("practica" in b) && falta.length === 1 && /^Cédula/.test(falta[0]) && sinCedula(falta, false).length === 1 && sinCedula(falta, true).length === 0 &&
+            window.RAPrincipal.util.PRACTICA.every((p) => p.practica === true && /práctica/.test(p.apellidos));
+        });
+        t("180. v1.68 Caso de práctica: el PDF de su nota y de su Historia clínica dice que no tiene validez clínica; el de un paciente real no", () => {
+          const pdf = (practica) => {
+            const px = normalizePaciente({ nombres: "Eva", apellidos: "Prueba", edad: 40, practica }), m = { nombre: "Dr. Uno", cedula: "1234567", domicilio: "Centro" };
+            const n = buildNotaRecord({ folioNum: 9, px, medico: m, tipo: "Consulta externa", subjetivo: "s", signos: {}, diagnostico: "d", plan: "p" });
+            if (px.practica) n.practica = true;
+            const hc = window.RAHC.nuevo({ app: "receta", fichaId: px.id, nombre: "Eva Prueba", edad: 40, sexo: "F", folio: "HC-000067", medico: m });
+            return [buildNotaPdfDoc(n, null, "marino", {}).output(), buildHcPdfDoc(hc, px, null, "marino", {}).output()].map((x) => x.includes("SIN VALIDEZ CL"));
+          };
+          return pdf(true).every(Boolean) && pdf(false).every((x) => !x);
+        });
+        await ta("181. v1.68 La consulta sin guardar queda cifrada en su propia sección y no se abre con la llave de otra cuenta", async () => {
+          const llave = () => importNonExtractableDek(crypto.getRandomValues(new Uint8Array(32))), dek = await llave(), x = { px_1: { nota: "SecretoConsulta", ts: 1 } };
+          const enc = await encryptSection("consulta", x, dek, "vault_C"), de = async (sec, k, v) => { try { return JSON.stringify(await decryptSection(sec, enc, k, v, {})); } catch (_) { return "no abre"; } };
+          return !/SecretoConsulta/.test(enc) && (await de("consulta", dek, "vault_C")) === JSON.stringify(x) && (await de("consulta", await llave(), "vault_C")) === "no abre" && (await de("notas", dek, "vault_C")) === "no abre" &&
+            vaultKeyList().includes(RK("consulta")) && !RAC.keys.isSecret(RK("consulta"));
+        });
+        t("182. v1.68 Página principal: el enlace de registro solo acepta los tres perfiles, los marcos son solo de este sitio y nadie más puede avisarle", () => {
+          const R = window.RAPrincipal, csp = document.querySelector('meta[http-equiv="Content-Security-Policy"]').content;
+          return Object.keys(R.util.ROLES).join() === "general,residente,estudiante" && R.registro("#registro=otro") === false && R.registro("#importar") === false && R.registro("") === false &&
+            R.util.dondeEsta("Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) Safari/604.1", 5, false) === "safari" && R.util.dondeEsta("Mozilla/5.0 (iPhone) Safari/604.1", 5, true) === "" && R.util.dondeEsta("Mozilla/5.0 (Linux; Android 15) Chrome/140 Mobile", 5, false) === "" && R.util.dondeEsta("Mozilla/5.0 (iPhone) Instagram 300.0", 5, false) === "Instagram" &&
+            R.recibe("#importar-nota", window) === false && /frame-src 'self'(;|$)/.test(csp) && Object.keys(R.util.K).every((k) => R.util.K[k].indexOf("ra_v1_") === 0);
+        });
+        t("183. v1.68 Experiencia para usuarios nuevos: copiar código de recuperación y clave propia para cerrar la guía inicial", () => {
+          const K = window.RAPrincipal.util.K;
+          return !!$("btn-rec-copy") && K.guia === "ra_v1_principal_guia" && ALLERGY_CLASSES.length >= 18 && ALLERGY_CLASSES.slice(0, 4).map((a) => a[0]).join() === "betalactamico_penicilina,betalactamico_cefalosporina,sulfonamida,aine";
+        });
         const passCount = res.filter((x) => x.pass).length;
         const fails = res.filter((x) => !x.pass).map((x) => x.name);
         $("selftest-output").innerHTML = fails.length === 0

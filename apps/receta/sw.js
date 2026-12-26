@@ -1,18 +1,20 @@
-// sw.js — Service Worker Offline-First para Recetario v1.67 (residentassist.app/apps/receta/)
+// sw.js — Service Worker Offline-First para Recetario v1.68 (residentassist.app/apps/receta/)
 // Candado LFPDPPP: solo cachea activos estáticos del mismo origen por GET; CERO caché de API o POST.
 // La página se guarda como "./" y nunca como "./index.html": Cloudflare lo redirige y la instalación completa fallaba (v1.0 a v1.63).
 // Lo propio que cambia con cada versión se pide con ?v=<versión>: con internet, página y catálogo son siempre de la misma versión;
 // sin internet se abre el juego completo que quedó instalado. Al subir de versión cambian CACHE_NAME, V y los ?v= de index.html.
 
-const CACHE_NAME = "receta-assist-v1.67";
-const V = "?v=1.67";
+const CACHE_NAME = "receta-assist-v1.68";
+const V = "?v=1.68";
 // Huella de esos archivos (la revisa pruebas/sw-sin-internet.test.cjs). Si uno cambia, sube la versión: con la misma, el teléfono ya no lo pide.
-// catalogo.js c28ceeb6383e · plantillas.js 0a7fcc18e123 · selftest.js 2ec6e217c251
+// catalogo.js c28ceeb6383e · plantillas.js 0a7fcc18e123 · selftest.js a23460b5ed61 · principal.js 1c80e7c51d63 · principal.css 8ca7f5c11667
 const CACHE_PREFIX = "receta-assist-";
 const CORE_ASSETS = [
   "./",
   "./catalogo.js" + V,
   "./plantillas.js" + V,
+  "./principal.js" + V,
+  "./principal.css" + V,
   "./jspdf.umd.min.js",
   "../../core/ra-core-1.1.js",
   "../../core/ra-cie10-1.0.js",
@@ -25,7 +27,9 @@ const CORE_ASSETS = [
   "../../core/ra-cloud-1.0.js",
   "../../core/ra-qr-1.0.js"
 ];
-const OPTIONAL_ASSETS = ["./selftest.js" + V, "./manifest.json", "./icon.svg", "./icon-180.png", "../../fonts/crimson-pro.woff2", "../../fonts/commissioner.woff2"];
+// Los íconos de las apps que se abren desde la página principal
+const ICONOS = ["mg", "pedi", "gyo", "mi", "cx", "tyo", "urg", "anest", "uci", "psiq", "geri", "orl", "oftalmo", "derma", "radio", "enarm", "study", "ritmo"].map((a) => "../" + a + "/icon.svg");
+const OPTIONAL_ASSETS = [...ICONOS, "./selftest.js" + V, "./manifest.json", "./icon.svg", "./icon-180.png", "../../fonts/crimson-pro.woff2", "../../fonts/commissioner.woff2"];
 
 function shouldCacheRequest(request) {
   if (!request || request.method !== "GET") return false;

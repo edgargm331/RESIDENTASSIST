@@ -15,10 +15,10 @@ Los códigos QR ya impresos apuntan a estas direcciones con `?de=cartel`, `?de=t
 
 Medicina Interna no tiene dirección corta a propósito: `enarm_mi_c007` (tromboembolia pulmonar) sigue pendiente de revisión clínica.
 
-**Pendiente:**
+**Resuelto con la página principal (Recetario v1.68 + Hub v0.42):**
 
-- Cuando el registro del Recetario esté publicado (`/apps/receta/#registro=residente`), `/r1/` lo pone como botón principal. El cambio se hace en la página; los carteles y anuncios no se tocan.
-- `sitemap.xml` (lo lleva la sesión de la página principal): sumar `/sin-senal/` y `/r1/`. `/las5/` no, porque es `noindex`.
+- `/r1/` ya lleva el botón principal «Armar mi página de residente» hacia `/apps/receta/#registro=residente`.
+- `sitemap.xml` ya incluye `/sin-senal/` y `/r1/` (`/las5/` no, porque es `noindex`).
 
 ## Cuándo
 

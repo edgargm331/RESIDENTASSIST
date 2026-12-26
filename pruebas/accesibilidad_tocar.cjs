@@ -30,7 +30,7 @@ const N = Number(process.argv[3]) || 30;
 const PIN = '482913';
 // Campos sin nombre que ya cuenta la línea base de accesibilidad.cjs: se imprimen y no hacen fallar. Se quitan de aquí en la
 // versión del Recetario que les ponga nombre.
-const CONOCIDOS = { receta: ['bk-pass', 'bk-pass2', 'px-search', 'rx-tpl-q', 'rx-cat-q', 'rx-cat-cap', 'hist-search', 'est-free', 'caja-nota'] };
+const CONOCIDOS = {}; // los 9 del Recetario se corrigieron en la v1.68
 const MAX_VUELTAS = 60; // veces que un toque puede cambiar, recargar o bloquear una página antes de darla por no terminada
 const PELIGRO = 'eliminar|borrar|quitar todo|fin de guardia|purg|reinici|restablec|vaciar|cerrar sesi|cerrar el d|salir|imprimir|print|pdf|descarg|export|respald|importar|compartir|copiar|prueba|probar|autodiagn|whatsapp|enviar|mandar|llamar|grabar|dictar|micr|escucha|consent|instalar|actualizar|recargar|limpiar|bloquear|candado|\\bpin\\b|olvid|desinstal|cobr|anular|emitir|solicitar|agendar|sincroniz|iniciar sesi|crear cuenta|crear mi cuenta|face id|huella|passkey|conectar|cancelar suscr|pagar|comprar|suscrib|checkout|elegir plan|mejorar plan|cambiar plan';
 

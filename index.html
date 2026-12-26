@@ -3,6 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <script>
+    /* v0.42 · Tu página principal (docs/PLAN-PAGINA-PRINCIPAL.md). Adentro de ella, volver al Hub solo le avisa; afuera, si la tienes encendida, el Hub te lleva.
+       Con ?apps se queda el catálogo («Todas las apps», «Usar las apps sin entrar») mientras esta pestaña siga abierta. */
+    (function () {
+      try {
+        var d = document.documentElement, q = location.search, apps = /[?&]apps\b/.test(q);
+        if (window.parent !== window) {
+          if (!apps && window.parent.RAPrincipal && window.parent.RAPrincipal.recibe("", window)) { window.stop(); return; }
+          d.dataset.raDentro = "1";
+          return;
+        }
+        if (apps) { sessionStorage.setItem("ra_v1_hub_apps", "1"); return; }
+        if (localStorage.getItem("ra_v1_principal") === "1" && sessionStorage.getItem("ra_v1_hub_apps") !== "1" && !location.hash && /^(\?de=[\w-]*)?$/.test(q)) {
+          d.style.visibility = "hidden";
+          setTimeout(function () { d.style.visibility = ""; }, 4000);
+          location.replace("./apps/receta/");
+        }
+      } catch (_) {}
+    })();
+  </script>
   <meta name="description" content="Resident Assist — Plataforma clínica offline-first por especialidades médicas en México. Escalas determinísticas, protocolos, recetas Art. 29-30 RIS y notas NOM-004." />
   <link rel="canonical" href="https://residentassist.app/" />
   <meta property="og:type" content="website" />
@@ -611,6 +631,30 @@
     ======================================================= */
     .ra-greet, .ra-plan-mini, .ra-quick-edit, .ra-tabbar, .ra-group-lbl, .ra-view-title, #sec-mas, #sec-estudio { display: none; }
     .ra-tab .cie-pill-dot, .hbtn#btn-cie10 .ic { display: none; }
+    /* v0.42 · Tu página principal */
+    .hub-casa { display: grid; gap: 10px; margin: 0 0 14px; padding: 16px; border: 1px solid var(--gold-line); border-radius: 22px; background: var(--card); box-shadow: 0 2px 12px rgba(40, 30, 15, 0.05); }
+    body.dark .hub-casa { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04); }
+    .hub-casa.hidden, .hub-casa > div { display: none; }
+    .hub-casa[data-modo="registro"] > .casa-registro, .hub-casa[data-modo="estrena"] > .casa-estrena, .hub-casa[data-modo="volver"] > .casa-volver { display: grid; gap: 10px; }
+    .hub-casa h3 { font-family: var(--font-display); font-size: 24px; font-weight: 600; letter-spacing: -0.018em; line-height: 1.1; margin: 0; }
+    .hub-casa p { margin: 0; font-size: 14px; line-height: 1.45; color: var(--text-2); }
+    .casa-roles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .casa-roles a {
+      display: grid; place-items: center; min-height: 54px; padding: 6px 8px; text-align: center; text-decoration: none; color: var(--text);
+      font-size: 14px; font-weight: 600; line-height: 1.2; border: 1px solid var(--line-2); border-radius: 15px; background: var(--tint-2);
+      transition: border-color 0.16s ease, background-color 0.15s ease;
+    }
+    .casa-roles a:hover { border-color: var(--gold-line); background: var(--tint-1); }
+    .casa-no { justify-self: start; min-height: 36px; padding: 0; border: 0; background: none; color: var(--muted); font-size: 13.5px; text-decoration: underline; text-underline-offset: 3px; }
+    .casa-fila { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .casa-fila b { font-weight: 600; }
+    @media (min-width: 860px) {
+      .hub-casa { padding: 18px 22px; }
+      .hub-casa[data-modo="registro"] > .casa-registro { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 6px 24px; }
+      .hub-casa[data-modo="registro"] > .casa-registro h3, .hub-casa[data-modo="registro"] > .casa-registro p, .hub-casa[data-modo="registro"] > .casa-registro .casa-no { grid-column: 1; }
+      .hub-casa[data-modo="registro"] > .casa-registro .casa-roles { grid-column: 2; grid-row: 1 / 4; min-width: 390px; }
+    }
+    html[data-ra-dentro] .app-header { display: none; } /* la página principal ya tiene el suyo */
     .hub-welcome-bar {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
       padding: 8px 12px; margin: 0 0 12px; border-radius: 14px;
@@ -954,7 +998,7 @@
       <div class="brand">
         <svg class="brand-sym" aria-hidden="true"><use href="#ra-simbolo"/></svg>
         <div class="brand-copy">
-          <h1><span class="brand-name">Resident Assist</span> <span class="ver-pill">v0.41</span></h1>
+          <h1><span class="brand-name">Resident Assist</span> <span class="ver-pill">v0.42</span></h1>
           <span class="domain-lbl" id="header-sub">Tu compañero de estudio y guardia</span>
         </div>
       </div>
@@ -985,6 +1029,24 @@
       <div class="ra-greet" id="ra-greet">
         <h2 class="ra-greet-h" id="ra-greet-h">Hola</h2>
         <div class="ra-greet-sub"><span id="ra-greet-date"></span><span class="ra-dot-ok" aria-hidden="true"></span><span>Offline · datos solo en tu teléfono</span></div>
+      </div>
+      <div class="hub-casa hidden" id="hub-casa">
+        <div class="casa-registro">
+          <h3>¿Quién eres?</h3>
+          <p>Elige tu perfil para abrir la app de tu especialidad y tu expediente en una sola pantalla.</p>
+          <div class="casa-roles">
+            <a href="./apps/receta/#registro=general">Médico general</a>
+            <a href="./apps/receta/#registro=residente">Residente</a>
+            <a href="./apps/receta/#registro=estudiante">Estudiante</a>
+          </div>
+          <button type="button" class="casa-no" data-casa-no>Ahora no, solo quiero las apps</button>
+        </div>
+        <div class="casa-estrena">
+          <h3>Estrena tu página principal</h3>
+          <p>Tu expediente y la app de tu especialidad en una sola pantalla. Tus pacientes y tus recetas quedan igual.</p>
+          <div class="casa-fila"><button type="button" class="casa-no" data-casa-no>Ahora no</button><a class="btn btn-secondary btn-sm" href="./apps/receta/#registro">Abrirla</a></div>
+        </div>
+        <div class="casa-volver"><div class="casa-fila"><b>Tu página principal</b><a class="btn btn-secondary btn-sm" id="btn-casa-volver" href="./apps/receta/">Volver</a></div></div>
       </div>
       <div class="hub-welcome-bar hidden" id="hub-welcome-bar">
         <div class="hub-welcome-txt">Perfil médico en 30 s<small>Guarda tu nombre, cédula y especialidad favorita solo en este dispositivo.</small></div>
@@ -1233,7 +1295,7 @@
   <footer class="site-foot">
     <div class="foot-grid">
       <div>
-        <div class="foot-brand"><svg class="brand-sym" aria-hidden="true"><use href="#ra-simbolo"/></svg>Resident Assist <span class="foot-ver">v0.41</span></div>
+        <div class="foot-brand"><svg class="brand-sym" aria-hidden="true"><use href="#ra-simbolo"/></svg>Resident Assist <span class="foot-ver">v0.42</span></div>
         <p class="foot-copy">Herramienta de apoyo clínico determinístico para residentes y médicos en México. No sustituye el juicio clínico ni los protocolos institucionales. Privacidad LFPDPPP: los datos de pacientes permanecen únicamente en este dispositivo.</p>
       </div>
       <div class="foot-links">
@@ -2228,14 +2290,14 @@
           id: "receta",
           name: "Recetario",
           appName: "Recetario",
-          version: "v1.67",
+          version: "v1.68",
           status: "live",
           group: "spec",
           href: "./apps/receta/",
           icon: "./apps/receta/icon.svg",
-          desc: "Recetario médico offline con inicio de sesión por PIN o Face ID/huella (todo cifrado en el teléfono), firma, logo, sello y marca de agua cifrados, exportación local HL7 FHIR R4 (Bundle/document), catálogo de 403 genéricos (sin dosis sugeridas), 222 plantillas por padecimiento en 15 especialidades (adulto y pediatría por peso), autocompletado CIE-10 OMS, alertas RIS art. 29–30 / R1 / PDE5 / doble anticoagulante, solicitud de estudios, hoja de referencia (NOM-004), resultados cifrados (LAB), agenda cifrada y PDF en el dispositivo. Sin IA.",
-          tags: ["HL7 FHIR R4 local", "Expediente Fase 1–4", "Consultorio Lite", "Alertas R1 · PDE5 · Anticoag.", "403 genéricos", "222 plantillas · 15 esp.", "CIE-10 offline", "175 pruebas"],
-          keywords: ["recetario", "expediente", "historia clinica", "nota evolucion", "soap", "nom-004", "receta", "prescripcion", "plantillas", "especialidades", "medicamentos", "cofepris", "controlados", "pdf", "ris", "alergias"]
+          desc: "Tu página principal: expediente, recetas y la app de tu especialidad en una sola pantalla. Recetario médico offline con inicio de sesión por PIN o Face ID/huella (todo cifrado en el teléfono), firma, logo, sello y marca de agua cifrados, exportación local HL7 FHIR R4 (Bundle/document), catálogo de 403 genéricos (sin dosis sugeridas), 222 plantillas por padecimiento en 15 especialidades (adulto y pediatría por peso), autocompletado CIE-10 OMS, alertas RIS art. 29–30 / R1 / PDE5 / doble anticoagulante, solicitud de estudios, hoja de referencia (NOM-004), resultados cifrados (LAB), agenda cifrada y PDF en el dispositivo. Sin IA.",
+          tags: ["HL7 FHIR R4 local", "Expediente Fase 1–4", "Consultorio Lite", "Alertas R1 · PDE5 · Anticoag.", "403 genéricos", "222 plantillas · 15 esp.", "CIE-10 offline", "183 pruebas"],
+          keywords: ["recetario", "pagina principal", "registro", "expediente", "historia clinica", "nota evolucion", "soap", "nom-004", "receta", "prescripcion", "plantillas", "especialidades", "medicamentos", "cofepris", "controlados", "pdf", "ris", "alergias"]
         },
         {
           id: "uci",
@@ -4017,15 +4079,30 @@
         $("stat-med-ok").textContent = nom ? "Listo" : "Local";
       }
 
+      /* v0.42 · Tu página principal: a quien no tiene cuenta le pregunta quién es, a quien ya la tenía se la ofrece, y a quien salió al catálogo lo regresa */
+      function refreshCasa() {
+        const c = $("hub-casa");
+        if (!c) return "";
+        let cuenta = null, on = null, skip = "";
+        try { cuenta = localStorage.getItem(K("receta_boveda")); on = localStorage.getItem(K("principal")); skip = localStorage.getItem(K("hub_casa_skip")) || ""; } catch {}
+        const modo = document.documentElement.dataset.raDentro === "1" ? "" : cuenta && on === "1" ? "volver" : skip === "1" || (cuenta && on === "0") ? "" : cuenta ? "estrena" : "registro";
+        c.dataset.modo = modo;
+        c.classList.toggle("hidden", !modo);
+        return modo;
+      }
+      if ($("hub-casa")) $("hub-casa").addEventListener("click", (e) => {
+        if (e.target.closest("[data-casa-no]")) { safeSetItem(K("hub_casa_skip"), "1"); refreshWelcomeBar(); }
+        if (e.target.closest("#btn-casa-volver")) { try { sessionStorage.removeItem("ra_v1_hub_apps"); } catch {} }
+      });
       function refreshWelcomeBar() {
-        const bar = $("hub-welcome-bar");
+        const casa = refreshCasa(), bar = $("hub-welcome-bar");
         if (!bar) return;
         let nom = "", skip = "";
         try {
           nom = (localStorage.getItem(K("med_nombre")) || localStorage.getItem("tyo_medico") || "").trim();
           skip = localStorage.getItem(K("hub_welcome_skip")) || "";
         } catch {}
-        bar.classList.toggle("hidden", !!nom || skip === "1");
+        bar.classList.toggle("hidden", !!nom || skip === "1" || !!casa || document.documentElement.dataset.raDentro === "1");
       }
       /* Hub v0.34 · Plan Consultorio paso 4: alta en 3 pantallas cortas (mismas claves de perfil) */
       let wStep = 1;

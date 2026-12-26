@@ -20,13 +20,8 @@ const ARCHIVOS = [
   ...fs.readdirSync(path.join(ROOT, "core")).filter((f) => f.endsWith(".js")).sort().map((f) => `core/${f}`)
 ];
 
-// Pendientes conocidos: se corrigen en la próxima versión del Recetario y entonces se quitan de aquí.
-const PENDIENTES = {
-  "apps/receta/index.html": [
-    "#bk-pass", "#bk-pass2", "#px-search", "#rx-tpl-q", "#rx-cat-q", "#rx-cat-cap", "#hist-search", "#est-free", "#caja-nota",
-    'placeholder="Nota corta (opcional)"', "js-px-del", "btn-sm js-del"
-  ]
-};
+// Pendientes conocidos: se corrigen en la próxima versión de esa app y entonces se quitan de aquí. (Los 12 del Recetario se fueron en la v1.68.)
+const PENDIENTES = {};
 // No son un problema: el nombre llega por otro lado que este barrido no puede ver.
 const SIN_PROBLEMA = {
   "apps/mg/index.html": [
