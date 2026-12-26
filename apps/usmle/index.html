@@ -1999,9 +1999,9 @@
     if ("serviceWorker" in navigator && location.protocol !== "file:") {
       navigator.serviceWorker.register("./sw.js").then((reg) => {
         reg.addEventListener("updatefound", () => {
-          const nw = reg.installing; if (!nw) return;
+          const nw = reg.installing, habia = !!reg.active; /* la primera vez no hay versión anterior, aunque la portada ya controle la página */ if (!nw) return;
           nw.addEventListener("statechange", () => {
-            if (nw.state === "installed" && navigator.serviceWorker.controller) {
+            if (nw.state === "installed" && habia) {
               openSheet("Nueva versión disponible", '<p class="cfg-help">Hay contenido o mejoras nuevas de USMLE Assist. Tu avance se conserva.</p>', [
                 { label: "Actualizar ahora", cls: "btn-primary", fn: () => { if (S.sim) guardarSim(); nw.postMessage("SKIP_WAITING"); setTimeout(() => location.reload(), 300); } },
                 { label: "Más tarde", cls: "btn-secondary" }

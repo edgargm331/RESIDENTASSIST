@@ -97,15 +97,15 @@ const BORRADOR = () => {
   };
 
   /** La portada ya controla la página (su service worker cubre todo el sitio): la app no debe creer que por eso ya había otra versión suya. */
-  const PRIMERA = ['receta', 'tyo'], v2 = (base, id) => base + '/apps/' + id + '/?r=2';
+  const CALLADAS = ['anest', 'geri', 'psiq', 'ritmo'], v2 = (base, id) => base + '/apps/' + id + '/?r=2';
   const primera = async (id) => {
     const sitio = PUBLICADO ? null : await comoCloudflare(), base = PUBLICADO || sitio.base, ctx = await b.newContext({ viewport: { width: 390, height: 844 } }), p = await ctx.newPage(); let cargas = 0;
     await p.goto(base + '/', { waitUntil: 'load', timeout: 40000 }); const portada = await p.waitForFunction(() => !!navigator.serviceWorker.controller, null, { timeout: TOPE }).then(() => true, () => false);
     p.on('load', () => { cargas++; }); await p.goto(base + '/apps/' + id + '/', { waitUntil: 'load', timeout: 40000 });
     const suya = await p.waitForFunction((a) => ((navigator.serviceWorker.controller || {}).scriptURL || '').endsWith('/apps/' + a + '/sw.js'), id, { timeout: TOPE }).then(() => true, () => false); await p.waitForTimeout(1500);
-    const anuncio = () => p.evaluate(() => [...document.querySelectorAll('#pwa-update-bar, .sheet')].filter((e) => e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden' && /versi[oó]n/i.test(e.textContent)).map((e) => e.textContent.replace(/\s+/g, ' ').trim().slice(0, 60)).join(' | ')), aviso = await anuncio();
+    const anuncio = () => p.evaluate(() => [...document.querySelectorAll('#pwa-update-bar, #sheet')].filter((e) => e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden' && /versi[oó]n/i.test(e.textContent)).map((e) => e.textContent.replace(/\s+/g, ' ').trim().slice(0, 60)).join(' | ')), aviso = await anuncio();
     ok(`${id}: la primera visita desde la portada no se recarga sola ni anuncia otra versión`, portada && suya && cargas === 1 && !aviso, [portada ? '' : 'la portada no quedó guardada', suya ? '' : 'la app no quedó guardada', cargas === 1 ? '' : cargas + ' cargas', aviso].filter(Boolean).join(' · '));
-    if (sitio && suya) {
+    if (sitio && suya && !CALLADAS.includes(id)) { // esas cuatro cambian de versión sin avisar
       sitio.otra.sw = id; cargas = 0; await p.goto(v2(base, id), { waitUntil: 'load', timeout: 40000 }); let dice = '';
       for (const ini = Date.now(); !dice && Date.now() - ini < TOPE;) { await p.waitForTimeout(400); dice = await anuncio().catch(() => ''); }
       ok(`${id}: cuando sí hay otra versión, la anuncia y espera a que la aceptes`, !!dice && cargas === 1, dice || 'no la anunció');
@@ -176,7 +176,7 @@ const BORRADOR = () => {
   };
 
   const cola = lista.map((id) => [id, () => una(id)]);
-  lista.filter((id) => PRIMERA.includes(id)).forEach((id) => cola.push([id + ', primera visita', () => primera(id)]));
+  lista.filter((id) => id !== 'hub').forEach((id) => cola.push([id + ', primera visita', () => primera(id)]));
   if (!PUBLICADO && lista.includes('receta')) cola.push(['Recetario, versión nueva', actualizarRecetario]);
   await Promise.all(Array.from({ length: Math.min(JUNTAS, cola.length) }, async () => { while (cola.length) { const [id, fn] = cola.shift(); await fn().catch((e) => ok(id + ': la prueba no terminó', false, e.message.split('\n')[0])); } }));
   await b.close();

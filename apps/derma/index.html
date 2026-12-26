@@ -4351,10 +4351,10 @@
       if ("serviceWorker" in navigator) {
         navigator.serviceWorker.register("./sw.js").then((reg) => {
           reg.addEventListener("updatefound", () => {
-            const nw = reg.installing;
+            const nw = reg.installing, habia = !!reg.active; /* la primera vez no hay versión anterior, aunque la portada ya controle la página */
             if (!nw) return;
             nw.addEventListener("statechange", () => {
-              if (nw.state === "installed" && navigator.serviceWorker.controller) {
+              if (nw.state === "installed" && habia) {
                 $("pwa-update-bar").classList.remove("hidden");
                 $("btn-pwa-reload").onclick = () => { nw.postMessage({ type: "SKIP_WAITING" }); window.location.reload(); };
               }

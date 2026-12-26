@@ -87,7 +87,7 @@ Plataforma de apps de guardia **offline-first** para residentes y médicos en M�
 - **Cambios por script:** escribe un script por app (`herramientas/parches/patch_<id>_vX.Y.py`). Cada reemplazo es `rep(viejo, nuevo, veces)` y falla si el conteo no coincide. Nada de reescribir bloques grandes a mano.
 - **Cada versión:**
   - Sube la versión visible.
-  - Sube `CACHE_NAME` en `sw.js` (`<id>-assist-vX.Y`); su limpieza solo borra cachés de su propio prefijo.
+  - Sube `CACHE_NAME` en `sw.js` (`<id>-assist-vX.Y`); su limpieza solo borra cachés de su propio prefijo. Para saber si ya había una versión anterior, usa `reg.active`, nunca `navigator.serviceWorker.controller`: la portada controla todo el sitio y daba avisos falsos en la primera visita.
   - Actualiza el contador de pruebas en todos sus textos.
   - Agrega al menos una prueba al autodiagnóstico.
   - Actualiza la tarjeta en `SPECIALTIES` del Hub.

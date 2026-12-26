@@ -6048,10 +6048,10 @@
     navigator.serviceWorker.register("./sw.js").then(function (reg) {
       if (reg.waiting) $("pwa-update-bar").classList.remove("hidden");
       reg.addEventListener("updatefound", function () {
-        var nw = reg.installing;
+        var nw = reg.installing, habia = !!reg.active; /* la primera vez no hay versión anterior, aunque la portada ya controle la página */
         if (!nw) return;
         nw.addEventListener("statechange", function () {
-          if (nw.state === "installed" && navigator.serviceWorker.controller) {
+          if (nw.state === "installed" && habia) {
             $("pwa-update-bar").classList.remove("hidden");
           }
         });

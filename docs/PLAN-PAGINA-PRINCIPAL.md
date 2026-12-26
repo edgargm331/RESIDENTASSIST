@@ -72,7 +72,7 @@ La revisión de la v1.68 encontró cuatro caminos por los que un dato podía que
 
 - **Portada (Hub v0.43):** si ninguna app ha guardado nada, se ve una sola pregunta. El catálogo queda abajo y en «Ahora no, solo quiero las apps».
 - **Cada herramienta dice para qué sirve** (tercer dato de `ES`, tomado del título que tiene adentro de su app) y se busca por el problema: «trombosis» encuentra Caprini.
-- **La primera visita desde la portada** ya no anuncia «Nueva versión lista» ni recarga la app: el service worker de la portada cubre todo el sitio y las apps lo tomaban por una versión suya anterior. Corregido en el Recetario v1.69 y TyO v87; lo vigila `pruebas/e2e_sin_internet.cjs`.
+- **La primera visita desde la portada** ya no anuncia «Nueva versión lista» ni recarga la app: el service worker de la portada cubre todo el sitio y las apps lo tomaban por una versión suya anterior. Corregido en el Recetario v1.69, TyO v87 y las otras 14 apps (`patch_primera_visita.py`, sin cambio de versión: a quien ya las usa no le pasaba); lo vigila `pruebas/e2e_sin_internet.cjs`.
 - **«Probar con un paciente ficticio»** abre una consulta de práctica, marcada en la ficha, la nota y los PDF. «Primeros pasos» sigue hasta registrar a un paciente real.
 
 ## Caso de práctica
