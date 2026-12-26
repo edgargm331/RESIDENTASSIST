@@ -97,7 +97,7 @@ test("Hub: pregunta quién eres con los tres perfiles, y ?apps siempre deja el c
 test("Recetario: una app que regresa adentro solo avisa; la vista clásica no se esconde", () => {
   const guion = receta.match(/<script>\n\s*\/\* v1\.68 · Dentro de la página principal[\s\S]*?<\/script>/)[0].replace(/<\/?script>/g, "").split("(function () {\n      try {\n        var t =")[0];
   const abre = ({ principal = null, cuenta = null, padre = null }) => {
-    const m = { d: {} }, w = { stop() { m.a = "se detuvo"; } }; w.parent = padre ? { RAPrincipal: { recibe: () => true } } : w;
+    const m = { d: {} }, w = { stop() { m.a = "se detuvo"; }, addEventListener() { } }; w.parent = padre ? { RAPrincipal: { recibe: () => true } } : w;
     vm.runInNewContext(guion, { window: w, document: { documentElement: { dataset: m.d } }, location: { hash: "#importar-nota" }, localStorage: { getItem: (k) => (k === "ra_v1_principal" ? principal : cuenta) } });
     return m.a || (m.d.pr === "espera" ? "página principal" : "clásica");
   };
@@ -106,4 +106,29 @@ test("Recetario: una app que regresa adentro solo avisa; la vista clásica no se
   assert.equal(abre({ principal: "1", cuenta: "{}" }), "página principal");
   assert.equal(abre({ cuenta: "{}" }), "clásica", "cuentas de antes: se les ofrece al entrar");
   assert.equal(abre({ principal: "0" }), "clásica");
+});
+
+test("si la página principal no arranca, al terminar de cargar sale la vista clásica; mientras tanto no se asoma", () => {
+  const guion = receta.match(/<script>\n\s*\/\* v1\.68 · Dentro de la página principal[\s\S]*?<\/script>/)[0].replace(/<\/?script>/g, "").split("(function () {\n      try {\n        var t =")[0];
+  for (const [arranco, queda] of [[false, "falla"], [true, "lista"]]) {
+    const d = {}; let alCargar = null, luego = null; const w = { addEventListener: (t, f) => { if (t === "load") alCargar = f; } }; w.parent = w;
+    vm.runInNewContext(guion, { window: w, document: { documentElement: { dataset: d } }, location: { hash: "" }, localStorage: { getItem: () => null }, setTimeout: (f) => { luego = f; } });
+    assert.equal(d.pr, "espera"); if (arranco) d.pr = "lista"; alCargar(); luego(); assert.equal(d.pr, queda);
+  }
+  assert.match(estilos, /html\[data-pr="espera"\] body > \* \{ visibility: hidden; animation: pr-asoma 0s 30s forwards; \}/);
+});
+
+test("la portada y el Recetario adelantan todos los archivos que piden al abrir, en orden y con la misma dirección (si no, bajarían dos veces)", () => {
+  for (const [nombre, html] of [["portada", hub], ["Recetario", receta]]) {
+    const pide = [...html.matchAll(/<script src="([^"]+)"><\/script>/g)].map((m) => m[1]), antes = [...html.matchAll(/<link rel="preload" as="script"[^>]* href="([^"]+)"/g)].map((m) => m[1]);
+    assert.ok(pide.length >= 10, nombre); assert.deepEqual(antes, pide, nombre);
+    assert.ok(html.indexOf('rel="preload"') > html.indexOf('http-equiv="Content-Security-Policy"'), nombre + ": después de la política de seguridad");
+  }
+});
+
+test("la portada pregunta «¿Quién eres?» sin esperar a ningún archivo: su guion va pegado a la pregunta y sus opciones son enlaces", () => {
+  const i = hub.indexOf('id="hub-casa"'), g = hub.indexOf("document.documentElement.dataset.nuevo) (function (c)"), archivos = hub.indexOf('<script src="./core/');
+  assert.ok(i > 0 && g > i && archivos > g);
+  for (const r of Object.keys(ROLES)) assert.ok(hub.includes(`href="./apps/receta/#registro=${r}"`), r);
+  assert.ok(hub.includes('<a class="casa-no" href="./?apps" data-casa-no>'));
 });

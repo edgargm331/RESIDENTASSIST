@@ -1,4 +1,4 @@
-# Página principal (Recetario v1.69 + Hub v0.43)
+# Página principal (Recetario v1.70 + Hub v0.44)
 
 **Qué pidió el médico (24 y 25 dic 2026):** una página principal hecha con el Recetario, que pida registrarse y decir si eres médico general, residente o estudiante; con el Expediente a la mano y la app de tu especialidad ahí mismo, que se pueda cambiar cuando quieras, «de una manera fluida y sin trabas»; y simplificarla para usuarios nuevos sin perder funcionalidad ni calidad. Vio la maqueta y respondió «IMPLEMENTALO».
 
@@ -72,6 +72,10 @@ La revisión de la v1.68 encontró cuatro caminos por los que un dato podía que
 
 - **Portada (Hub v0.43):** si ninguna app ha guardado nada, se ve una sola pregunta. El catálogo queda abajo y en «Ahora no, solo quiero las apps».
 - **Cada herramienta dice para qué sirve** (tercer dato de `ES`, tomado del título que tiene adentro de su app) y se busca por el problema: «trombosis» encuentra Caprini.
+- **Con red lenta (Hub v0.44 y Recetario v1.70).** Medido con 1.6 Mbps y un teléfono modesto: «¿Quién eres?» pasó de 13 s a 3 s, y el registro, de 8.6 s a 6.2 s.
+  - La pregunta sale con el primer pintado y sus opciones son enlaces: no espera a ningún archivo.
+  - Los archivos bajan a la vez. Con la política de seguridad escrita en la página (meta CSP), Chrome no adelanta descargas y bajaban de uno en uno; por eso van listados arriba con `preload`. Si agregas un `<script src>`, agrégalo también ahí: lo vigila `principal.test.cjs`.
+  - Mientras abre dice «Abriendo tu página…». La vista anterior ya no se asoma; solo sale si algo falló. Se oculta lo de adentro y no el `<body>`, porque Safari no pinta nada con el cuerpo oculto.
 - **La primera visita desde la portada** ya no anuncia «Nueva versión lista» ni recarga la app: el service worker de la portada cubre todo el sitio y las apps lo tomaban por una versión suya anterior. Corregido en el Recetario v1.69, TyO v87 y las otras 14 apps (`patch_primera_visita.py`, sin cambio de versión: a quien ya las usa no le pasaba); lo vigila `pruebas/e2e_sin_internet.cjs`.
 - **«Probar con un paciente ficticio»** abre una consulta de práctica, marcada en la ficha, la nota y los PDF. «Primeros pasos» sigue hasta registrar a un paciente real.
 
@@ -90,7 +94,7 @@ Lo que se registra en Safari no aparece en el ícono de la pantalla de inicio, y
 ## Pruebas
 
 - `node --test pruebas/principal.test.cjs`: sin navegador, corre en GitHub.
-- `node pruebas/e2e_principal.cjs`: 29 recorridos, cerca de 1 min y medio. `otranota`, `datosdistintos`, `grabando` y `otrareceta` cuidan lo de «Seguridad del paciente»; `nuevo` y `hub`, la primera vez. `TODAS=1` abre las 90 herramientas; `RA_BROWSER=webkit`, con el motor del iPhone.
+- `node pruebas/e2e_principal.cjs`: 30 recorridos, cerca de 1 min y medio. `otranota`, `datosdistintos`, `grabando` y `otrareceta` cuidan lo de «Seguridad del paciente»; `nuevo`, `hub` y `lenta` (red lenta), la primera vez. `TODAS=1` abre las 90 herramientas; `RA_BROWSER=webkit`, con el motor del iPhone.
 - Las pruebas de antes recorren la vista clásica: `_pw.cjs` la deja puesta, salvo con `launch({ principal: true })`.
 
 ## Riesgo que se acepta a sabiendas

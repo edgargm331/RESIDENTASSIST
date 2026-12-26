@@ -1,4 +1,4 @@
-// Página principal del Recetario (v1.69; docs/PLAN-PAGINA-PRINCIPAL.md), como la usa un médico: del registro a la nota guardada.
+// Página principal del Recetario (v1.70; docs/PLAN-PAGINA-PRINCIPAL.md), como la usa un médico: del registro a la nota guardada.
 // Cada recorrido va en su propio navegador limpio y corren 5 a la vez (cerca de 1 min en total). Solo pacientes ficticios.
 // Uso: BASE=http://localhost:8111 node pruebas/e2e_principal.cjs [recorrido…]    (sin nombres, todos)
 //   TODAS=1            las 90 herramientas en vez de 2 por app (tarda cerca de 1 min más)
@@ -394,6 +394,17 @@ recorridos.hub = async ({ p, ok, foto }) => {
   ok('Con cuenta, residentassist.app abre tu página principal', (await cae('/')) && (await cae('/?de=wa'))); ok('Un enlace a una sección del Hub se respeta', !(await cae('/?r=1#sec-mas')));
   await p.goto(BASE + '/apps/receta/'); await pausa(p, 400); await p.click('.pr-afuera a'); await pausa(p, 900); ok('«Usar las apps sin entrar» abre el catálogo y ahí se queda', (await seVe(p, '#spec-grid')) && !(await cae('/')) && (await seVe(p, '.casa-volver'))); await foto('volver');
   await p.click('#btn-casa-volver'); await pausa(p, 900); ok('«Volver» regresa, y el Hub vuelve a llevarte', /apps\/receta/.test(p.url()) && (await cae('/')));
+};
+
+/* Red lenta: cada .js tarda 6 s. La portada pregunta sin esperarlos y el Recetario avisa que está abriendo, sin enseñar la vista anterior */
+recorridos.lenta = async ({ p, c, ok, foto }) => {
+  await c.route(/\.js(\?|$)/, async (r) => { await new Promise((s) => setTimeout(s, 6000)); await r.continue().catch(() => {}); }); const clasica = (x = p) => x.evaluate(() => { const n = document.querySelector('.app-header .brand-left'); return !!n && n.getClientRects().length > 0 && getComputedStyle(n).visibility === 'visible'; });
+  let t0 = Date.now(); await p.goto(BASE + '/', { waitUntil: 'commit' }); const sale = await p.waitForSelector('.casa-registro h3', { state: 'visible', timeout: 5500 }).then(() => Date.now() - t0, () => 0), antes = await p.evaluate(() => !window.RAPlans); if (!WK) await foto('portada'); ok('Con red lenta la portada pregunta sin esperar a los archivos', sale > 0 && sale < 5500 && antes, sale); /* en WebKit la foto espera a que todo termine */
+  await p.click('.casa-roles a[href$="residente"]', { noWaitAfter: true }); await p.waitForURL(/apps\/receta/, { waitUntil: 'commit' }); t0 = Date.now(); await p.waitForFunction(() => document.documentElement.dataset.pr === 'espera' && document.body); await pausa(p, 4800);
+  const r = await p.evaluate(() => ({ dice: getComputedStyle(document.documentElement, '::before').content, ve: getComputedStyle(document.documentElement, '::before').opacity, oscuro: document.body.classList.contains('dark') })); ok('El Recetario avisa que está abriendo y no enseña la vista anterior (antes salía a los 4 s)', /Abriendo tu página/.test(r.dice) && /La primera vez/.test(r.dice) && r.ve === '1' && r.oscuro && !(await clasica()), r); if (!WK) await foto('abriendo');
+  await p.waitForFunction(() => /¿Cuál es tu especialidad\?/.test(document.body.innerText), null, { timeout: 30000 }); ok('Los 10 archivos bajan a la vez: abre en lo que tarda uno, no en lo que tardan todos', Date.now() - t0 < 20000 && (await p.evaluate(() => getComputedStyle(document.documentElement, '::before').content)) === 'none', Date.now() - t0);
+  const c2 = await navegador.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' }), p2 = await c2.newPage(); await c2.route('**/principal.js*', (x) => x.abort()); await p2.goto(BASE + '/apps/receta/'); await pausa(p2, 2400);
+  ok('Si la página principal no llega, sale la vista clásica', await clasica(p2), await p2.evaluate(() => document.documentElement.dataset.pr)); await c2.close();
 };
 
 recorridos.acceso = async ({ p, ok }) => {

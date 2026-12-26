@@ -132,7 +132,7 @@ test("Recetario: la página, el catálogo, las plantillas y las pruebas son siem
   const v = html.match(/<h1>Recetario <span class="spec-pill">v([\d.]+)<\/span>/)[1];
   assert.match(sw, new RegExp(`const CACHE_NAME = "receta-assist-v${v.replace(".", "\\.")}";`));
   assert.match(sw, new RegExp(`const V = "\\?v=${v.replace(".", "\\.")}";`));
-  for (const f of ["catalogo.js", "plantillas.js", "selftest.js", "principal.js", "principal.css"]) assert.deepEqual([...html.matchAll(new RegExp(`"\\./${f.replace(".", "\\.")}([^"]*)"`, "g"))].map((m) => m[1]), [`?v=${v}`], f);
+  for (const f of ["catalogo.js", "plantillas.js", "selftest.js", "principal.js", "principal.css"]) assert.deepEqual([...new Set([...html.matchAll(new RegExp(`"\\./${f.replace(".", "\\.")}([^"]*)"`, "g"))].map((m) => m[1]))], [`?v=${v}`], f); // se nombra dos veces: al adelantarlo (preload) y al pedirlo
   // Ya instalada, se publica otra versión: ¿de cuál publicación es lo que recibe cada página?
   const n = navegador("/apps/receta/"), de = async (u) => { const r = await n.pedir(u); return r.status !== 200 ? "estado " + r.status : /NUEVA/.test(await r.text()) ? "nueva" : "instalada"; };
   await n.instalar(); await n.activar(); n.red.publicado = "NUEVA";

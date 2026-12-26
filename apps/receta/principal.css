@@ -1,8 +1,19 @@
 /* Recetario · Página principal (docs/PLAN-PAGINA-PRINCIPAL.md). Usa las variables y las clases del Recetario; lo propio empieza con «pr-».
    Clases del body: pr-reg = registro · pr-on = página principal encendida · pr-abierta = con sesión · pr-estudiante. */
-/* Mientras arranca no se asoma la vista clásica; si algo falla, aparece sola a los 4 s */
-html[data-pr="espera"] body { visibility: hidden; animation: pr-asoma 0s 4s forwards; }
+/* Mientras arranca no se asoma la vista clásica. v1.70: con red lenta salía a los 4 s, en blanco y sin responder; ahora se avisa que está abriendo.
+   Si algo falló, index.html la muestra al terminar de cargar; los 30 s son el último recurso.
+   Se oculta lo de adentro y no el <body>: con el cuerpo oculto, Safari no pinta nada hasta terminar de cargar y en el iPhone el aviso no salía */
+html[data-pr="espera"] body > * { visibility: hidden; animation: pr-asoma 0s 30s forwards; }
+html[data-pr="espera"]::before, html[data-pr="espera"]::after { position: fixed; left: 0; right: 0; opacity: 0; animation: pr-avisa 0.3s 0.6s forwards, pr-calla 0s 30s forwards; }
+html[data-pr="espera"]::before { content: "Abriendo tu página…"; top: 50%; padding: 0 24px; text-align: center; white-space: pre-line; font: 500 17px/1.6 "Commissioner", system-ui, sans-serif; color: #c9c2b6; }
+html[data-pr="espera"][data-pr-nueva]::before { content: "Abriendo tu página…\A La primera vez tarda unos segundos."; }
+html[data-pr="espera"][data-init-theme="light"]::before { color: #5d564c; }
+html[data-pr="espera"]::after { content: ""; top: calc(50% - 54px); width: 24px; height: 24px; margin: 0 auto; border: 3px solid rgba(183, 134, 44, 0.28); border-top-color: #c4933a; border-radius: 50%; animation-name: pr-avisa, pr-calla, pr-gira; animation-duration: 0.3s, 0s, 0.9s; animation-delay: 0.6s, 30s, 0s; animation-iteration-count: 1, 1, infinite; animation-timing-function: ease, ease, linear; }
 @keyframes pr-asoma { to { visibility: visible; } }
+@keyframes pr-avisa { to { opacity: 1; } }
+@keyframes pr-calla { to { opacity: 0; } }
+@keyframes pr-gira { to { transform: rotate(1turn); } }
+@media (prefers-reduced-motion: reduce) { html[data-pr="espera"]::after { animation-duration: 0.3s, 0s, 0s; } }
 
 /* ---------- Superficies, elevación y tacto ---------- */
 body.pr-on { --pr-elev: 0 1px 2px rgba(40, 30, 15, 0.05), 0 4px 14px rgba(40, 30, 15, 0.04); --pr-elev-hi: 0 2px 6px rgba(40, 30, 15, 0.07), 0 10px 26px rgba(40, 30, 15, 0.06); }

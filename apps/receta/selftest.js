@@ -2209,6 +2209,10 @@ window.RA_SELFTEST["receta"] = function (__raAmbito) {
           const ES = window.RAPrincipal.util.ES, L = Object.keys(ES).reduce((a, k) => a.concat(ES[k][2]), []), px = normalizePaciente({ nombres: "Elena", apellidos: "Caso", practica: true });
           return L.length === 90 && L.every((h) => typeof h[2] === "string" && h[2].length >= 4 && h[2].length <= 32) && buildResumenClinicoPdfDoc(px, { hc: null, notas: [], recetas: [], estudios: [], refs: [], consents: [], resultados: [] }, null, "marino", {}).output().includes("SIN VALIDEZ CL");
         });
+        t("188. v1.70 La página adelanta la descarga de sus 10 archivos, con la misma dirección que los pide", () => {
+          const pide = [...document.querySelectorAll("script[src]")].map((x) => x.getAttribute("src")), antes = [...document.querySelectorAll('link[rel="preload"][as="script"]')].map((x) => x.getAttribute("href"));
+          return antes.length === 10 && antes.every((x) => pide.includes(x)) && document.documentElement.dataset.pr !== "espera";
+        });
         const passCount = res.filter((x) => x.pass).length;
         const fails = res.filter((x) => !x.pass).map((x) => x.name);
         $("selftest-output").innerHTML = fails.length === 0
