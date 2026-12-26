@@ -2188,6 +2188,27 @@ window.RA_SELFTEST["receta"] = function (__raAmbito) {
           const K = window.RAPrincipal.util.K;
           return !!$("btn-rec-copy") && K.guia === "ra_v1_principal_guia" && ALLERGY_CLASSES.length >= 18 && ALLERGY_CLASSES.slice(0, 4).map((a) => a[0]).join() === "betalactamico_penicilina,betalactamico_cefalosporina,sulfonamida,aine";
         });
+        t("184. v1.69 La nota de otro paciente no entra a la consulta: ni sin número de expediente, ni con el de otro, ni con otro nombre", () => {
+          const e = window.RAPrincipal.util.esDe, p = { id: "px-ana", nombres: "Ana", apellidos: "Pérez Ruiz" };
+          return e({ pacienteId: "px-ana", nombre: "Ana Perez Ruiz" }, p) && e({ pacienteId: "px-ana", nombre: "A.P.R." }, p) && e({ pacienteId: "px-ana", nombre: "" }, p) &&
+            !e({ pacienteId: "", nombre: "Ana Pérez Ruiz" }, p) && !e({ pacienteId: "px-beto", nombre: "Ana Pérez Ruiz" }, p) && !e({ pacienteId: "px-ana", nombre: "Beto Soto" }, p) && !e(null, p);
+        });
+        t("185. v1.69 Si la app de adentro tiene otro peso, otra edad o le falta una alergia, se avisa antes de calcular", () => {
+          const dif = (f, b, h) => window.RAPrincipal.util.distinto(Object.assign({ peso: 61, edad: 6, alergias: "Penicilinas", bl: true }, f), Object.assign({ pesoKg: 61, edad: 6, alergias: { clases: ["betalactamico_penicilina"], texto: "" } }, b), h, (c) => (ALLERGY_CLASSES.find((x) => x[0] === c) || [c, c])[1]);
+          return !dif().length && /61 kg \(aquí 16 kg\)/.test(dif({}, { pesoKg: 16 })[0]) && /edad 6/.test(dif({}, { edad: 9 })[0]) && /no tiene su alergia/.test(dif({ alergias: "", bl: false })[0]) &&
+            /no están completas/.test(dif({}, { alergias: { clases: ["betalactamico_penicilina", "aine"], texto: "" } })[0]) && !dif({ alergias: "Clindamicina, AINE", bl: false }, { alergias: { clases: ["lincosamida", "aine"], texto: "" } }).length &&
+            /otro paciente con el mismo nombre/.test(dif({}, { pesoKg: null }, true)[0]) && !dif({ peso: 0 }, {}).length;
+        });
+        t("186. v1.69 A la app viajan todas las alergias: las marcadas y la escrita, con su nombre; y al regresar no se toman por nuevas", () => {
+          const a = (c, x) => buildAtenderPayload({ id: "px-1", nombres: "Ana", apellidos: "Pérez", alergiasClases: c, alergiasTexto: x }, "mg").paciente.alergias;
+          const ida = a(["aine"], "látex");
+          return /AINE/.test(ida.texto) && /látex/.test(ida.texto) && ida.clases.join() === "aine" && a(["aine"], "").texto === "" && a([], "látex").texto === "látex" && /Clindamicina/.test(a(["lincosamida"], "").texto) &&
+            !pxUnion({ alergiasClases: ["aine"], alergiasTexto: "látex" }, { alergias: { clases: [], texto: ida.texto } }).diffs.length && pxUnion({ alergiasClases: ["aine"] }, { alergias: { clases: [], texto: "AINEs, yodo" } }).diffs.length === 1;
+        });
+        t("187. v1.69 Las 90 herramientas dicen para qué sirven, y los casos de práctica no se exportan como documento clínico", () => {
+          const ES = window.RAPrincipal.util.ES, L = Object.keys(ES).reduce((a, k) => a.concat(ES[k][2]), []), px = normalizePaciente({ nombres: "Elena", apellidos: "Caso", practica: true });
+          return L.length === 90 && L.every((h) => typeof h[2] === "string" && h[2].length >= 4 && h[2].length <= 32) && buildResumenClinicoPdfDoc(px, { hc: null, notas: [], recetas: [], estudios: [], refs: [], consents: [], resultados: [] }, null, "marino", {}).output().includes("SIN VALIDEZ CL");
+        });
         const passCount = res.filter((x) => x.pass).length;
         const fails = res.filter((x) => !x.pass).map((x) => x.name);
         $("selftest-output").innerHTML = fails.length === 0

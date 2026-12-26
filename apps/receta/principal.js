@@ -8,7 +8,7 @@
 (function () {
   "use strict";
   const VERSION = "1.0.0";
-  const K = { activa: "ra_v1_principal", rol: "ra_v1_perfil_rol", esp: "ra_v1_principal_esp", guia: "ra_v1_principal_guia" };
+  const K = { activa: "ra_v1_principal", rol: "ra_v1_perfil_rol", esp: "ra_v1_principal_esp", guia: "ra_v1_principal_guia", invitada: "ra_v1_principal_invitada" };
   const MAX_MARCOS = 3, MAX_BORRADORES = 20;
 
   const ROLES = {
@@ -16,24 +16,24 @@
     residente: ["Residente", "Guardia, pacientes y estudio"],
     estudiante: ["Estudiante", "ENARM, clases y casos de práctica"]
   };
-  /* id: [especialidad, app, seis herramientas con el botón de la app que las abre]. Lo vigila pruebas/principal.test.cjs */
+  /* id: [especialidad, app, seis herramientas: nombre, botón de la app que la abre y para qué sirve (lo que dice su título adentro)]. Lo vigila pruebas/principal.test.cjs */
   const Q = (x) => '[data-qact="' + x + '"]', C = (x) => '[data-calc="' + x + '"]', J = (x) => '.quick-chip[data-jump="' + x + '"]', U = (x) => '.quick-chip[data-jump-sub="' + x + '"]', G = (x) => '[data-panel="' + x + '"]';
   const ES = {
-    mg: ["Medicina General", "MG Assist", [["NEWS2", Q("urg-news2")], ["Función renal", C("renal")], ["Centor / McIsaac", C("centor")], ["FINDRISC", C("findrisc")], ["Presión arterial y metas", C("hta")], ["Nota de consulta", Q("nota-ce")]]],
-    pedi: ["Pediatría", "Pedi Assist", [["mg/kg → mL", Q("calc-dosis")], ["Vitales por edad", Q("calc-vitales")], ["Líquidos IV", Q("calc-liq")], ["Crecimiento", C("crec")], ["Vacunación MX", Q("calc-vac")], ["Nota pediátrica", Q("nota-pedi")]]],
-    gyo: ["Ginecología", "GyO Assist", [["SDG y FPP", Q("calc-sdg")], ["Preeclampsia", Q("urg-pree")], ["Índice de Bishop", C("bishop")], ["Código Mater", Q("urg-hpp")], ["Diabetes gestacional", C("dmg")], ["Nota de parto", Q("nota-parto")]]],
-    mi: ["Medicina Interna", "MI Assist", [["Gasometría", Q("calc-gaso")], ["Sodio y osmolaridad", Q("calc-sodio")], ["Insulina en piso", Q("calc-insulina")], ["CHA₂DS₂-VASc", C("fa")], ["Child · MELD", C("hepato")], ["Nota SOAP", Q("nota-soap")]]],
-    cx: ["Cirugía", "Cx Assist", [["Alvarado", Q("urg-alvarado")], ["Tokio TG18", Q("urg-tg18")], ["BISAP", Q("urg-bisap")], ["Caprini", C("caprini")], ["Clavien-Dindo", C("clavien")], ["Nota postquirúrgica", Q("nota-postqx")]]],
-    tyo: ["Traumatología", "TyO Assist", [["Clasificación de fracturas", Q("calc-clasif")], ["Fractura expuesta", Q("rx-expuesta")], ["Caprini", C("caprini")], ["Compartimental", Q("calc-compart")], ["Función renal", Q("calc-renal")], ["Evolución rápida", Q("nota-evol")]]],
-    urg: ["Urgencias", "Urg Assist", [["Vasoactivos", U("calc-bombas")], ["ACLS", U("crit-acls")], ["Sepsis 1 h", U("crit-sepsis")], ["Código EVC", U("calc-evc")], ["Secuencia rápida", U("calc-sri")], ["Nota NOM-004", '.quick-chip[data-jump-tab="tab-notas"]']]],
-    anest: ["Anestesiología", "Anest Assist", [["Vía aérea difícil", C("c-va")], ["ASA · Lee · Apfel", C("c-riesgo")], ["Bombas TIVA", C("c-tiva")], ["Anestésicos locales", C("c-al")], ["Ventilación protectora", C("c-vent")], ["Pesos e inducción", C("c-pesos")]]],
-    uci: ["Terapia Intensiva", "UCI Assist", [["SOFA", Q("sofa")], ["P/F", Q("pf")], ["VT 6 mL/kg", Q("vt")], ["Noradrenalina", Q("norad")], ["APACHE II", C("apache")], ["RASS · CAM-ICU", Q("rass")]]],
-    psiq: ["Psiquiatría", "Psiq Assist", [["PHQ-9", '[data-scale="phq9"]'], ["GAD-7", '[data-scale="gad7"]'], ["C-SSRS", J("scale:suicida")], ["CIWA-Ar", J("urg:ciwa")], ["QTc", J("scale:qtc")], ["Nota NOM-004", J("tab:notas")]]],
-    geri: ["Geriatría", "Geri Assist", [["4AT", J("agudos:ag-delirium")], ["Barthel", J("vgi:vgi-barthel")], ["Lawton y Katz", G("vgi-lawton")], ["ACB · Beers", J("vgi:vgi-acb")], ["Renal geriátrico", G("vgi-renal")], ["Nota VGI", J("notas:")]]],
-    orl: ["Otorrino", "ORL Assist", [["HINTS", Q("urg-hints")], ["Centor", Q("calc-centor")], ["Epistaxis", Q("urg-epi")], ["House-Brackmann", Q("calc-bell")], ["Audiometría", Q("more-audio")], ["Nota de consulta", Q("nota-ce")]]],
-    oftalmo: ["Oftalmología", "Oftalmo Assist", [["Ojo rojo", Q("rojo")], ["Trauma · OTS", Q("ots")], ["Glaucoma agudo", Q("acg")], ["Pérdida visual", Q("pvs")], ["Agudeza visual", Q("av")], ["Nota de consulta", Q("nota")]]],
-    derma: ["Dermatología", "Derma Assist", [["SCORTEN", Q("calc-scorten")], ["PASI", C("pasi")], ["SCORAD", C("scorad")], ["ABCDE", C("abcde")], ["Corticoide y FTU", Q("calc-ctop")], ["Nota", Q("nota-ce")]]],
-    radio: ["Radiología", "Radio Assist", [["TI-RADS", Q("tirads")], ["BI-RADS", Q("birads")], ["Lung-RADS", Q("lung")], ["Fleischner", Q("fleischner")], ["TFG y contraste", Q("tfg")], ["Rx de tórax", Q("rxtor")]]]
+    mg: ["Medicina General", "MG Assist", [["NEWS2", Q("urg-news2"), "Deterioro clínico"], ["Función renal", C("renal"), "Filtrado y ajuste de dosis"], ["Centor / McIsaac", C("centor"), "Faringoamigdalitis"], ["FINDRISC", C("findrisc"), "Riesgo de diabetes a 10 años"], ["Presión arterial y metas", C("hta"), "Estadio de hipertensión"], ["Nota de consulta", Q("nota-ce"), "Para el expediente"]]],
+    pedi: ["Pediatría", "Pedi Assist", [["mg/kg → mL", Q("calc-dosis"), "Dosis por peso en mL"], ["Vitales por edad", Q("calc-vitales"), "Qué es normal a su edad"], ["Líquidos IV", Q("calc-liq"), "Holliday-Segar y déficit"], ["Crecimiento", C("crec"), "Peso esperado e IMC"], ["Vacunación MX", Q("calc-vac"), "Esquema nacional por edad"], ["Nota pediátrica", Q("nota-pedi"), "Para el expediente"]]],
+    gyo: ["Ginecología", "GyO Assist", [["SDG y FPP", Q("calc-sdg"), "Semanas y fecha de parto"], ["Preeclampsia", Q("urg-pree"), "Criterios de severidad"], ["Índice de Bishop", C("bishop"), "Inducción del parto"], ["Código Mater", Q("urg-hpp"), "Hemorragia obstétrica"], ["Diabetes gestacional", C("dmg"), "Curva de 75 g"], ["Nota de parto", Q("nota-parto"), "Para el expediente"]]],
+    mi: ["Medicina Interna", "MI Assist", [["Gasometría", Q("calc-gaso"), "Trastorno ácido-base"], ["Sodio y osmolaridad", Q("calc-sodio"), "Corrección del sodio"], ["Insulina en piso", Q("calc-insulina"), "Basal-bolo por peso"], ["CHA₂DS₂-VASc", C("fa"), "Anticoagulación en FA"], ["Child · MELD", C("hepato"), "Gravedad de la cirrosis"], ["Nota SOAP", Q("nota-soap"), "Para el expediente"]]],
+    cx: ["Cirugía", "Cx Assist", [["Alvarado", Q("urg-alvarado"), "Apendicitis"], ["Tokio TG18", Q("urg-tg18"), "Colecistitis aguda"], ["BISAP", Q("urg-bisap"), "Pancreatitis aguda"], ["Caprini", C("caprini"), "Riesgo de trombosis"], ["Clavien-Dindo", C("clavien"), "Complicaciones postoperatorias"], ["Nota postquirúrgica", Q("nota-postqx"), "Para el expediente"]]],
+    tyo: ["Traumatología", "TyO Assist", [["Clasificación de fracturas", Q("calc-clasif"), "Atlas con láminas"], ["Fractura expuesta", Q("rx-expuesta"), "Protocolo y antibiótico"], ["Caprini", C("caprini"), "Riesgo de trombosis"], ["Compartimental", Q("calc-compart"), "Vigilancia del síndrome"], ["Función renal", Q("calc-renal"), "Filtrado y ajuste de dosis"], ["Evolución rápida", Q("nota-evol"), "Nota del día"]]],
+    urg: ["Urgencias", "Urg Assist", [["Vasoactivos", U("calc-bombas"), "mL/h de cada infusión"], ["ACLS", U("crit-acls"), "Paro cardiaco en adulto"], ["Sepsis 1 h", U("crit-sepsis"), "Paquete de la primera hora"], ["Código EVC", U("calc-evc"), "NIHSS y trombólisis"], ["Secuencia rápida", U("calc-sri"), "Intubación: dosis por peso"], ["Nota NOM-004", '.quick-chip[data-jump-tab="tab-notas"]', "Para el expediente"]]],
+    anest: ["Anestesiología", "Anest Assist", [["Vía aérea difícil", C("c-va"), "Predictores y STOP-BANG"], ["ASA · Lee · Apfel", C("c-riesgo"), "Riesgo antes de operar"], ["Bombas TIVA", C("c-tiva"), "mL/h de cada infusión"], ["Anestésicos locales", C("c-al"), "Dosis máxima y LAST"], ["Ventilación protectora", C("c-vent"), "Volumen por peso predicho"], ["Pesos e inducción", C("c-pesos"), "Dosis de inducción"]]],
+    uci: ["Terapia Intensiva", "UCI Assist", [["SOFA", Q("sofa"), "Disfunción de órganos"], ["P/F", Q("pf"), "Gravedad del SDRA"], ["VT 6 mL/kg", Q("vt"), "Volumen por peso predicho"], ["Noradrenalina", Q("norad"), "mL/h de la infusión"], ["APACHE II", C("apache"), "Gravedad en 24 h"], ["RASS · CAM-ICU", Q("rass"), "Sedación y delirium"]]],
+    psiq: ["Psiquiatría", "Psiq Assist", [["PHQ-9", '[data-scale="phq9"]', "Depresión"], ["GAD-7", '[data-scale="gad7"]', "Ansiedad generalizada"], ["C-SSRS", J("scale:suicida"), "Riesgo suicida"], ["CIWA-Ar", J("urg:ciwa"), "Abstinencia alcohólica"], ["QTc", J("scale:qtc"), "QT corregido"], ["Nota NOM-004", J("tab:notas"), "Para el expediente"]]],
+    geri: ["Geriatría", "Geri Assist", [["4AT", J("agudos:ag-delirium"), "Delirium"], ["Barthel", J("vgi:vgi-barthel"), "Actividades básicas"], ["Lawton y Katz", G("vgi-lawton"), "Independencia diaria"], ["ACB · Beers", J("vgi:vgi-acb"), "Fármacos de riesgo"], ["Renal geriátrico", G("vgi-renal"), "Filtrado en mayores"], ["Nota VGI", J("notas:"), "Para el expediente"]]],
+    orl: ["Otorrino", "ORL Assist", [["HINTS", Q("urg-hints"), "Vértigo agudo"], ["Centor", Q("calc-centor"), "Faringoamigdalitis"], ["Epistaxis", Q("urg-epi"), "Conducta y banderas rojas"], ["House-Brackmann", Q("calc-bell"), "Parálisis facial"], ["Audiometría", Q("more-audio"), "Estudio de la audición"], ["Nota de consulta", Q("nota-ce"), "Para el expediente"]]],
+    oftalmo: ["Oftalmología", "Oftalmo Assist", [["Ojo rojo", Q("rojo"), "Banderas rojas"], ["Trauma · OTS", Q("ots"), "Pronóstico visual"], ["Glaucoma agudo", Q("acg"), "Ángulo cerrado"], ["Pérdida visual", Q("pvs"), "Pérdida súbita"], ["Agudeza visual", Q("av"), "Registro por ojo"], ["Nota de consulta", Q("nota"), "Para el expediente"]]],
+    derma: ["Dermatología", "Derma Assist", [["SCORTEN", Q("calc-scorten"), "Necrólisis epidérmica"], ["PASI", C("pasi"), "Psoriasis"], ["SCORAD", C("scorad"), "Dermatitis atópica"], ["ABCDE", C("abcde"), "Lesión pigmentada"], ["Corticoide y FTU", Q("calc-ctop"), "Potencia y cantidad"], ["Nota", Q("nota-ce"), "Para el expediente"]]],
+    radio: ["Radiología", "Radio Assist", [["TI-RADS", Q("tirads"), "Nódulo tiroideo"], ["BI-RADS", Q("birads"), "Mama"], ["Lung-RADS", Q("lung"), "Tamizaje de pulmón"], ["Fleischner", Q("fleischner"), "Nódulo pulmonar incidental"], ["TFG y contraste", Q("tfg"), "Contraste yodado y riñón"], ["Rx de tórax", Q("rxtor"), "Lectura paso a paso"]]]
   };
   /* Dónde escribe cada app lo que mandas con «Enviar a nota»; en las demás es #nota-input */
   const CAMPO_NOTA = { psiq: ["nota-raw"], urg: ["note-hpi", "note-exam", "note-results", "note-plan"], anest: ["nota-editor"], radio: ["radio-informe-input"] };
@@ -86,7 +86,7 @@
   const iniciales = (p) => ((String(p.nombres || "").trim()[0] || "") + (String(p.apellidos || "").trim()[0] || "")).toUpperCase();
   const nombrePx = (p) => (String(p.nombres || "") + " " + String(p.apellidos || "")).trim();
   function edadPx(p) {
-    const a = Number(p.edad), m = Number(p.edadMeses);
+    const a = p.fechaNac ? 0 : Number(p.edad), m = p.fechaNac ? 0 : Number(p.edadMeses);
     if (a > 0) return a + (a === 1 ? " año" : " años");
     if (m > 0) return m + (m === 1 ? " mes" : " meses");
     const x = S.base ? S.base.edadMeses(p) : null;
@@ -219,7 +219,7 @@
     deCasa(reg || on);
     if (reg) { $("pr-cab").innerHTML = MARCA; pintaRegistro(); return; }
     if (!on) {
-      if (ab && lee(K.activa) === null && !S.invitado && !B.hayPendiente()) { S.invitado = true; setTimeout(invita, 500); }
+      if (ab && lee(K.activa) === null && lee(K.invitada) !== "1" && !S.invitado && !B.hayPendiente()) { S.invitado = true; setTimeout(invita, 500); }
       if (cuenta && !$("pr-activar")) {
         const d = document.createElement("div");
         d.className = "card"; d.id = "pr-activar";
@@ -259,25 +259,33 @@
   }
 
   /* ---------- Inicio ---------- */
-  const herrHtml = (id, chica) => '<div class="pr-herr' + (chica ? " pr-herr-sm" : "") + '">' + ES[id][2].map((h, i) => '<button type="button" data-pr="herr" data-i="' + i + '"><span>' + h[0] + '</span><span class="pr-chev" aria-hidden="true">' + ic("pr-i-chev") + "</span></button>").join("") + "</div>";
+  const herrHtml = (id, chica) => '<div class="pr-herr' + (chica ? " pr-herr-sm" : "") + '">' + ES[id][2].map((h, i) => '<button type="button" data-pr="herr" data-i="' + i + '"><span>' + h[0] + (chica ? "" : "<small>" + h[2] + "</small>") + '</span><span class="pr-chev" aria-hidden="true">' + ic("pr-i-chev") + "</span></button>").join("") + "</div>";
   function appCardHtml(id) {
     const sub = esEstudiante() ? "Tu rotación · escalas y notas de práctica" : "Escalas, protocolos y notas de " + ES[id][0];
     return '<button type="button" class="pr-app-card" data-pr="app">' + icono(id) + "<div><b>Abrir " + ES[id][1] + '</b><span class="pr-l2">' + sub + '</span></div><span class="pr-chev" aria-hidden="true">' + ic("pr-i-chev") + "</span></button>";
   }
   function guiaInicioHtml(id) {
     if (lee(K.guia) === "1") return "";
-    if (!esEstudiante() && S.base.pacientes().length > 0) return "";
+    if (!esEstudiante() && S.base.pacientes().some((p) => !p.practica)) return "";
     const pasos = esEstudiante()
-      ? ["<b>Tu rotación:</b> abre " + ES[id][1] + " aquí o abajo para escalas y guías.", "<b>Casos de práctica:</b> toca cualquiera para practicar historia clínica y nota.", "<b>Cambia arriba:</b> rota por las 15 especialidades cuando quieras."]
-      : ["<b>Tu especialidad:</b> abre " + ES[id][1] + " directo aquí o abajo.", "<b>Nueva consulta:</b> crea ficha y nota; todo viaja con tu especialidad.", "<b>Cambia arriba:</b> alterna entre las 15 especialidades sin perder nada."];
-    return '<div class="pr-guia" id="pr-guia"><div class="pr-guia-top"><b>Primeros pasos</b><button type="button" class="btn btn-secondary btn-sm" data-pr="guia-ok">Entendido</button></div><ol class="pr-guia-lista">' + pasos.map((p, i) => '<li><span class="pr-num" aria-hidden="true">' + (i + 1) + "</span><span>" + p + "</span></li>").join("") + "</ol></div>";
+      ? ["<b>Haz las 5 de hoy.</b> Cinco preguntas tipo ENARM.", "<b>Practica con un caso.</b> Toca a Mateo, Karla o Elena: son ficticios.", "<b>Abre " + ES[id][1] + ".</b> Ahí están las escalas de tu rotación; arriba la cambias."]
+      : ["<b>Abre " + ES[id][1] + ".</b> Ahí están tus escalas y protocolos. Arriba cambias de especialidad.", "<b>Toca «Nueva consulta».</b> Registra al paciente: su edad, su peso y sus alergias pasan solos a " + ES[id][1] + ".", "<b>Guarda tu nota.</b> Queda en su expediente y desde ahí puedes recetar."];
+    return '<div class="pr-guia" id="pr-guia"><div class="pr-guia-top"><b>Primeros pasos</b><button type="button" class="btn btn-secondary btn-sm" data-pr="guia-ok">Entendido</button></div><ol class="pr-guia-lista">' + pasos.map((p, i) => '<li><span class="pr-num" aria-hidden="true">' + (i + 1) + "</span><span>" + p + "</span></li>").join("") + "</ol>" + (esEstudiante() ? "" : '<button type="button" class="btn btn-secondary" data-pr="probar">Probar con un paciente ficticio</button>') + "</div>";
+  }
+  /* Un caso ficticio para conocer la consulta sin capturar a nadie: va marcado en su ficha, en su nota y en sus PDF */
+  async function probar() {
+    const B = S.base, i = esp() === "pedi" ? 0 : esp() === "gyo" ? 1 : 2;
+    try { if (!B.pacientes().some((p) => p.practica)) await B.sembrar([PRACTICA[i]]); } catch (e) { B.toast((e && e.message) || "No se pudo abrir."); return; }
+    const p = B.pacientes().find((x) => x.practica);
+    if (p && atender(p.id)) B.toast("Paciente ficticio: prueba lo que quieras.");
   }
   function hojaGuia() {
     const e = ES[esp()];
     hoja('<h2 class="pr-h2">Cómo funciona esta página</h2><p class="pr-mut">Todo lo que usas en guardia y consultorio, en un solo lugar y sin internet.</p><ol class="pr-guia-lista pr-guia-hoja">' +
-      '<li><span class="pr-num" aria-hidden="true">1</span><span><b>Abre tu especialidad:</b> desde Inicio («Abrir ' + e[1] + '») o en el centro de la barra. Cambia arriba entre las 15 especialidades cuando quieras.</span></li>' +
-      '<li><span class="pr-num" aria-hidden="true">2</span><span><b>Nueva consulta:</b> elige o registra un paciente para llevar su expediente. Al abrir tu especialidad, el paciente viaja solo y lo que envíes a nota regresa aquí.</span></li>' +
-      '<li><span class="pr-num" aria-hidden="true">3</span><span><b>Privado y cifrado:</b> todo queda en este teléfono protegido con tu PIN. Para cambiar de celular, exporta tu respaldo en Más → Todo el Recetario.</span></li></ol>' +
+      '<li><span class="pr-num" aria-hidden="true">1</span><span><b>Tu especialidad:</b> toca «Abrir ' + e[1] + '» en Inicio, o su ícono al centro de la barra de abajo. Arriba cambias de especialidad cuando quieras.</span></li>' +
+      '<li><span class="pr-num" aria-hidden="true">2</span><span><b>Tus pacientes:</b> con «Nueva consulta» registras a uno o eliges a otro. Sus datos pasan solos a ' + e[1] + ', y lo que ahí mandes «a nota» regresa a su consulta.</span></li>' +
+      '<li><span class="pr-num" aria-hidden="true">3</span><span><b>¿No encuentras algo?</b> Búscalo por el problema, por ejemplo «trombosis» o «apendicitis». Lo demás está en «Más».</span></li>' +
+      '<li><span class="pr-num" aria-hidden="true">4</span><span><b>Tu información:</b> queda cifrada en este teléfono, con tu PIN. Para pasarla a otro, guarda tu respaldo en «Más» → «Todo el Recetario».</span></li></ol>' +
       '<button type="button" class="btn btn-primary pr-cta" data-pr="hoja-cerrar" style="margin-top:6px">Listo</button>');
   }
   function filaPx(p, hora, l2) {
@@ -291,7 +299,8 @@
   }
   function pendientesHtml() {
     const B = S.base, sinPin = B.sinPin() ? '<div class="pr-aviso"><div><b>Crea tu PIN</b><span class="pr-l2 pr-mut pr-chico">Para entrar rápido en este teléfono</span></div><button type="button" class="btn btn-secondary btn-sm" data-pr="pin">Crear</button></div>' : "", L = Object.keys(S.borradores).map((id) => B.pacientes().find((p) => p.id === id)).filter(Boolean);
-    return sinPin + L.map((p) => '<div class="pr-aviso"><div><b>Consulta sin guardar</b><span class="pr-l2 pr-mut pr-chico">' + esc(nombrePx(p)) + '</span></div><button type="button" class="btn btn-secondary btn-sm" data-pr="seguir" data-id="' + esc(p.id) + '">Continuar</button></div>').join("");
+    const llego = B.pendiente() ? '<div class="pr-aviso"><div><b>Llegó algo de tu especialidad</b><span class="pr-l2 pr-mut pr-chico">Revísalo antes de 10 minutos y guárdalo</span></div><button type="button" class="btn btn-secondary btn-sm" data-pr="recibir">Abrir</button></div>' : "";
+    return llego + sinPin + L.map((p) => '<div class="pr-aviso"><div><b>Consulta sin guardar</b><span class="pr-l2 pr-mut pr-chico">' + esc(nombrePx(p)) + '</span></div><button type="button" class="btn btn-secondary btn-sm" data-pr="seguir" data-id="' + esc(p.id) + '">Continuar</button></div>').join("");
   }
   function pintaInicio() {
     const B = S.base, r = rol(), e = esp(), nom = nombreCorto(B.medico().nombre), h = new Date().getHours(), guia = guiaInicioHtml(e);
@@ -305,8 +314,8 @@
     } else {
       const citas = r === "general" ? B.citasHoy() : [], g = r === "residente" ? guardiaTxt() : "", hayPx = B.pacientes().length > 0;
       x = '<div class="pr-greet"><h2 class="pr-h2">' + saludo(h) + (nom ? ", " + esc(nom) : "") + "</h2>";
-      if (r === "residente") x += '<button type="button" class="pr-guardia-pill" data-pr="pag" data-k="ritmo">' + ic("i-cal") + "<span>" + esc(g || "Pon tu rol de guardias en Ritmo") + '</span><span class="pr-chev" aria-hidden="true">' + ic("pr-i-chev") + "</span></button>";
-      x += '</div><div class="pr-hero-act"><button type="button" class="btn btn-primary pr-cta" data-pr="nueva">Nueva consulta</button>' + appCardHtml(e) + '</div><button type="button" class="pr-busca" data-pr="buscar">' + ic("pr-i-lupa") + "Paciente, escala o medicamento</button>" + guia + pendientesHtml();
+      if (r === "residente") x += '<button type="button" class="pr-guardia-pill" data-pr="pag" data-k="ritmo">' + ic("i-cal") + "<span>" + esc(g || "Agrega tus guardias") + '</span><span class="pr-chev" aria-hidden="true">' + ic("pr-i-chev") + "</span></button>";
+      x += '</div><div class="pr-hero-act"><button type="button" class="btn btn-primary pr-cta" data-pr="nueva">Nueva consulta</button>' + appCardHtml(e) + '</div><button type="button" class="pr-busca" data-pr="buscar">' + ic("pr-i-lupa") + "Paciente, problema o medicamento</button>" + guia + pendientesHtml();
       if (r === "general") x += '<div class="pr-sec"><h3 class="pr-h3">Hoy</h3><button type="button" class="pr-liga" data-pr="agenda">Ver agenda</button></div>';
       if (r === "general" && citas.length) x += '<div class="pr-lista">' + citas.slice(0, 8).map((c) => {
         const p = B.pacientes().find((y) => y.id === c.pacienteId);
@@ -476,6 +485,7 @@
   function invita() {
     if (activa() || !S.base.abierta() || S.capas.length || document.querySelector(".modal-backdrop.open")) { S.invitado = false; return; }
     hoja('<h2 class="pr-h2">Estrena tu página principal</h2><p class="pr-mut">Tu expediente y la app de tu especialidad en una sola pantalla. Tus pacientes y tus recetas quedan igual. ¿Quién eres?</p>' + rolesHtml(lee(K.rol) || "") + '<button type="button" class="pr-liga" data-pr="ahora-no">Ahora no. La puedo activar después en Perfil</button>');
+    pon(K.invitada, "1"); /* si la cierran sin elegir, no vuelve a salir: queda «Activarla» en Perfil */
     S.trasRol = () => cambiarEsp((e) => { pon(K.esp, e); pon(K.activa, "1"); S.abierta = false; S.base.renderAll(); ve("inicio"); S.base.toast("Tu página principal está lista."); }, "¿Con qué especialidad empiezas?", "Es la app que verás al entrar.");
   }
 
@@ -525,12 +535,18 @@
     const nom = v("pr-q-nom"), ape = v("pr-q-ape");
     if (!nom || !ape) { dice("Escribe nombre y apellidos."); (nom ? $("pr-q-ape") : $("pr-q-nom")).focus(); return; }
     const clases = [...document.querySelectorAll('#pr-q-form [data-pr="q-al"][aria-pressed="true"]')].map((x) => x.dataset.al), sx = document.querySelector('#pr-q-form [data-pr="q-sexo"][aria-pressed="true"]');
+    /* Las apps buscan a su paciente por nombre: dos expedientes con el nombre idéntico compartirían peso, alergias y nota */
     const igual = B.pacientes().find((p) => norm(nombrePx(p)) === norm(nom + " " + ape));
-    if (igual && await B.confirmar("Ya existe ese paciente", nombrePx(igual) + " ya está en tu expediente. Confirma para usar el que ya tienes, o cancela para registrar a otra persona con el mismo nombre.")) { cierra("hoja"); atender(igual.id); return; }
+    if (igual) {
+      if (await B.confirmar("Ya tienes a " + nombrePx(igual), "Confirma para usar el que ya tienes. Si es otra persona, cancela y agrega su segundo apellido o algo que la distinga (por ejemplo, «Cama 4»).")) { cierra("hoja"); atender(igual.id); return; }
+      dice("Ese nombre ya existe. Agrega su segundo apellido o algo que lo distinga."); $("pr-q-ape").focus(); return;
+    }
+    if (S.guardando) return;
+    S.guardando = true;
     try {
       const p = await B.guardarPaciente({ nombres: nom, apellidos: ape, edad: v("pr-q-edad"), fechaNac: v("pr-q-fnac"), peso: v("pr-q-peso"), sexo: sx ? sx.dataset.s : "", alergiasClases: clases, alergiasTexto: v("pr-q-alt"), practica: esEstudiante() });
       cierra("hoja"); atender(p.id);
-    } catch (e) { dice((e && e.message) || "No se pudo guardar."); }
+    } catch (e) { dice((e && e.message) || "No se pudo guardar."); } finally { S.guardando = false; }
   }
 
   /* ==================================================== Consulta */
@@ -554,7 +570,7 @@
     $("pr-c-tira").innerHTML = '<button type="button" class="pr-volver" data-pr="c-atras" aria-label="Volver">' + ic("i-back") + "<span>Volver</span></button>" + tiraPx(p, "pr-c-px");
   }
   /* Dentro de una app hay menos lugar: el nombre completo arriba y abajo la alergia o, si no tiene, edad y peso */
-  const tiraPx = (p, id, corta, duda) => "<div><b id=\"" + id + '">' + esc(nombrePx(p)) + (!corta && datosPx(p) ? " <span>" + esc(datosPx(p)) + "</span>" : "") + '</b><span class="pr-chico ' + (duda || tieneAlergia(p) ? "pr-alerta" : "pr-mut") + '">' + (duda ? "La app no tiene a este paciente" : esc(alergiaPx(p) || (corta && datosPx(p)) || "Sin alergias registradas")) + "</span></div>";
+  const tiraPx = (p, id, corta, duda, difiere) => "<div><b id=\"" + id + '">' + esc(nombrePx(p)) + (!corta && datosPx(p) ? " <span>" + esc(datosPx(p)) + "</span>" : "") + '</b><span class="pr-chico ' + (duda || difiere || tieneAlergia(p) ? "pr-alerta" : "pr-mut") + '">' + (duda ? "La app no tiene a este paciente" : difiere ? esc("Corrige adentro: " + difiere) : esc(alergiaPx(p) || (corta && datosPx(p)) || "Sin alergias registradas")) + "</span></div>";
   function pintaConsulta(soloEsp) {
     const c = S.consulta, el = $("pr-consulta");
     if (!c) return;
@@ -606,13 +622,21 @@
   }
   async function guardar(recetar) {
     const B = S.base, c = leeConsulta(), dice = (t) => { $("pr-c-error").textContent = t; $("pr-c-error").hidden = !t; };
-    if (!c) return;
+    if (!c || S.guardando) return;
+    clearTimeout(S.tGuarda);
     dice("");
     if (!c.nota.trim() && !c.plan.trim() && !(c.extra && c.extra.exploracion)) { dice("Escribe tu nota antes de guardar."); $("pr-nota").focus(); return; }
     if (!c.dx.trim()) { dice("Falta el diagnóstico."); $("pr-dx").focus(); return; }
     const m = B.medico();
     if (!m.nombre || (!m.cedula && !dePractica(c.pxId))) { pideCedula(() => guardar(recetar)); return; }
     const x = c.extra || {};
+    /* La receta es una sola para todo el Recetario: si quedó otra sin emitir, no se junta con este paciente sin preguntar (9) */
+    if (recetar && B.recetaEnCurso()) {
+      const p = B.pacientes().find((y) => y.id === c.pxId);
+      if (await B.confirmar("Hay una receta sin emitir", "Tiene " + B.recetaEnCurso() + " medicamento(s) que agregaste antes. Confirma para empezar en blanco la de " + (p ? nombrePx(p) : "este paciente") + ", o cancela para conservarlos.")) B.recetaEnBlanco();
+      if (S.consulta !== c) return;
+    }
+    S.guardando = true;
     try {
       const r = await B.guardarNota({ pxId: c.pxId, tipo: x.tipo || (rol() === "residente" ? "Evolución" : "Consulta externa"), motivo: x.motivo || "", nota: c.nota, exploracion: x.exploracion || "", signos: x.signos || {}, dx: c.dx, cie10: c.cie10, plan: c.plan, pronostico: x.pronostico || "" });
       if (!r.ok) { dice("Falta: " + r.faltan.join(", ") + "."); return; }
@@ -622,7 +646,7 @@
       if (recetar) { B.receta(c.dx, c.cie10); ve("receta"); B.toast("Nota " + r.folio + " guardada. Sigue la receta."); return; }
       B.toast("Guardado en el expediente.");
       if (!B.siguePendiente(de, px)) B.abrirExpediente(px);
-    } catch (e) { dice((e && e.message) || "No se pudo guardar. Tu nota sigue aquí."); }
+    } catch (e) { dice((e && e.message) || "No se pudo guardar. Tu nota sigue aquí."); } finally { S.guardando = false; }
   }
   function pideCedula(sigue) {
     const m = S.base.medico();
@@ -640,7 +664,7 @@
     m = S.marcos[clave] = { clave, url, el: f, listo: false, cola: [], px: "", nota0: [] };
     S.orden.push(clave);
     while (S.orden.length > MAX_MARCOS) {
-      const libres = S.orden.filter((x) => x !== clave && !(S.panel && S.panel.clave === x)), viejo = libres.find((x) => !ocupado(S.marcos[x])) || libres[0];
+      const libres = S.orden.filter((x) => x !== clave && !(S.panel && S.panel.clave === x)), viejo = libres.find((x) => !ocupado(S.marcos[x])) || libres.find((x) => !enUso(S.marcos[x])) || libres[0];
       if (!viejo) break;
       quitaMarco(viejo);
     }
@@ -681,6 +705,7 @@
     clearTimeout(m.t); m.listo = true; m.fallo = false;
     ["click", "keydown", "input", "pointerdown"].forEach((ev) => d.addEventListener(ev, S.base.actividad, { passive: true, capture: true }));
     muesca(m);
+    if (/^app:/.test(m.clave)) w.addEventListener("pagehide", () => { if (S.panel && S.panel.clave === m.clave && S.consulta && !S.base.leerNota()) traeNota(true); });
     m.mic = null;
     try { const md = w.navigator.mediaDevices, pide = md && md.getUserMedia && md.getUserMedia.bind(md); if (pide) md.getUserMedia = (c) => pide(c).then((s) => { m.mic = s; return s; }); } catch (_) {}
     m.cola.splice(0).forEach((fn) => { try { fn(); } catch (_) {} });
@@ -717,8 +742,38 @@
      de su paciente activo (una por palabra; TyO, solo dos): se comparan al mandarlo y cada vez que vuelves a abrir la app */
   const letras = (s) => String(s || "").normalize("NFC").replace(/[^\p{L}]/gu, "").toUpperCase();
   const mismasIniciales = (chip, nombre) => { const c = letras(String(chip || "").split("·")[0]); return !!c && letras(String(nombre || "").trim().split(/\s+/).map((x) => x.charAt(0)).join("")).indexOf(c) === 0; };
+  /* Dónde guarda cada app a sus pacientes y al que tiene activo (medido en las 15; mismo sitio, mismo localStorage) */
+  const FICHAS = { tyo: ["tyo_fichas_v2"], urg: ["ra_v1_urg_patients", "ra_v1_urg_active_patient"], anest: ["anest_fichas_v1", "anest_ficha_active_id"], geri: ["ra_v1_geri_px_list", "ra_v1_geri_px_active"] };
+  function fichaDe(app) {
+    try {
+      const k = FICHAS[app] || ["ra_v1_" + app + "_fichas", "ra_v1_" + app + "_active_ficha"], o = JSON.parse(lee(k[0]) || "null"), L = Array.isArray(o) ? o : (o && o.items) || [];
+      const act = k[1] ? String(lee(k[1]) || "").replace(/^"|"$/g, "") : o && o.activeId, x = L.find((f) => f && f.id === act);
+      if (!x) return null;
+      const d = x.data || x, anios = !/^m/.test(d.edadUnidad || d.euni || "a");
+      return { rx: String(x.rxPacienteId || ""), peso: Number(d.peso || d.weight) || 0, edad: anios ? Number(d.edad || d.age) || 0 : 0, alergias: String(d.alergias || d.allergies || ""), bl: !!(d.alergiaBL || d.alergiaBetalact) };
+    } catch (_) { return null; }
+  }
+  /* Mismo expediente y mismas iniciales a la vista: dos «J. P.» ya no se confunden */
   function tieneA(m, p) {
-    try { const d = m.el.contentDocument, e = d.querySelector("#px-chip-label, #px-chip-lbl") || d.querySelector(".px-strip"); return !!e && !!p && mismasIniciales(e.textContent, nombrePx(p)); } catch (_) { return false; }
+    try {
+      const d = m.el.contentDocument, e = d.querySelector("#px-chip-label, #px-chip-lbl") || d.querySelector(".px-strip"), f = p && fichaDe(m.clave.slice(4));
+      return !!e && !!p && mismasIniciales(e.textContent, nombrePx(p)) && !!f && f.rx === String(p.id);
+    } catch (_) { return false; }
+  }
+  /* Lo que la app tiene distinto del expediente. Las apps solo llenan lo vacío: si corriges un peso o agregas una alergia aquí, adentro sigue el dato anterior */
+  function distinto(f, b, homonimo, etiqueta) {
+    const r = [], t = norm(f.alergias), corta = (x) => norm(x).replace("betalactamico_", "").slice(0, 4), con = (x) => (/^betalactamico/.test(x) && f.bl) || t.includes(corta(x)) || (!!etiqueta && t.includes(corta(etiqueta(x))));
+    if (b.pesoKg && f.peso && Math.abs(b.pesoKg - f.peso) > 0.05) r.push("peso " + f.peso + " kg (aquí " + b.pesoKg + " kg)");
+    if (b.edad && f.edad && Math.abs(b.edad - f.edad) >= 1) r.push("edad " + f.edad + " años (aquí " + b.edad + ")");
+    const a = b.alergias || {}, faltan = (a.clases || []).filter((x) => !con(x)).length > 0 || String(a.texto || "").split(/[,;]/).some((x) => norm(x).length > 2 && !t.includes(corta(x)));
+    if (faltan) r.push(t && !/^(niega|sin |ninguna)/.test(t) ? "sus alergias no están completas" : "no tiene su alergia");
+    if (homonimo && ((f.peso && !b.pesoKg) || (t && !(a.clases || []).length && !a.texto && !/^(niega|sin |ninguna)/.test(t)))) r.push("puede tener datos de otro paciente con el mismo nombre");
+    return r;
+  }
+  function avisosDe(m, p) {
+    const app = m.clave.slice(4), f = fichaDe(app), b = p && S.base.payload(p, app);
+    if (!f || !b || f.rx !== String(p.id)) return [];
+    return distinto(f, b.paciente, S.base.pacientes().some((x) => x.id !== p.id && norm(nombrePx(x)) === norm(nombrePx(p))), (c) => (S.base.alergias.find((x) => x[0] === c) || [c, c])[1]);
   }
   function mandaPaciente(m, app, pxId) {
     const B = S.base, px = () => B.pacientes().find((x) => x.id === pxId);
@@ -726,11 +781,12 @@
     m.px = pxId; m.enviando = true; m.duda = false;
     cuandoListo(m, () => {
       S.turno = S.turno.then(() => new Promise((sigue) => {
-        const p = B.abierta() && m.px === pxId ? px() : null, b = p ? B.payload(p, app) : null, t0 = Date.now(), pendiente = () => { try { return sessionStorage.getItem(B.atenderKey) !== null; } catch (_) { return false; } };
+        if (m.px !== pxId) { sigue(); return; } /* ya pidieron a otro: ese turno manda y mantiene «Abriendo…» */
+        const p = B.abierta() ? px() : null, b = p ? B.payload(p, app) : null, t0 = Date.now(), pendiente = () => { try { return sessionStorage.getItem(B.atenderKey) !== null; } catch (_) { return false; } };
         const fin = (entro) => {
           m.enviando = false; m.nota0 = leeNota(m, app);
           if (p && !entro) { m.px = ""; m.duda = true; try { sessionStorage.removeItem(B.atenderKey); } catch (_) {} }
-          if (S.panel && S.panel.clave === m.clave) { muestraPanel(); if (m.duda) B.toast(ES[app][1] + " no recibió a " + p.nombres + ". Revisa quién aparece adentro antes de calcular."); }
+          if (S.panel && S.panel.clave === m.clave) { muestraPanel(); if (m.duda) B.toast(ES[app][1] + " no recibió a " + p.nombres + ". Revisa quién aparece adentro antes de calcular."); else avisaDistinto(m, p); }
           sigue();
         };
         if (!b) { fin(false); return; }
@@ -758,11 +814,16 @@
       const m = marco("app:" + app, "../" + app + "/", ES[app][1]);
       carga(m);
       enCasa(m);
-      if (pxId) mandaPaciente(m, app, pxId);
+      if (pxId && !ocupado(m)) mandaPaciente(m, app, pxId); /* si adentro se graba o hay una nota sin enviar, se cambia al abrirla y preguntando */
     }, pxId ? 350 : 2600);
   }
-  function abrirApp(app, sel, texto) {
-    const px = S.consulta ? S.consulta.pxId : "", m = marco("app:" + app, "../" + app + "/", ES[app][1]);
+  function abrirApp(app, sel, texto, seguro) {
+    const px = S.consulta ? S.consulta.pxId : "", m = marco("app:" + app, "../" + app + "/", ES[app][1]), quienEs = px && S.base.pacientes().find((x) => x.id === px);
+    if (quienEs && !seguro && enUso(m) && !tieneA(m, quienEs)) {
+      const otro = S.base.pacientes().find((x) => x.id === m.px);
+      S.base.confirmar("Hay una grabación en curso", "En " + ES[app][1] + " se está grabando" + (otro ? " la consulta de " + nombrePx(otro) : " otra consulta") + ". Si abres a " + nombrePx(quienEs) + ", esa grabación se borra. Confirma solo si ya no la necesitas.").then((si) => { if (si && S.consulta && S.consulta.pxId === px) abrirApp(app, sel, texto, true); });
+      return;
+    }
     traeNota();
     carga(m);
     enCasa(m);
@@ -786,12 +847,16 @@
   function muestraPanel() {
     const p = S.panel, px = p.px ? S.base.pacientes().find((x) => x.id === p.px) : null;
     $("pr-p-tira").innerHTML = '<button type="button" class="pr-volver" data-pr="p-atras" aria-label="' + (px ? "Volver a la consulta" : "Volver a tu página principal") + '">' + ic("i-back") + "<span>" + (px ? "Consulta" : "Inicio") + "</span></button>" +
-      (px ? tiraPx(px, "pr-p-t", true, S.marcos[p.clave].duda) : '<div><b id="pr-p-t">' + esc(p.titulo) + "</b></div>") +
+      (px ? tiraPx(px, "pr-p-t", true, S.marcos[p.clave].duda, avisosDe(S.marcos[p.clave], px).join("; ")) : '<div><b id="pr-p-t">' + esc(p.titulo) + "</b></div>") +
       (p.app ? '<button type="button" class="pr-esp" data-pr="cambiar" aria-label="Cambiar de especialidad. Ahora: ' + ES[p.app][0] + '">' + icono(p.app) + "<span><small>Cambiar</small></span></button>" : "");
     Object.keys(S.marcos).forEach((k) => { const v = k === p.clave, f = S.marcos[k].el; f.classList.toggle("visible", v); f.inert = !v; f.setAttribute("aria-hidden", String(!v)); });
     $("pr-panel").setAttribute("aria-label", p.titulo + (px ? " con " + nombrePx(px) : ""));
     abre("panel");
     pintaEspera();
+  }
+  function avisaDistinto(m, p) {
+    const d = p ? avisosDe(m, p) : [];
+    if (d.length) S.base.toast("Ojo: en " + ES[m.clave.slice(4)][1] + " " + p.nombres + " tiene " + d.join("; ") + ". Corrígelo ahí antes de calcular.");
   }
   /* Va a la pestaña donde vive el botón de la herramienta, lo toca y deja la herramienta arriba de la pantalla */
   function toca(m, sel) {
@@ -869,19 +934,23 @@
       const B = S.base, visible = S.panel && S.panel.clave === m.clave;
       try { win.location.replace(m.url); } catch (_) { quitaMarco(m.clave); }
       if (!visible) return;
-      const nb = /^#importar-nota/.test(hash) ? B.leerNota() : null;
-      if (nb && S.consulta && (!nb.paciente || !nb.paciente.pacienteId || nb.paciente.pacienteId === S.consulta.pxId)) { fundeNota(nb); cierra("panel"); return; }
+      const nb = /^#importar-nota/.test(hash) ? B.leerNota() : null, px = S.consulta && B.pacientes().find((x) => x.id === S.consulta.pxId);
+      if (nb && px && esDe(nb.paciente, px)) { fundeNota(nb); cierra("panel"); return; }
+      if (nb && px) B.toast("Esa nota es de otro paciente: no entró a la consulta de " + px.nombres + ". Elige de quién es.");
       cierra("panel");
       if (/^#(importar|accion=)/.test(hash)) { if (S.consulta) cierra("consulta"); B.importar(hash); }
     }, 0);
     return true;
   }
+  /* Sin número de expediente, o con otro nombre (adentro se capturó a alguien más), la nota no es de esta consulta: el médico elige de quién es */
+  const esDe = (de, p) => !!de && String(de.pacienteId || "") === String(p.id) && (!norm(de.nombre) || norm(de.nombre) === norm(nombrePx(p)) || mismasIniciales(de.nombre, nombrePx(p)));
   function fundeNota(nb) {
     const c = S.consulta, n = nb.nota || {};
     leeConsulta();
     c.nota = juntar(c.nota, n.subjetivo); c.plan = juntar(c.plan, n.plan);
     if (!c.dx.trim()) { c.dx = n.diagnostico || ""; c.cie10 = n.cie10 || ""; }
-    c.extra = { de: ES[nb.origen.app] ? ES[nb.origen.app][1] : "tu especialidad", app: nb.origen.app, tipo: n.tipo || "", motivo: n.motivo || "", exploracion: n.exploracion || "", signos: n.signos || {}, pronostico: n.pronostico || "" };
+    const a = c.extra || {}, de = ES[nb.origen.app] ? ES[nb.origen.app][1] : "tu especialidad", sin = (x) => Object.fromEntries(Object.entries(x || {}).filter((y) => y[1] !== "" && y[1] !== null && y[1] !== undefined));
+    c.extra = { de: a.de && a.de !== de && !a.de.includes(de) ? a.de + " y " + de : de, app: nb.origen.app, tipo: n.tipo || a.tipo || "", motivo: a.motivo && a.motivo !== n.motivo ? juntar(a.motivo, n.motivo) : n.motivo || "", exploracion: juntar(a.exploracion, n.exploracion), signos: Object.assign({}, a.signos, sin(n.signos)), pronostico: n.pronostico || a.pronostico || "" };
     if (!extraTxt(c.extra)) c.extra = Object.assign(c.extra, { motivo: "Nota de " + c.extra.de });
     S.base.notaRecibida();
     pintaConsulta(); marcaCambio();
@@ -891,14 +960,14 @@
   /* ==================================================== Buscar */
   function buscar() {
     const B = S.base;
-    hoja('<h2 class="pr-h2">Buscar</h2><div class="pr-search-wrap">' + ic("pr-i-lupa") + '<input type="text" id="pr-b-q" placeholder="Paciente, escala o medicamento" aria-label="Buscar paciente, escala o medicamento" autocomplete="off" data-foco></div><div id="pr-b-r" class="pr-pane"></div>', () => {
+    hoja('<h2 class="pr-h2">Buscar</h2><div class="pr-search-wrap">' + ic("pr-i-lupa") + '<input type="text" id="pr-b-q" placeholder="Paciente, problema o medicamento" aria-label="Buscar paciente, problema, escala o medicamento" autocomplete="off" data-foco></div><div id="pr-b-r" class="pr-pane"></div>', () => {
       const act = () => {
         const crudo = $("pr-b-q").value.trim(), t = norm(crudo), sec = (x, h) => (h ? '<div class="pr-sec"><h3 class="pr-h3" style="font-size:17px">' + x + '</h3></div><div class="pr-lista">' + h + "</div>" : "");
         if (t.length < 2) { $("pr-b-r").innerHTML = '<p class="pr-mut">Escribe al menos dos letras.</p>'; return; }
         const px = B.recientes(9999).filter((x) => norm(nombrePx(x.p)).includes(t)).slice(0, 6).map((x) => filaPx(x.p, "", x.dx).replace('data-pr="px"', 'data-pr="b-px"')).join("");
         const orden = [esp()].concat(Object.keys(ES).filter((e) => e !== esp())), vistas = [];
-        orden.forEach((e) => ES[e][2].forEach((h, i) => { if (norm(h[0]).includes(t) || (norm(ES[e][0]).includes(t) && i === 0)) vistas.push([e, i, norm(h[0]).includes(t) ? h[0] : ES[e][0]]); }));
-        const he = vistas.slice(0, 7).map((x) => '<button type="button" class="pr-fila" data-pr="b-herr" data-e="' + x[0] + '" data-i="' + (x[2] === ES[x[0]][0] ? -1 : x[1]) + '">' + icono(x[0]) + "<div><b>" + x[2] + '</b><span class="pr-l2">' + ES[x[0]][1] + '</span></div><span class="pr-chev" aria-hidden="true">' + ic("pr-i-chev") + "</span></button>").join("");
+        orden.forEach((e) => ES[e][2].forEach((h, i) => { if (norm(h[0]).includes(t) || norm(h[2]).includes(t) || (norm(ES[e][0]).includes(t) && i === 0)) vistas.push([e, i, norm(h[0]).includes(t) || norm(h[2]).includes(t) ? h[0] : ES[e][0]]); }));
+        const he = vistas.slice(0, 7).map((x) => '<button type="button" class="pr-fila" data-pr="b-herr" data-e="' + x[0] + '" data-i="' + (x[2] === ES[x[0]][0] ? -1 : x[1]) + '">' + icono(x[0]) + "<div><b>" + x[2] + '</b><span class="pr-l2">' + (x[2] === ES[x[0]][0] ? "" : ES[x[0]][2][x[1]][2] + " · ") + ES[x[0]][1] + '</span></div><span class="pr-chev" aria-hidden="true">' + ic("pr-i-chev") + "</span></button>").join("");
         const md = esEstudiante() ? "" : B.medicamentos(t, 5).map((x) => '<button type="button" class="pr-fila" data-pr="b-med" data-m="' + esc(x) + '"><span class="pr-ini-px">' + ic("i-rx") + "</span><div><b>" + esc(x) + '</b><span class="pr-l2">Recetar</span></div><span class="pr-chev" aria-hidden="true">' + ic("pr-i-chev") + "</span></button>").join("");
         $("pr-b-r").innerHTML = sec("Pacientes", px) + sec("Herramientas", he) + sec("Medicamentos", md) + (esp() === "anest" ? (px || he || md ? "" : '<p class="pr-mut">Nada coincide con «' + esc(crudo.slice(0, 40)) + "».</p>") : '<button type="button" class="btn btn-secondary" data-pr="b-app">Buscar «' + esc(crudo.slice(0, 40)) + "» en " + ES[esp()][1] + "</button>"); /* Anest no tiene buscador */
       };
@@ -929,6 +998,8 @@
     else if (a === "reintentar") reintenta();
     else if (a === "px") B.abrirExpediente(b.dataset.id);
     else if (a === "seguir") atender(b.dataset.id);
+    else if (a === "recibir") B.abrirPendiente();
+    else if (a === "probar") probar();
     else if (a === "cita") B.abrirCita(b.dataset.id);
     else if (a === "nueva") quien();
     else if (a === "nuevo") quien(true);
@@ -939,7 +1010,7 @@
     else if (a === "guardar") guardar(false);
     else if (a === "guardar-rx") guardar(true);
     else if (a === "quita-extra") { S.consulta.extra = null; pintaExtra(); marcaCambio(); }
-    else if (a === "completa") { const c = leeConsulta(), x = c.extra || {}; guardaYa(); B.notaCompleta({ tipo: x.tipo, motivo: x.motivo, signos: x.signos, exploracion: x.exploracion, pronostico: x.pronostico, subjetivo: c.nota, diagnostico: c.dx, cie10: c.cie10, plan: c.plan }, c.pxId); }
+    else if (a === "completa") { const c = leeConsulta(), x = c.extra || {}; guardaYa(); S.deCompleta = c.pxId; B.notaCompleta({ tipo: x.tipo, motivo: x.motivo, signos: x.signos, exploracion: x.exploracion, pronostico: x.pronostico, subjetivo: c.nota, diagnostico: c.dx, cie10: c.cie10, plan: c.plan }, c.pxId); }
     else if (a === "buscar") buscar();
     else if (a === "b-px") { cierra("hoja"); B.abrirExpediente(b.dataset.id); }
     else if (a === "b-herr") { cierra("hoja"); const h = ES[b.dataset.e][2][+b.dataset.i]; abrirApp(b.dataset.e, h ? h[1] : ""); }
@@ -982,13 +1053,14 @@
      ni lo que ibas llenando. Una clase o Las 5 no tienen datos de pacientes: siguen a la vista. Si cierras tú la sesión, se cierra todo */
   function alCerrar() {
     clearTimeout(S.tGuarda); clearTimeout(S.tPrepara);
-    const queda = S.auto && S.panel && !S.panel.app;
+    const queda = S.auto && S.panel && !S.panel.app && S.panel.clave !== "pag:apps";
     S.consulta = null; S.borradores = {}; S.firma = "";
     S.capas = S.capas.filter((c) => { if (queda && c.n === "panel") return true; $(EL[c.n]).classList.remove(c.n === "exp" ? "open" : "abierta"); return false; });
     if (!queda) { S.panel = null; escondeMarcos(); }
     if (!S.auto) Object.keys(S.marcos).forEach(quitaMarco);
     capasListas();
-    ["pr-inicio", "pr-pacientes", "pr-consulta", "pr-hoja"].forEach((id) => { if ($(id)) $(id).innerHTML = ""; });
+    ["pr-inicio", "pr-pacientes", "pr-consulta", "pr-hoja"].concat(queda ? [] : "pr-p-tira").forEach((id) => { if ($(id)) $(id).innerHTML = ""; });
+    $("pr-consulta").setAttribute("aria-label", "Consulta"); if (!queda) $("pr-panel").setAttribute("aria-label", "App de tu especialidad");
     S.base.setTab("inicio");
   }
 
@@ -1002,7 +1074,8 @@
     antesDeBloquear,
     pinta,
     notaEmitida(pxId, aReceta) {
-      if (!activa() || S.pausa || (!S.borradores[pxId] && !(S.consulta && S.consulta.pxId === pxId))) return;
+      if (!activa() || S.pausa || S.deCompleta !== pxId || (!S.borradores[pxId] && !(S.consulta && S.consulta.pxId === pxId))) return; /* solo si salió de «Nota completa»: otra nota del mismo paciente no se lleva la que estás escribiendo */
+      S.deCompleta = "";
       delete S.borradores[pxId]; persiste("");
       if (S.consulta && S.consulta.pxId === pxId) { S.consulta = null; cierra("consulta"); if (!aReceta) S.base.abrirExpediente(pxId); }
     },
@@ -1019,6 +1092,6 @@
     invitar() { S.invitado = true; if (lee(K.activa) === "0") { try { localStorage.removeItem(K.activa); } catch (_) {} } invita(); },
     iniciar(base) { S.base = base; arma(); pinta(); },
     /* Puras, para el autodiagnóstico */
-    util: { saludo, nombreCorto, agregado, juntar, extraTxt, dondeEsta, mismasIniciales, ES, ESTUDIO, CAMPO_NOTA, ROLES, PRACTICA, K }
+    util: { saludo, nombreCorto, agregado, juntar, extraTxt, dondeEsta, mismasIniciales, distinto, esDe, FICHAS, ES, ESTUDIO, CAMPO_NOTA, ROLES, PRACTICA, K }
   };
 })();

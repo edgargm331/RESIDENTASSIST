@@ -1586,6 +1586,60 @@ window.RA_SELFTEST["tyo"] = function (__raAmbito) {
           (() => { const s = getComputedStyle(document.body).getPropertyValue("--mono"), m = document.querySelector(".mini-label, .metric-label, .tag"); return /Commissioner/.test(s) && (!m || getComputedStyle(m).textTransform === "none"); })(),
           "capa común core/ra-ds-1.0.css");
 
+        addTest("117. v87 Nuevo ingreso: botón (+) fijo abajo a la derecha que abre y cierra la hoja «Nuevo ingreso» (campos con nombre y opciones de la HC)",
+          (() => {
+            const fab = $("btn-fab-ingreso"), bg = $("modal-ingreso");
+            if (!fab || !bg) return false;
+            const cs = getComputedStyle(fab);
+            const fabOk = fab.getAttribute("aria-label") === "Nuevo ingreso" && cs.position === "fixed" && parseFloat(cs.right) <= 40 && !!fab.querySelector('use[href="#i-plus"]');
+            const dlg = bg.querySelector('[role="dialog"]');
+            const dlgOk = !!dlg && dlg.getAttribute("aria-labelledby") === "ingreso-title" && $("ingreso-title").textContent === "Nuevo ingreso";
+            const campos = Array.from(bg.querySelectorAll("input, select, textarea"));
+            const conNombre = campos.length >= 35 && campos.every((el) => el.getAttribute("aria-label") || el.closest("label") || bg.querySelector('label[for="' + el.id + '"]'));
+            const opciones = ["tabaco", "alcohol", "tetanos", "mano", "informante"].every((k) => {
+              const a = $("ni-" + k), b = $("hc-" + k);
+              return !!a && !!b && a.options.length === b.options.length && Array.from(a.options).every((o, i) => o.value === b.options[i].value);
+            });
+            const chips = bg.querySelectorAll(".ni-chip").length >= 25 && bg.querySelectorAll("#ni-comorb input[data-comorb]").length === FICHA_COMORB.length;
+            const estaba = bg.classList.contains("open");
+            let abre = false, cierra = estaba;
+            try { abre = niAbrir({ foco: false }) && bg.classList.contains("open"); }
+            finally { if (!estaba) { niCerrar(); cierra = !bg.classList.contains("open"); } }
+            return fabOk && dlgOk && conNombre && opciones && chips && abre && cierra;
+          })(), "#btn-fab-ingreso, #modal-ingreso con nombre, campos con etiqueta y las opciones de la historia clínica");
+
+        addTest("118. v87 Nuevo ingreso: la hoja llena la ficha y la historia clínica (crónicos, medicamentos y embarazo de la ficha; «negado» y «sin alteraciones» solo en lo vacío; el nombre no entra a la nota)",
+          (() => {
+            const v = { "ni-nombre": " Ana Prueba ", "ni-edad": "34", "ni-edad-unidad": "a", "ni-sexo": "F", "ni-folio": "Cama 7", "ni-dx": "Fractura de radio distal izquierdo",
+              "ni-peso": "60", "ni-talla": "160", "ni-alergia-estado": "niega", "ni-embarazo": "no", comorb: ["HAS", "Anticoagulado"], "ni-meds": "Losartán 50 mg c/12 h",
+              "ni-motivo": "Caída de su altura", "ni-pa": "Inicia hace 2 horas.", "ni-ta": "130/80", "ni-pron": "Bueno para la vida", "ni-traumaticos": "Fractura de clavícula en 2010",
+              "ni-neg": true, "ni-ef-normal": true, "ni-ttl": "72" };
+            const p = niPlan(v, (id) => (id === "hc-abdomen" ? "Doloroso en hipogastrio" : ""));
+            const dd = hcChipDefs(), f = p.ficha, c = p.campos;
+            const fichaOk = f.nombre === "Ana Prueba" && f.edad === 34 && f.sexo === "F" && f.folio === "Cama 7" && f.alergiaEstado === "niega" && f.embarazo === "no" &&
+              f.comorb.join() === "HAS,Anticoagulado" && f.peso === 60 && f.dx === "Fractura de radio distal izquierdo" && p.ttl === 72;
+            const notaOk = c["ing-motivo"] === "Caída de su altura" && c["nota-input"] === "Inicia hace 2 horas." && c["nv-ta"] === "130/80" &&
+              c["hc-pron"] === "Bueno para la vida" && c["ing-pron"] === "Bueno para la vida" && c["hc-cronicos"] === "Hipertensión arterial sistémica" &&
+              c["hc-meds"] === "Anticoagulante oral; Losartán 50 mg c/12 h" && c["hc-embarazo"] === "No";
+            const negOk = c["hc-ahf"] === dd["hc-ahf"].neg[1] && c["hc-traumaticos"] === "Fractura de clavícula en 2010" && c["hc-quirurgicos"] === "Negados" && c["hc-tabaco"] === "Negado" &&
+              c["hc-cabeza"] === dd["hc-cabeza"].items[0][1] && !("hc-abdomen" in c) && !("hc-tetanos" in c);
+            const sinNombre = Object.keys(c).every((id) => String(c[id]).indexOf("Ana Prueba") === -1 && String(c[id]).indexOf("Cama 7") === -1);
+            const m = niPlan({ "ni-nombre": "Luis", "ni-sexo": "M", "ni-embarazo": "embarazo", "ni-comorb-niega": true });
+            const mOk = m.ficha.embarazo === "" && !("hc-embarazo" in m.campos) && m.campos["hc-cronicos"] === dd["hc-cronicos"].neg[1] && m.ttl === 24 && !("hc-ahf" in m.campos);
+            return fichaOk && notaOk && negOk && sinNombre && mOk;
+          })(), "ficha + campos de Notas; lo ya escrito en pantalla no se pisa");
+
+        addTest("119. v87 Nuevo ingreso: no se guarda sin nombre ni cama, con datos fuera de rango, con alergia sin detalle ni con la lista de la guardia llena",
+          (() => {
+            const vacio = niValidar(niPlan({}), 0);
+            const ok = niValidar(niPlan({ "ni-folio": "Cama 3" }), 0);
+            const rango = niValidar(niPlan({ "ni-nombre": "Px", "ni-edad": "150", "ni-peso": "900" }), 0);
+            const alergia = niValidar(niPlan({ "ni-nombre": "Px", "ni-alergia-estado": "si" }), 0);
+            const llena = niValidar(niPlan({ "ni-nombre": "Px" }), FICHA_MAX_PATIENTS);
+            return vacio.length === 1 && /nombre o la cama/.test(vacio[0]) && ok.length === 0 && rango.length === 2 && alergia.length === 1 && /Alergias/.test(alergia[0]) &&
+              llena.length === 1 && llena[0].indexOf(String(FICHA_MAX_PATIENTS)) !== -1;
+          })(), "mismas reglas que la ficha, más nombre o cama");
+
         const passed = tests.filter((t) => t.ok).length;
         const allOk = passed === tests.length;
         const rows = tests.map((t) => (t.ok ? "✅ " : "❌ ") + "<strong>" + escapeHtml(t.name) + "</strong>: " + escapeHtml(t.detail)).join("<br>");

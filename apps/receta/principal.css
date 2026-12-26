@@ -301,3 +301,7 @@ body.pr-on #pr-panel { display: flex; }
   .pr-hoja { border-bottom: 1px solid var(--line-2); border-radius: 28px; padding: 24px 26px 26px; }
   .pr-hoja::before { display: none; }
 }
+
+/* v1.69 · Para qué sirve cada herramienta, debajo de su nombre */
+.pr-herr button small { display: block; margin-top: 2px; font-size: 12.5px; font-weight: 450; line-height: 1.3; color: var(--muted); }
+.pr-guia .btn { min-height: 44px; }

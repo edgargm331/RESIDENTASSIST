@@ -1,4 +1,4 @@
-# Página principal (Recetario v1.68 + Hub v0.42)
+# Página principal (Recetario v1.69 + Hub v0.43)
 
 **Qué pidió el médico (24 y 25 dic 2026):** una página principal hecha con el Recetario, que pida registrarse y decir si eres médico general, residente o estudiante; con el Expediente a la mano y la app de tu especialidad ahí mismo, que se pueda cambiar cuando quieras, «de una manera fluida y sin trabas»; y simplificarla para usuarios nuevos sin perder funcionalidad ni calidad. Vio la maqueta y respondió «IMPLEMENTALO».
 
@@ -22,7 +22,7 @@
 - `apps/receta/principal.js` y `principal.css`. `index.html` les entrega sus funciones una sola vez en `RAPrincipal.iniciar(prBase)`; nada del paciente queda en `window`.
 - **Las otras apps se abren en marcos del mismo sitio** (`frame-src 'self'`). Por eso la sesión no se cierra, no se vuelve a pedir el PIN y cambiar de especialidad conserva paciente y nota. Hay a lo más 3 abiertas; la de tu especialidad se prepara antes de que la toques.
 - **No hubo que cambiar ninguna especialidad.** El paciente viaja con `ra-atender` y la nota, la receta y la Historia clínica regresan con los contratos de siempre ([PLAN-VIAJE-REDONDO.md](PLAN-VIAJE-REDONDO.md)). Psiq, Urg, Geri y Anest siguen recibiendo solo iniciales.
-- **El paciente de la app y el de la consulta son siempre el mismo.** Cada app enseña las iniciales de su paciente activo (`#px-chip-label`, `#px-chip-lbl` o `.px-strip`). Al abrirla con una consulta se comparan; si no coinciden se vuelve a mandar, y la app no se deja usar hasta que cambió. Si a los 4 s no entró, la tira lo dice en rojo. Una nota escrita adentro para otro paciente no entra a la consulta.
+- **El paciente de la app y el de la consulta son siempre el mismo.** Ver «Seguridad del paciente».
 - **Regresar:** cuando una app abre `../receta/#importar…` o el Hub dentro de su marco, el `<head>` de esa página llama a `parent.RAPrincipal.recibe()` y se detiene. La página principal atiende el pendiente y el marco vuelve a su app.
 - **«Copiar a nota» en una app** llega a la nota de la consulta: se compara el campo de nota de la app antes y después (`CAMPO_NOTA`).
 - **Lo que escribes no se pierde:** se guarda solo, cifrado, en `ra_v1_receta_consulta` (hasta 20 consultas a medias) y se retoma con el PIN.
@@ -41,6 +41,7 @@ Las seis de cada app están en `ES`, al inicio de `principal.js`: nombre y selec
 | `ra_v1_perfil_rol` | `general`, `residente` o `estudiante` |
 | `ra_v1_principal_esp` | Especialidad elegida (id de la app) |
 | `ra_v1_principal_guia` | `1` si ya cerró el bloque «Primeros pasos» de Inicio |
+| `ra_v1_principal_invitada` | `1` si a una cuenta de antes ya se le ofreció la página principal (sale una sola vez) |
 | `ra_v1_receta_consulta` | Consultas a medias, cifradas con la llave de la cuenta |
 | `ra_v1_hub_casa_skip` | `1` si dijo «Ahora no» en el Hub |
 | `sessionStorage["ra_v1_hub_apps"]` | Esta pestaña salió al catálogo; el Hub no la regresa |
@@ -50,6 +51,29 @@ Las seis de cada app están en `ES`, al inicio de `principal.js`: nombre y selec
 - `/apps/receta/#registro` y `#registro=general|residente|estudiante`: registro, con el perfil ya elegido. Si ya hay cuenta, no le cambia el perfil.
 - `?de=ig|tiktok|wa|cartel` (antes del `#`): de dónde llega la gente. Hoy no se cuenta; contarlo necesita primero el aviso de privacidad.
 - `/?apps`: el Hub como catálogo, sin mandarte a la página principal.
+
+## Seguridad del paciente (v1.69)
+
+La revisión de la v1.68 encontró cuatro caminos por los que un dato podía quedar en otro paciente. Se reprodujeron con pruebas y se cerraron:
+
+| Lo que pasaba | Cómo quedó |
+|---|---|
+| Adentro de la app se capturaba a otra persona y su nota entraba a la consulta abierta | La nota entra solo con el mismo número de expediente y el mismo nombre (`esDe`). Si no, se abre para elegir de quién es |
+| Dos pacientes con el nombre idéntico compartían peso, alergias y nota: 11 apps buscan por nombre | No se registran dos nombres iguales: se pide el segundo apellido o algo que los distinga |
+| Se corregía el peso o la alergia en el expediente y la app seguía con el anterior (las apps solo llenan lo vacío) | La tira lo dice en rojo («Corrige adentro: peso 61 kg (aquí 16 kg)») cada vez que abres la app (`distinto`) |
+| Abrir otra consulta borraba la grabación en curso | No se toca mientras se graba o hay una nota sin enviar; al abrir la app se pregunta |
+
+- **Cómo se comprueba al paciente de adentro (`tieneA`):** sus iniciales a la vista y su número de expediente en la ficha activa que guarda la app (`FICHAS`, medido en las 15). Si no coinciden se vuelve a mandar; si a los 4 s no entró, la tira lo dice en rojo.
+- **Alergias que viajan a la app:** si además de las marcadas hay una escrita, van todas escritas con su nombre. Antes llegaba solo la escrita.
+- **Receta en curso:** es una sola para todo el Recetario. «Guardar y recetar» pregunta si se empieza en blanco cuando quedó otra sin emitir.
+- **Pendiente de decisión del médico:** que la app acepte sola el dato corregido en el expediente. Hoy se corrige a mano adentro.
+
+## Para quien entra por primera vez
+
+- **Portada (Hub v0.43):** si ninguna app ha guardado nada, se ve una sola pregunta. El catálogo queda abajo y en «Ahora no, solo quiero las apps».
+- **Cada herramienta dice para qué sirve** (tercer dato de `ES`, tomado del título que tiene adentro de su app) y se busca por el problema: «trombosis» encuentra Caprini.
+- **La primera visita desde la portada** ya no anuncia «Nueva versión lista» ni recarga la app: el service worker de la portada cubre todo el sitio y las apps lo tomaban por una versión suya anterior. Corregido en el Recetario v1.69 y TyO v87; lo vigila `pruebas/e2e_sin_internet.cjs`.
+- **«Probar con un paciente ficticio»** abre una consulta de práctica, marcada en la ficha, la nota y los PDF. «Primeros pasos» sigue hasta registrar a un paciente real.
 
 ## Caso de práctica
 
@@ -66,7 +90,7 @@ Lo que se registra en Safari no aparece en el ícono de la pantalla de inicio, y
 ## Pruebas
 
 - `node --test pruebas/principal.test.cjs`: sin navegador, corre en GitHub.
-- `node pruebas/e2e_principal.cjs`: 24 recorridos, cerca de 1 min y medio. `TODAS=1` abre las 90 herramientas; `RA_BROWSER=webkit`, con el motor del iPhone.
+- `node pruebas/e2e_principal.cjs`: 29 recorridos, cerca de 1 min y medio. `otranota`, `datosdistintos`, `grabando` y `otrareceta` cuidan lo de «Seguridad del paciente»; `nuevo` y `hub`, la primera vez. `TODAS=1` abre las 90 herramientas; `RA_BROWSER=webkit`, con el motor del iPhone.
 - Las pruebas de antes recorren la vista clásica: `_pw.cjs` la deja puesta, salvo con `launch({ principal: true })`.
 
 ## Riesgo que se acepta a sabiendas

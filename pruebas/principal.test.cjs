@@ -67,8 +67,8 @@ test("nada sale del sitio y nada del paciente queda a la vista de otras páginas
   assert.deepEqual(codigo.match(/\bfetch\([^)]*\)/g), ['fetch(u, { method: "HEAD", cache: "no-store" })'], "solo pregunta si la app del mismo sitio contesta; no manda nada");
   assert.deepEqual(Object.keys(P).filter((k) => typeof P[k] !== "function"), ["version", "util"]);
   assert.doesNotMatch(codigo, /\b(?:alert|confirm|prompt)\(/, "sin avisos nativos");
-  assert.doesNotMatch(codigo, /localStorage\.setItem\((?!k, v\))/, "solo pon() escribe en el teléfono, y solo las tres claves de K; lo del paciente pasa por la bóveda");
-  assert.deepEqual(Object.values(K).sort(), ["ra_v1_perfil_rol", "ra_v1_principal", "ra_v1_principal_esp", "ra_v1_principal_guia"]);
+  assert.doesNotMatch(codigo, /localStorage\.setItem\((?!k, v\))/, "solo pon() escribe en el teléfono, y solo las claves de K; lo del paciente pasa por la bóveda");
+  assert.deepEqual(Object.values(K).sort(), ["ra_v1_perfil_rol", "ra_v1_principal", "ra_v1_principal_esp", "ra_v1_principal_guia", "ra_v1_principal_invitada"]);
 });
 
 test("Hub: pregunta quién eres con los tres perfiles, y ?apps siempre deja el catálogo", () => {

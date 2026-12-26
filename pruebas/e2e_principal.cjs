@@ -1,4 +1,4 @@
-// Página principal del Recetario (v1.68; docs/PLAN-PAGINA-PRINCIPAL.md), como la usa un médico: del registro a la nota guardada.
+// Página principal del Recetario (v1.69; docs/PLAN-PAGINA-PRINCIPAL.md), como la usa un médico: del registro a la nota guardada.
 // Cada recorrido va en su propio navegador limpio y corren 5 a la vez (cerca de 1 min en total). Solo pacientes ficticios.
 // Uso: BASE=http://localhost:8111 node pruebas/e2e_principal.cjs [recorrido…]    (sin nombres, todos)
 //   TODAS=1            las 90 herramientas en vez de 2 por app (tarda cerca de 1 min más)
@@ -270,6 +270,64 @@ recorridos.mismopaciente = async ({ p, ok, foto }) => {
   ok('Si la app no lo recibió, lo dice en rojo en vez de fingir', /no tiene a este paciente/.test(await tira()) && /^ZIC/.test(await iniciales()), await tira());
 };
 
+/* ---------- Seguridad del paciente: lo que la revisión de la v1.68 encontró ---------- */
+/* Adentro de la app el médico captura a otro paciente (ficha sin número de expediente) y la deja activa */
+const otroAdentro = async (p, app, nombre) => {
+  await dentro(p, app).evaluate(([a, n]) => { const k = 'ra_v1_' + a + '_fichas', L = JSON.parse(localStorage.getItem(k)), o = Object.assign({}, L[0], { id: 'px_otro', nombre: n, peso: 90 }); delete o.rxPacienteId; localStorage.setItem(k, JSON.stringify([o].concat(L))); localStorage.setItem('ra_v1_' + a + '_active_ficha', 'px_otro'); location.reload(); }, [app, nombre]);
+  await pausa(p, 300); await abierta(p, '/' + app + '/'); await pausa(p, 500);
+};
+recorridos.otranota = async ({ p, ok, foto }) => {
+  await registra(p, 'general', 'mg', 'Dr. Luis Prueba Soto', '1234567'); await paciente(p, 'Ana', 'Ficticia Ruiz', 40, 60); await p.fill('#pr-nota', 'Nota de Ana.'); await herramienta(p, 'mg', 5);
+  await otroAdentro(p, 'mg', 'Beto Supuesto Cruz'); await dentro(p, 'mg').evaluate(() => { const n = document.getElementById('nota-input'); n.value = 'Lumbalgia de Beto.'; n.dispatchEvent(new Event('input', { bubbles: true })); });
+  await envia(p, 'mg', 'btn-consulta-expediente'); await foto('otro');
+  ok('La nota de otro paciente no entra a la consulta: se abre para que elijas de quién es', (await capas(p)) === 'modal-nota-import' && /Beto/.test(await texto(p, '#modal-nota-import')), await capas(p));
+  await p.evaluate(() => document.getElementById('modal-nota-import').classList.remove('open')); await pausa(p, 300);
+  ok('Y queda a la vista en Inicio hasta que la recibas', /Llegó algo de tu especialidad/.test(await texto(p, '#pr-inicio')) && /Consulta sin guardar/.test(await texto(p, '#pr-inicio')), (await texto(p, '#pr-inicio')).slice(0, 300));
+  await p.click('[data-pr="recibir"]'); await pausa(p, 200); ok('«Abrir» la recibe', (await capas(p)) === 'modal-nota-import'); await p.evaluate(() => document.getElementById('modal-nota-import').classList.remove('open'));
+  await p.click('[data-pr="seguir"]'); await pausa(p, 300); ok('La nota de Ana sigue igual', (await p.inputValue('#pr-nota')) === 'Nota de Ana.', await p.inputValue('#pr-nota'));
+  await p.evaluate(() => window.RAPrincipal.notaEmitida(document.querySelector('#pr-inicio [data-pr="seguir"], #pr-inicio .pr-fila[data-id]')?.dataset.id || '', false)); await p.click('[data-pr="c-atras"]'); await pausa(p, 300);
+  ok('Emitir otra nota de Ana no borra la que está escribiendo', /Consulta sin guardar/.test(await texto(p, '#pr-inicio')));
+};
+recorridos.datosdistintos = async ({ p, ok, foto }) => {
+  await registra(p, 'general', 'pedi', 'Dr. Luis Prueba Soto', '1234567'); const tira = () => texto(p, '#pr-p-tira');
+  await p.click('[data-pr="nueva"]'); await pausa(p, 200); await p.fill('#pr-q-nom', 'Mateo'); await p.fill('#pr-q-ape', 'Ficticio León'); await p.fill('#pr-q-fnac', '2022-10-03'); await p.fill('#pr-q-peso', '61'); await p.click('#pr-q-form button[type="submit"]'); await p.waitForSelector('#pr-consulta.abierta');
+  await herramienta(p, 'pedi', 0); ok('Con los mismos datos no avisa nada', !/Corrige adentro/.test(await tira()), await tira()); await p.click('[data-pr="p-atras"]'); await p.click('[data-pr="c-atras"]'); await pausa(p, 200);
+  await p.click('#pr-inicio .pr-fila >> nth=0'); await p.waitForSelector('#modal-expediente.open'); await p.click('#pr-exp-editar'); await pausa(p, 400); await p.fill('#px-peso', '16'); await p.click('#btn-px-save'); await pausa(p, 700);
+  await p.click('.pr-nav [data-tab="inicio"]'); await pausa(p, 200); await p.click('#pr-inicio .pr-fila >> nth=0'); await p.waitForSelector('#modal-expediente.open'); await p.click('#btn-exp-atender'); await p.waitForSelector('#pr-consulta.abierta'); await herramienta(p, 'pedi', 0); await foto('peso');
+  ok('Si corriges el peso en el expediente, la tira avisa que adentro sigue el anterior', /Corrige adentro: peso 61 kg \(aquí 16 kg\)/.test(await tira()), await tira());
+  await p.click('[data-pr="p-atras"]'); await p.click('[data-pr="c-atras"]'); await pausa(p, 200); await p.click('[data-pr="nueva"]'); await pausa(p, 200); await p.click('[data-pr="q-nuevo"]'); await p.fill('#pr-q-nom', 'Mateo'); await p.fill('#pr-q-ape', 'ficticio leon'); await p.fill('#pr-q-peso', '9'); await p.click('#pr-q-form button[type="submit"]'); await p.waitForSelector('#modal-confirm.open'); await p.click('#btn-confirm-cancel'); await pausa(p, 300);
+  ok('No se registran dos pacientes con el nombre idéntico', /Ese nombre ya existe/.test(await texto(p, '#pr-q-error')) && (await p.evaluate(() => document.querySelectorAll('#pr-inicio .pr-fila[data-id]').length)) === 1, await texto(p, '#pr-q-error'));
+  await p.fill('#pr-q-ape', 'Ficticio León Mora'); await p.click('#pr-q-form button[type="submit"]'); await p.waitForSelector('#pr-consulta.abierta'); ok('Con su segundo apellido sí, y es otro', /León Mora/.test(await texto(p, '#pr-c-tira')) && /9 kg/.test(await texto(p, '#pr-c-tira')), await texto(p, '#pr-c-tira'));
+};
+recorridos.grabando = async ({ p, c, ok }) => {
+  await c.addInitScript(() => { const graba = async () => ({ getTracks: () => [{ readyState: 'live', stop() {} }], getAudioTracks: () => [] }); if (window.MediaDevices) MediaDevices.prototype.getUserMedia = graba; else if (!navigator.mediaDevices) Object.defineProperty(navigator, 'mediaDevices', { value: { getUserMedia: graba }, configurable: true }); });
+  await registra(p, 'general', 'mg', 'Dr. Luis Prueba Soto', '1234567'); await paciente(p, 'Ana', 'Ficticia Ruiz', 40, 60); await herramienta(p, 'mg', 1); await dentro(p, 'mg').evaluate(() => navigator.mediaDevices.getUserMedia({ audio: true })); const activo = () => p.evaluate(() => { const L = JSON.parse(localStorage.getItem('ra_v1_mg_fichas')), x = L.find((f) => f.id === localStorage.getItem('ra_v1_mg_active_ficha').replace(/"/g, '')); return x.nombre; });
+  await p.click('[data-pr="p-atras"]'); await p.click('[data-pr="c-atras"]'); await pausa(p, 200); await paciente(p, 'Beto', 'Supuesto Cruz', 50, 90); await pausa(p, 900);
+  ok('Abrir la consulta de otro paciente no toca la grabación en curso', /Ana/.test(await activo()), await activo());
+  await p.click('#pr-consulta [data-pr="herr"][data-i="1"]'); await p.waitForSelector('#modal-confirm.open'); ok('Al abrir la app pregunta antes de borrarla', /grabando la consulta de Ana Ficticia Ruiz/.test(await texto(p, '#modal-confirm')), await texto(p, '#modal-confirm'));
+  await p.click('#btn-confirm-cancel'); await pausa(p, 300); ok('Si cancelas, todo sigue como estaba', /Ana/.test(await activo()) && (await capas(p)) === 'pr-consulta', await capas(p));
+  await p.click('#pr-consulta [data-pr="herr"][data-i="1"]'); await p.waitForSelector('#modal-confirm.open'); await p.click('#btn-confirm-ok'); await abierta(p, '/mg/'); await pausa(p, 500); ok('Si confirmas, abre con el paciente nuevo', /Beto/.test(await activo()), await activo());
+};
+recorridos.otrareceta = async ({ p, ok }) => {
+  await registra(p, 'general', 'mg', 'Dr. Luis Prueba Soto', '1234567'); await paciente(p, 'Ana', 'Ficticia Ruiz', 40, 60); await p.click('[data-pr="c-atras"]'); await pausa(p, 200);
+  await p.click('.pr-nav [data-tab="mas"]'); await p.click('#pr-mas [data-tab="receta"]'); await p.fill('#rx-cat-q', 'paracetamol'); await pausa(p, 500); await p.locator('#rx-cat-results button').first().click(); await pausa(p, 400); if (await p.isVisible('#btn-tpl-use')) await p.click('#btn-tpl-use'); else { if (!(await p.inputValue('#rx-ed-dosis'))) await p.fill('#rx-ed-dosis', '500 mg'); await p.click('#btn-rx-ed-add'); } await pausa(p, 400); const n = () => p.evaluate(() => Number(document.getElementById('rx-items-count').textContent)); const antes = await n();
+  await p.click('.pr-nav [data-tab="inicio"]'); await paciente(p, 'Beto', 'Supuesto Cruz', 50, 90); await p.fill('#pr-nota', 'Dolor lumbar.'); await p.fill('#pr-dx', 'Lumbalgia'); await p.fill('#pr-plan', 'Calor local.'); await p.click('[data-pr="guardar-rx"]'); await p.waitForSelector('#modal-confirm.open');
+  ok('«Guardar y recetar» avisa que quedó otra receta sin emitir', antes >= 1 && /Hay una receta sin emitir/.test(await texto(p, '#modal-confirm')), antes); await p.click('#btn-confirm-ok'); await p.waitForFunction(() => document.getElementById('rx-diag').value === 'Lumbalgia', null, { timeout: 15000 });
+  ok('Y si confirmas, la de Beto empieza en blanco', (await n()) === 0, await n());
+};
+
+/* ---------- Alguien que entra por primera vez ---------- */
+recorridos.nuevo = async ({ p, ok, foto }) => {
+  await registra(p, 'residente', 'tyo', 'Dra. Eva Prueba Gil'); let t = await texto(p, '#pr-inicio'); await foto('inicio');
+  ok('Cada herramienta dice para qué sirve', /Caprini\s*Riesgo de trombosis/.test(t) && /Clasificación de fracturas\s*Atlas con láminas/.test(t), t.slice(-420)); ok('Sin palabras internas: «Agrega tus guardias»', /Agrega tus guardias/.test(t) && !/rol de guardias en Ritmo/.test(t));
+  const busca = async (x) => { await p.click('[data-pr="buscar"]'); await pausa(p, 150); await p.fill('#pr-b-q', x); await pausa(p, 150); const r = await texto(p, '#pr-b-r'); await p.keyboard.press('Escape'); await pausa(p, 150); return r; };
+  ok('Se busca por el problema: «trombosis» encuentra Caprini', /Caprini/.test(await busca('trombosis'))); ok('«apendicitis» encuentra Alvarado, de Cirugía', /Alvarado[\s\S]*Cx Assist/.test(await busca('apendicitis')));
+  await p.click('[data-pr="probar"]'); await p.waitForSelector('#pr-consulta.abierta'); ok('«Probar con un paciente ficticio» abre una consulta marcada', /Elena Caso de práctica/.test(await texto(p, '#pr-c-tira')) && /caso de práctica/i.test(await texto(p, '#pr-consulta')), await texto(p, '#pr-c-tira')); await foto('probar');
+  await herramienta(p, 'tyo', 2); ok('El (+) de TyO no sale con un paciente del Expediente: ya está registrado aquí', await dentro(p, 'tyo').evaluate(() => getComputedStyle(document.getElementById('btn-fab-ingreso')).display === 'none')); ok('Y la app abre con sus datos', /Elena/.test(await texto(p, '#pr-p-tira')) && !/Corrige adentro/.test(await texto(p, '#pr-p-tira')), await texto(p, '#pr-p-tira')); await p.click('[data-pr="p-atras"]'); await pausa(p, 150);
+  await p.fill('#pr-nota', 'Dolor de cadera.'); await p.fill('#pr-dx', 'Coxalgia'); await p.fill('#pr-plan', 'Radiografía.'); await p.click('[data-pr="guardar"]'); await p.waitForSelector('#modal-expediente.open', { timeout: 20000 }); ok('Guarda sin pedir cédula, porque es ficticio', /Coxalgia/.test(await texto(p, '#modal-expediente'))); await cierraExpediente(p); await pausa(p, 300);
+  ok('Los primeros pasos siguen ahí hasta registrar a un paciente real', /Primeros pasos/.test(await texto(p, '#pr-inicio')));
+};
+
 recorridos.psiquiatria = async ({ p, ok }) => {
   await registra(p, 'residente', 'psiq', 'Dra. Eva Prueba Gil', '1234567'); await paciente(p, 'Irma', 'Ficticia Sosa', 52, 71); await herramienta(p, 'psiq', 3); await p.click('[data-pr="p-atras"]'); await pausa(p, 150); await herramienta(p, 'psiq', 0);
   const f = dentro(p, 'psiq'), r = await f.evaluate(() => { const c = document.getElementById('panel-phq9').getBoundingClientRect(); return { y: c.top, alto: c.height, guarda: Object.keys(localStorage).filter((k) => /psiq/.test(k)).map((k) => localStorage.getItem(k)).join('') }; });
@@ -282,7 +340,7 @@ recorridos.estudio = async ({ p, ok, foto }) => {
   await registra(p, 'residente', 'cx', 'Dr. Luis Prueba Soto', '1234567'); await p.click('.pr-nav [data-tab="estudio"]');
   for (const [k, donde, ruta, dice] of [['las5', '#pr-estudio', /^\/diagnostico\//, /Pregunta 1 de 5/], ['enarm', '#pr-estudio', /^\/apps\/enarm\//, /ENARM/], ['study', '#pr-estudio', /^\/apps\/study\//, /Cirugía General/], ['ritmo', '#pr-estudio', /^\/apps\/ritmo\//, /Ritmo/], ['apps', '#pr-mas', /^\/\?apps/, /Traumatología/]]) {
     if (k === 'apps') await p.click('.pr-nav [data-tab="mas"]');
-    await p.click(`${donde} [data-k="${k}"]`); await abierta(p, '/'); await pausa(p, 1200); await foto(k);
+    await p.click(`${donde} [data-k="${k}"]`); await abierta(p, '/'); await p.waitForFunction((re) => new RegExp(re).test(document.querySelector('#pr-marcos iframe.visible').contentWindow.document.body.innerText), dice.source, { timeout: 15000 }).catch(() => {}); await pausa(p, 300); await foto(k);
     const r = await p.evaluate(() => { const w = document.querySelector('#pr-marcos iframe.visible').contentWindow; return [w.location.pathname + w.location.search, w.document.body.innerText]; });
     ok('Se abre aquí mismo: ' + k, ruta.test(r[0]) && dice.test(r[1]), r[0] + ' ' + r[1].slice(0, 120)); if (k !== 'apps') await p.click('[data-pr="p-atras"]'); await pausa(p, 200);
   }
@@ -322,15 +380,16 @@ recorridos.respaldo = async ({ p, ok }) => {
     await p.evaluate(() => localStorage.clear()); await p.goto(BASE + '/apps/receta/?nuevo=1'); await pausa(p, 500); await p.click('[data-pr="respaldo"]'); await pausa(p, 200);
     const prueba = async (archivo, clave, ms) => { if (archivo) await p.setInputFiles('#pr-resp-f', archivo); if (clave) await p.fill('#pr-resp-c', clave); await p.click('#pr-resp button[type=submit]'); await pausa(p, ms); return texto(p, '#pr-resp-e'); };
     ok('Teléfono nuevo: explica si falta el archivo o no es un respaldo', /Elige tu archivo/.test(await prueba(null, null, 200)) && /no es un respaldo/.test(await prueba({ name: 'x.json', mimeType: 'application/json', buffer: Buffer.from('hola') }, 'respaldo-ficticio-1', 400)));
-    ok('Con otra contraseña no toca nada', (await prueba(f, 'otra-contrasena', 4000)).length > 5 && (await p.evaluate(() => localStorage.getItem('ra_v1_receta_boveda'))) === null);
+    await prueba(f, 'otra-contrasena', 100); ok('Con otra contraseña no toca nada', (await p.waitForFunction(() => /contraseña/i.test((document.getElementById('pr-resp-e') || {}).textContent || ''), null, { timeout: 40000 }).then(() => true, () => false)) && (await p.evaluate(() => localStorage.getItem('ra_v1_receta_boveda'))) === null);
     await prueba(null, 'respaldo-ficticio-1', 100); await p.waitForFunction(() => !!localStorage.getItem('ra_v1_receta_boveda'), null, { timeout: 40000 }); await pausa(p, 500); ok('Con el respaldo, la cuenta vuelve y pide entrar', await seVe(p, '#vault-unlock-card'));
   } finally { fs.rmSync(f, { force: true }); }
 };
 
 recorridos.hub = async ({ p, ok, foto }) => {
-  await p.goto(BASE + '/'); await pausa(p, 900); const r = await p.evaluate(() => ({ claves: Object.keys(localStorage).filter((k) => !/theme|tyo_dark/.test(k)), alto: document.documentElement.scrollHeight })); await foto('nuevo');
-  ok('Hub, primera vez: pregunta quién eres, sin guardar nada', (await seVe(p, '.casa-registro')) && !r.claves.length && !(await seVe(p, '#hub-welcome-bar')), r); ok('Y el Inicio sigue cabiendo en una pantalla', r.alto <= 1100, r.alto);
-  await p.click('[data-casa-no]:visible'); ok('«Ahora no» la quita y deja la bienvenida de 30 s', !(await seVe(p, '#hub-casa')) && (await seVe(p, '#hub-welcome-bar'))); await p.reload(); await pausa(p, 700); ok('No vuelve a salir', !(await seVe(p, '#hub-casa')));
+  await p.goto(BASE + '/'); await pausa(p, 900); const r = await p.evaluate(() => ({ claves: Object.keys(localStorage).filter((k) => !/theme|tyo_dark/.test(k)), caja: document.getElementById('hub-casa').getBoundingClientRect().height, busca: document.getElementById('global-search').getBoundingClientRect().top, barra: getComputedStyle(document.querySelector('.ra-tabbar')).display })); await foto('nuevo');
+  ok('Hub, primera vez: pregunta quién eres, sin guardar nada', (await seVe(p, '.casa-registro')) && !r.claves.length && !(await seVe(p, '#hub-welcome-bar')), r); ok('La pregunta llena la pantalla: el catálogo y la barra no compiten con ella', r.caja > 640 && r.busca > 760 && r.barra === 'none', r); ok('Cada opción dice qué te da', /Residente\s*Tu especialidad, tus pacientes y tus guardias/.test(await texto(p, '.casa-registro')));
+  await p.click('[data-casa-no]:visible'); ok('«Ahora no» la quita y deja el Hub completo, con su barra y la bienvenida de 30 s', !(await seVe(p, '#hub-casa')) && (await seVe(p, '#hub-welcome-bar')) && (await seVe(p, '.ra-tabbar')) && (await p.evaluate(() => document.documentElement.scrollHeight)) <= 1200); await p.reload(); await pausa(p, 700); ok('No vuelve a salir', !(await seVe(p, '#hub-casa')) && (await seVe(p, '.ra-tabbar')));
+  await p.evaluate(() => { localStorage.clear(); localStorage.setItem('ra_v1_mg_fichas', '[]'); }); await p.reload(); await pausa(p, 700); ok('A quien ya usó una app no le esconde nada', (await seVe(p, '.casa-registro')) && (await seVe(p, '.ra-tabbar')) && (await seVe(p, '#ra-greet'))); await p.evaluate(() => localStorage.clear());
   await registra(p, 'general', 'mg', 'Dr. Luis Prueba Soto', '1234567'); const cae = async (u) => { await p.goto(BASE + u); await pausa(p, 1100); return /apps\/receta/.test(p.url()); };
   ok('Con cuenta, residentassist.app abre tu página principal', (await cae('/')) && (await cae('/?de=wa'))); ok('Un enlace a una sección del Hub se respeta', !(await cae('/?r=1#sec-mas')));
   await p.goto(BASE + '/apps/receta/'); await pausa(p, 400); await p.click('.pr-afuera a'); await pausa(p, 900); ok('«Usar las apps sin entrar» abre el catálogo y ahí se queda', (await seVe(p, '#spec-grid')) && !(await cae('/')) && (await seVe(p, '.casa-volver'))); await foto('volver');

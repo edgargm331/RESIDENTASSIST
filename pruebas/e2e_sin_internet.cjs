@@ -1,5 +1,6 @@
 // Sin internet, de verdad: abre el Hub y cada app una vez con red, espera a que queden guardados, corta internet y los vuelve a abrir.
 // 1) Cada una: queda guardada, abre sin red por su carpeta, no le falta ningún archivo propio y no hay errores de JavaScript.
+//    Y quien llega de la portada por primera vez no ve que se recargue sola ni que anuncie una versión nueva que no existe; cuando sí la hay, la anuncia.
 // 2) Hub: además, ningún ícono roto y abre también la dirección que termina en index.html.
 // 3) Recetario: todo sin red desde cero → crear la cuenta, importar un borrador, sugerencias CIE-10, emitir la receta con su PDF,
 //    volver a entrar con el PIN y pasar el autodiagnóstico completo.
@@ -23,9 +24,9 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
 const TIPOS = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.woff2': 'font/woff2', '.txt': 'text/plain' };
 const VREC = (/receta-assist-v([\d.]+)/.exec(fs.readFileSync(path.join(RAIZ, 'apps/receta/sw.js'), 'utf8')) || [])[1];
 
-/** Un sitio propio por prueba. `otra.version` = el Recetario que se publica después; `otra.espera` = red lenta (ms por archivo). */
+/** Un sitio propio por prueba. `otra.version` = el Recetario que se publica después; `otra.sw` = la app que publica otra versión; `otra.espera` = red lenta (ms por archivo). */
 async function comoCloudflare() {
-  const otra = { version: '', espera: 0 }, enchufes = new Set();
+  const otra = { version: '', espera: 0, sw: '' }, enchufes = new Set();
   const srv = http.createServer(async (q, r) => {
     const p = decodeURIComponent(new URL(q.url, 'http://x').pathname);
     if (otra.espera) await new Promise((x) => setTimeout(x, otra.espera));
@@ -36,6 +37,7 @@ async function comoCloudflare() {
     r.writeHead(200, { 'Content-Type': TIPOS[path.extname(f).toLowerCase()] || 'application/octet-stream', 'Cache-Control': 'public, max-age=0, must-revalidate' });
     if (otra.version && /^\/apps\/receta\/(?:sw\.js)?$/.test(p)) return r.end(fs.readFileSync(f, 'utf8').split(VREC).join(otra.version));
     if (otra.version && p === '/apps/receta/catalogo.js') return r.end(fs.readFileSync(f, 'utf8') + '\nwindow.CATALOGO_DE = "' + otra.version + '";');
+    if (otra.sw && p === '/apps/' + otra.sw + '/sw.js') return r.end(fs.readFileSync(f, 'utf8') + '\n// otra versión');
     fs.createReadStream(f).pipe(r);
   });
   srv.on('connection', (s) => { enchufes.add(s); s.on('close', () => enchufes.delete(s)); });
@@ -92,6 +94,23 @@ const BORRADOR = () => {
     }
     if (id === 'receta') await recetaSinRed(v);
     await v.ctx.close(); if (v.sitio) await v.sitio.cortar().catch(() => {});
+  };
+
+  /** La portada ya controla la página (su service worker cubre todo el sitio): la app no debe creer que por eso ya había otra versión suya. */
+  const PRIMERA = ['receta', 'tyo'], v2 = (base, id) => base + '/apps/' + id + '/?r=2';
+  const primera = async (id) => {
+    const sitio = PUBLICADO ? null : await comoCloudflare(), base = PUBLICADO || sitio.base, ctx = await b.newContext({ viewport: { width: 390, height: 844 } }), p = await ctx.newPage(); let cargas = 0;
+    await p.goto(base + '/', { waitUntil: 'load', timeout: 40000 }); const portada = await p.waitForFunction(() => !!navigator.serviceWorker.controller, null, { timeout: TOPE }).then(() => true, () => false);
+    p.on('load', () => { cargas++; }); await p.goto(base + '/apps/' + id + '/', { waitUntil: 'load', timeout: 40000 });
+    const suya = await p.waitForFunction((a) => ((navigator.serviceWorker.controller || {}).scriptURL || '').endsWith('/apps/' + a + '/sw.js'), id, { timeout: TOPE }).then(() => true, () => false); await p.waitForTimeout(1500);
+    const anuncio = () => p.evaluate(() => [...document.querySelectorAll('#pwa-update-bar, .sheet')].filter((e) => e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden' && /versi[oó]n/i.test(e.textContent)).map((e) => e.textContent.replace(/\s+/g, ' ').trim().slice(0, 60)).join(' | ')), aviso = await anuncio();
+    ok(`${id}: la primera visita desde la portada no se recarga sola ni anuncia otra versión`, portada && suya && cargas === 1 && !aviso, [portada ? '' : 'la portada no quedó guardada', suya ? '' : 'la app no quedó guardada', cargas === 1 ? '' : cargas + ' cargas', aviso].filter(Boolean).join(' · '));
+    if (sitio && suya) {
+      sitio.otra.sw = id; cargas = 0; await p.goto(v2(base, id), { waitUntil: 'load', timeout: 40000 }); let dice = '';
+      for (const ini = Date.now(); !dice && Date.now() - ini < TOPE;) { await p.waitForTimeout(400); dice = await anuncio().catch(() => ''); }
+      ok(`${id}: cuando sí hay otra versión, la anuncia y espera a que la aceptes`, !!dice && cargas === 1, dice || 'no la anunció');
+    }
+    await ctx.close(); if (sitio) await sitio.cortar().catch(() => {});
   };
 
   const perfil = (p) => p.evaluate(() => { localStorage.setItem('ra_v1_med_nombre', 'Dr. Prueba Sin Red'); localStorage.setItem('ra_v1_med_cedula', '7654321'); localStorage.setItem('ra_v1_med_domicilio', 'Centro'); });
@@ -157,6 +176,7 @@ const BORRADOR = () => {
   };
 
   const cola = lista.map((id) => [id, () => una(id)]);
+  lista.filter((id) => PRIMERA.includes(id)).forEach((id) => cola.push([id + ', primera visita', () => primera(id)]));
   if (!PUBLICADO && lista.includes('receta')) cola.push(['Recetario, versión nueva', actualizarRecetario]);
   await Promise.all(Array.from({ length: Math.min(JUNTAS, cola.length) }, async () => { while (cola.length) { const [id, fn] = cola.shift(); await fn().catch((e) => ok(id + ': la prueba no terminó', false, e.message.split('\n')[0])); } }));
   await b.close();

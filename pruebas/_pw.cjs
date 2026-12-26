@@ -7,7 +7,8 @@ const motor = String(process.env.RA_BROWSER || 'chromium').toLowerCase();
 const chrome = process.env.CHROME_PATH || (fs.existsSync('/usr/bin/google-chrome') ? '/usr/bin/google-chrome' : undefined);
 // La página principal del Recetario (v1.68) tiene su propia prueba, e2e_principal.cjs. Las demás recorren la vista clásica, que sigue disponible
 // («Más» → «Quién soy» → «Usar la vista clásica»); launch({ principal: true }) deja todo como lo ve un médico que entra por primera vez.
-const CLASICA = () => { try { if (/\/apps\/receta\//.test(location.pathname) && localStorage.getItem('ra_v1_principal') === null) localStorage.setItem('ra_v1_principal', '0'); } catch (_) {} };
+/* Y en la portada, el Hub completo: la primera visita (una sola pregunta) la recorre e2e_principal.cjs */
+const CLASICA = () => { try { if (/^\/(index\.html)?$/.test(location.pathname)) sessionStorage.setItem('ra_v1_hub_apps', '1'); if (/\/apps\/receta\//.test(location.pathname) && localStorage.getItem('ra_v1_principal') === null) localStorage.setItem('ra_v1_principal', '0'); } catch (_) {} };
 async function launch({ principal = false } = {}) {
   const b = await (motor === 'webkit' ? pw.webkit.launch() : motor === 'firefox' ? pw.firefox.launch() : pw.chromium.launch({ executablePath: chrome, args: ['--no-sandbox'] }));
   if (principal) return b;

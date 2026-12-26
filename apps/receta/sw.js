@@ -1,13 +1,13 @@
-// sw.js — Service Worker Offline-First para Recetario v1.68 (residentassist.app/apps/receta/)
+// sw.js — Service Worker Offline-First para Recetario v1.69 (residentassist.app/apps/receta/)
 // Candado LFPDPPP: solo cachea activos estáticos del mismo origen por GET; CERO caché de API o POST.
 // La página se guarda como "./" y nunca como "./index.html": Cloudflare lo redirige y la instalación completa fallaba (v1.0 a v1.63).
 // Lo propio que cambia con cada versión se pide con ?v=<versión>: con internet, página y catálogo son siempre de la misma versión;
 // sin internet se abre el juego completo que quedó instalado. Al subir de versión cambian CACHE_NAME, V y los ?v= de index.html.
 
-const CACHE_NAME = "receta-assist-v1.68";
-const V = "?v=1.68";
+const CACHE_NAME = "receta-assist-v1.69";
+const V = "?v=1.69";
 // Huella de esos archivos (la revisa pruebas/sw-sin-internet.test.cjs). Si uno cambia, sube la versión: con la misma, el teléfono ya no lo pide.
-// catalogo.js c28ceeb6383e · plantillas.js 0a7fcc18e123 · selftest.js a23460b5ed61 · principal.js 1c80e7c51d63 · principal.css 8ca7f5c11667
+// catalogo.js c28ceeb6383e · plantillas.js 0a7fcc18e123 · selftest.js 1168b693846e · principal.js 2f6c82bb4a5c · principal.css 8e116589ac4c
 const CACHE_PREFIX = "receta-assist-";
 const CORE_ASSETS = [
   "./",
