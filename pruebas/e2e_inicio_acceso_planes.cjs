@@ -47,22 +47,20 @@ async function sendStripeWebhook(event) {
 
     const lsInit = await pInit.evaluate(() => Object.keys(localStorage));
     const cardsInit = await pInit.evaluate(() => ({
-      count: document.querySelectorAll("[data-landing-plan]").length,
-      txtMonth: (document.getElementById("landing-plans-grid") || {}).textContent || "",
+      gratisCards: document.querySelectorAll("#sec-gratis .g-card").length,
+      bodyTxt: document.body.innerText,
       ctaReg: (document.getElementById("cta-hero-register") || {}).getAttribute("href"),
       ctaLog: (document.getElementById("cta-hero-login") || {}).getAttribute("href"),
       ctaDiag: (document.getElementById("cta-hero-diag") || {}).getAttribute("href"),
       ctaOff: document.getElementById("cta-hero-offline")
     }));
-    await pInit.click("#btn-bill-year");
-    const txtYear = await pInit.textContent("#landing-plans-grid");
     ok(
-      "/inicio/ carga offline (0 red, 0 localStorage), muestra 4 planes MXN, alterna Mensual/Anual y sin botón de entrar sin cuenta",
-      cloudInit === 0 && lsInit.length === 0 && cardsInit.count === 4 &&
-        /\$199 MXN\/mes/.test(cardsInit.txtMonth) && /\$4,490 MXN\/año/.test(txtYear) &&
-        cardsInit.ctaReg === "../acceso/?modo=registro" && cardsInit.ctaLog === "../acceso/?modo=login" &&
+      "/inicio/ carga offline (0 red, 0 localStorage), 100 % gratis sin precios y «Crear cuenta gratis» lleva al registro nuevo",
+      cloudInit === 0 && lsInit.length === 0 && cardsInit.gratisCards === 3 &&
+        !/\$199|\$299|\$499|MXN\/mes|MXN\/año/i.test(cardsInit.bodyTxt) &&
+        cardsInit.ctaReg === "../apps/receta/#registro" && cardsInit.ctaLog === "../acceso/?modo=login" &&
         cardsInit.ctaDiag === "../diagnostico/" && !cardsInit.ctaOff,
-      `cards=${cardsInit.count}, ls=${lsInit.length}`
+      `cards=${cardsInit.gratisCards}, ls=${lsInit.length}`
     );
 
     // 2. Acceso /acceso/: 0 red y 0 localStorage al abrir, ofrece Google/Apple/Microsoft + PIN, sin botón offline bypass
@@ -85,45 +83,44 @@ async function sendStripeWebhook(event) {
       JSON.stringify(accUi)
     );
 
-    // 2B. Hub v0.46 autenticado (vista clásica de _pw.cjs): capacidades y vista previa sin bypass
+    // 2B. Hub v0.47 autenticado (vista clásica de _pw.cjs): 100 % gratis sin precios ni selector de cobro
     await pAccOff.goto(BASE + "/", { waitUntil: "networkidle" });
     const offStats = await pAccOff.evaluate(() => ({
       pill: (document.getElementById("hub-plan-pill") || {}).textContent || "",
       unlocked: document.querySelectorAll('#plan-capabilities-grid [data-cap-state="unlocked"]').length,
       locked: document.querySelectorAll('#plan-capabilities-grid [data-cap-state="locked"]').length,
       lsCloud: Object.keys(localStorage).filter((k) => /cloud|sync|e2ee|token/i.test(k)),
-      launches: document.querySelectorAll("[data-launch]").length
+      launches: document.querySelectorAll("[data-launch]").length,
+      hasPrices: /\$199|\$299|\$499|MXN\/mes/i.test(document.body.innerText)
     }));
-    // Comprobar candado y vista previa sin bypass
     await irA(pAccOff, 'mas');
-    await pAccOff.click('#plan-preview-pills [data-plan-preview="consultorio"]');
     await pAccOff.click('#plan-capabilities-grid [data-cap-id="sync_study"]');
     const lockMsg = await pAccOff.textContent("#plan-upgrade-msg");
-    const unlockedAfterPreview = await pAccOff.evaluate(() => document.querySelectorAll('#plan-capabilities-grid [data-cap-state="unlocked"]').length);
     await irA(pAccOff, 'apps');
     await pAccOff.click('#filter-pills [data-filter="myplan"]');
     const recCount = await pAccOff.evaluate(() => document.querySelectorAll("#spec-grid [data-launch]").length);
     await pAccOff.click('#filter-pills [data-filter="all"]');
     ok(
-      "Hub v0.46 autenticado (2/6 desbloqueadas, vista previa no omite candado, filtro Para mi plan funciona)",
-      offStats.unlocked === 2 && offStats.locked === 4 &&
-        offStats.lsCloud.length === 0 && offStats.launches === 21 && unlockedAfterPreview === 2 &&
-        /ENARM Pro/.test(lockMsg) && recCount === 6,
+      "Hub v0.47 autenticado (sin precios MXN, 2/6 locales + 4 nube gratis opcionales, filtro Recomendadas funciona)",
+      offStats.pill === "Cuenta gratuita" && !offStats.hasPrices && offStats.unlocked === 2 && offStats.locked === 4 &&
+        offStats.lsCloud.length === 0 && offStats.launches === 21 &&
+        /gratis|sin costo/i.test(lockMsg) && !/MXN/i.test(lockMsg) && recCount === 6,
       `off=${JSON.stringify(offStats)}, recCount=${recCount}`
     );
     await ctx1.close();
 
-    // 3. Flujo completo: /inicio/ -> /acceso/?modo=registro&plan=residente&api=CLOUD -> registro OTP -> rehidratacion por cookie HttpOnly en /
+    // 3. Flujo completo: /acceso/?modo=registro&api=CLOUD -> registro OTP -> rehidratacion por cookie HttpOnly en /
     const ctx2 = await b.newContext({ viewport: { width: 1440, height: 900 }, serviceWorkers: "block" });
     const page = await ctx2.newPage();
     page.on("pageerror", (e) => errs.push("flow: " + e.message));
     const RUN_ID = Date.now().toString(36);
     const email = `planes.e2e.${RUN_ID}@residentassist.app`;
 
-    await page.goto(BASE + "/acceso/?modo=registro&plan=residente&api=" + encodeURIComponent(CLOUD), { waitUntil: "networkidle" });
+    await page.goto(BASE + "/acceso/?modo=registro&api=" + encodeURIComponent(CLOUD), { waitUntil: "networkidle" });
     const regPre = await page.evaluate(() => ({
       regVisible: !document.getElementById("panel-register").classList.contains("hidden"),
-      preview: (document.getElementById("auth-plan-preview") || {}).textContent || ""
+      included: (document.getElementById("auth-included-box") || {}).textContent || "",
+      hasPrices: /\$199|\$299|\$499|MXN/i.test(document.body.innerText)
     }));
     await page.fill("#reg-email", email);
     await page.fill("#reg-med-nombre", "Dr. Planes E2E");
@@ -137,8 +134,6 @@ async function sendStripeWebhook(event) {
       page.click("#btn-reg-verify")
     ]);
     await page.waitForFunction((mail) => ((document.getElementById("hub-session-lbl") || {}).textContent || "").includes(mail), email, { timeout: 10000 });
-    // El aviso «Elegiste Plan Residente» llega después de consultar la nube (entitlements): se espera, no se adivina.
-    await page.waitForFunction(() => /Plan Residente/.test((document.getElementById("plan-upgrade-msg") || {}).textContent || ""), null, { timeout: 10000 }).catch(() => {});
 
     const postAuth = await page.evaluate(() => {
       const lsKeys = Object.keys(localStorage);
@@ -147,7 +142,6 @@ async function sendStripeWebhook(event) {
       return {
         pill: (document.getElementById("hub-plan-pill") || {}).textContent || "",
         lbl: (document.getElementById("hub-session-lbl") || {}).textContent || "",
-        upMsg: (document.getElementById("plan-upgrade-msg") || {}).textContent || "",
         unlocked: document.querySelectorAll('#plan-capabilities-grid [data-cap-state="unlocked"]').length,
         locked: document.querySelectorAll('#plan-capabilities-grid [data-cap-state="locked"]').length,
         tokenLeaked: /accessToken|refreshToken|eyJ[A-Za-z0-9_-]{12,}/i.test(lsKeys.concat(ssKeys).join(" ") + " " + allVals),
@@ -156,11 +150,10 @@ async function sendStripeWebhook(event) {
       };
     });
     ok(
-      "Registro en /acceso/ rehidrata sesion por cookie HttpOnly en /, cero tokens en storage y fail-closed a free hasta pagar",
-      regPre.regVisible && /Plan Residente/.test(regPre.preview) &&
+      "Registro gratuito en /acceso/ rehidrata sesion por cookie HttpOnly en / sin precios ni tokens en storage",
+      regPre.regVisible && /100 % gratis/.test(regPre.included) && !regPre.hasPrices &&
         !postAuth.tokenLeaked && postAuth.medName === "Dr. Planes E2E" &&
-        postAuth.unlocked === 2 && postAuth.locked === 4 &&
-        /Plan Residente/.test(postAuth.upMsg) && !!postAuth.userId,
+        postAuth.unlocked === 2 && postAuth.locked === 4 && !!postAuth.userId,
       JSON.stringify(postAuth)
     );
 
@@ -404,17 +397,18 @@ async function sendStripeWebhook(event) {
       JSON.stringify({ cloudDiagHits, diagColdLs, diagResInfo })
     );
 
-    // 5F. /inicio/ sin Pase Temporada visible (fila 123) + Anest lazy jsPDF
+    // 5F. /inicio/ 100 % gratis (sin precios, sin Pase Temporada $899 ni interval=season) + Anest lazy jsPDF
     const pInitSeason = await ctxDiag.newPage();
     pInitSeason.on("pageerror", (e) => errs.push("initSeason: " + e.message));
     await pInitSeason.goto(BASE + "/inicio/", { waitUntil: "networkidle" });
-    const seasonOculto = await pInitSeason.evaluate(() => { const b = document.getElementById("btn-bill-season"); return !!b && b.hidden && b.offsetParent === null; });
-    const enarmCardInfo = await pInitSeason.evaluate(() => {
-      const card = document.querySelector('#landing-plans-grid [data-landing-plan="enarm"]');
-      const cta = card && card.querySelector("[data-plan-cta]");
+    const initFreeCheck = await pInitSeason.evaluate(() => {
+      const txt = document.body.textContent || "";
+      const hasSeasonLink = Array.from(document.querySelectorAll("a[href]")).some((a) => /interval=season/i.test(a.getAttribute("href") || ""));
       return {
-        txt: (card && card.textContent) || "",
-        href: (cta && cta.getAttribute("href")) || ""
+        sinBotonSeason: !document.getElementById("btn-bill-season"),
+        sinTablaPlanes: !document.getElementById("landing-plans-grid"),
+        sinPrecios: !/\$199|\$299|\$499|\$899|MXN\/mes/i.test(txt),
+        sinIntervalSeason: !hasSeasonLink
       };
     });
     const pAn = await ctxDiag.newPage();
@@ -427,10 +421,10 @@ async function sendStripeWebhook(event) {
     const anTestsTitle = await pAn.textContent("#guardia-stage .card-title");
     await ctxDiag.close();
     ok(
-      "/inicio/ oculta el Pase Temporada $899 (fila 123), las tarjetas no enlazan interval=season y Anest difiere jsPDF y aprueba todo su autodiagnóstico",
-      seasonOculto && !/899/.test(enarmCardInfo.txt) && !/interval=season/.test(enarmCardInfo.href) &&
+      "/inicio/ sin tabla de precios ni Pase Temporada $899 (100 % gratis) y Anest difiere jsPDF y aprueba todo su autodiagnóstico",
+      initFreeCheck.sinBotonSeason && initFreeCheck.sinTablaPlanes && initFreeCheck.sinPrecios && initFreeCheck.sinIntervalSeason &&
         anBootNoPdf && ((m) => !!m && m[1] === m[2] && Number(m[2]) > 0)(/\((\d+)\/(\d+)\)/.exec(anTestsTitle)),
-      JSON.stringify({ seasonOculto, enarmCardInfo: enarmCardInfo.href, anBootNoPdf, anTestsTitle })
+      JSON.stringify({ initFreeCheck, anBootNoPdf, anTestsTitle })
     );
 
     // 5G. Hub v0.28: boveda local IndexedDB AES-GCM (RAVaultIDB 1.0) migra SM-2 sin filtrar secretos ni tokens y purga limpio

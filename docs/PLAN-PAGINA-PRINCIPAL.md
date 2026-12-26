@@ -1,4 +1,4 @@
-# Página principal y acceso obligatorio (Recetario v1.72 + Hub v0.46)
+# Página principal y acceso obligatorio (Recetario v1.72 + Hub v0.47)
 
 **Qué pidió el médico (24 y 25 dic 2026):** una página principal hecha con el Recetario, que pida registrarse y decir si eres médico general, residente o estudiante; con el Expediente a la mano y la app de tu especialidad ahí mismo, que se pueda cambiar cuando quieras, «de una manera fluida y sin trabas»; y simplificarla para usuarios nuevos sin perder funcionalidad ni calidad. Vio la maqueta y respondió «IMPLEMENTALO».
 
@@ -105,6 +105,7 @@ Las apps de adentro son del mismo sitio, así que su código puede leer la panta
 
 ## Lo que sigue
 
-1. **Quitar los precios** de `/inicio/`, `/acceso/` y el Hub: la app será gratuita. Al hacerlo, «Crear cuenta gratis» debe llevar al registro nuevo.
-2. **Anuncios.** Decisión del médico: gratis y con anuncios. Recomendación aceptada: solo patrocinadores directos y rotulados, nunca con un paciente en pantalla. Un guion de anuncios de terceros podría leer las fichas que las apps guardan en el teléfono, porque comparten origen. Antes del primer anuncio hay que cambiar el aviso de privacidad (hoy dice que no hay publicidad) y revisar el art. 310 de la LGS si se anuncian medicamentos.
-3. **Campaña:** la lleva la sesión de marca; la entrada para R1 es `#registro=residente`.
+1. ~~**Quitar los precios** de `/inicio/`, `/acceso/` y el Hub: la app será gratuita. Al hacerlo, «Crear cuenta gratis» debe llevar al registro nuevo.~~ **Hecho en Hub v0.47 + `/inicio/` v0.32 + `/acceso/` (26 dic 2026).**
+2. **Activar Google, Apple y Microsoft en Cloudflare:** cargar las llaves siguiendo [GUIA-OAUTH-GOOGLE-APPLE-MICROSOFT.md](GUIA-OAUTH-GOOGLE-APPLE-MICROSOFT.md) y autorizar `wrangler deploy` de `residentassist-cloud v1.6.0` (migraciones `0005`–`0007`).
+3. **Anuncios.** Decisión del médico: gratis y con anuncios. Recomendación aceptada: solo patrocinadores directos y rotulados, nunca con un paciente en pantalla. Un guion de anuncios de terceros podría leer las fichas que las apps guardan en el teléfono, porque comparten origen. Antes del primer anuncio hay que cambiar el aviso de privacidad (hoy dice que no hay publicidad) y revisar el art. 310 de la LGS si se anuncian medicamentos.
+4. **Campaña:** la lleva la sesión de marca; la entrada para R1 es `#registro=residente`.

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="description" content="Iniciar sesión o crear tu cuenta en Resident Assist con Google, Apple, Microsoft, correo o PIN personal." />
+  <meta name="description" content="Iniciar sesión o crear tu cuenta gratuita en Resident Assist con Google, Apple, Microsoft, correo o PIN personal." />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://residentassist-cloud.edgargm331.workers.dev https://*.residentassist.app http://localhost:* http://127.0.0.1:*; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'" />
   <meta name="theme-color" content="#0b0b0c" id="meta-theme-color" />
   <link rel="icon" href="../favicon.ico" sizes="48x48" />
@@ -165,15 +165,14 @@
       color: var(--gold-text); font-size: 12.5px; font-weight: 650;
     }
 
-    /* Context plan preview */
-    .preview-box { margin-top: 16px; padding: 16px; border-radius: 18px; background: var(--tint-1); border: 1px solid var(--gold-line); }
+    /* Free account included box */
+    .preview-box { margin-top: 18px; padding: 18px; border-radius: 18px; background: var(--tint-1); border: 1px solid var(--gold-line); }
     .preview-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-    .preview-name { font-family: var(--font-display); font-size: 22px; font-weight: 600; }
-    .preview-price { font-family: var(--mono); font-size: 15px; font-weight: 700; color: var(--gold-text); }
-    .cap-list { list-style: none; padding: 10px 0 0; margin: 10px 0 0; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 7px; font-size: 12.8px; color: var(--text-2); }
-    .cap-list li { display: flex; align-items: flex-start; gap: 8px; }
-    .cap-dot { width: 16px; height: 16px; border-radius: 50%; flex: none; margin-top: 1px; display: inline-flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; background: var(--ok-bg); border: 1px solid var(--ok-line); color: var(--ok-ink); }
-    .cap-dot.lock { background: var(--tint-2); border-color: var(--line); color: var(--muted); }
+    .preview-name { font-family: var(--font-display); font-size: 24px; font-weight: 600; margin-top: 2px; }
+    .preview-tag { font-size: 12.5px; font-weight: 700; color: var(--ok-ink); background: var(--ok-bg); border: 1px solid var(--ok-line); padding: 3px 10px; border-radius: 999px; }
+    .cap-list { list-style: none; padding: 12px 0 0; margin: 12px 0 0; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 9px; font-size: 13.2px; color: var(--text-2); }
+    .cap-list li { display: flex; align-items: flex-start; gap: 9px; }
+    .cap-dot { width: 17px; height: 17px; border-radius: 50%; flex: none; margin-top: 1px; display: inline-flex; align-items: center; justify-content: center; font-size: 10.5px; font-weight: 700; background: var(--ok-bg); border: 1px solid var(--ok-line); color: var(--ok-ink); }
     .trust-box { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--text-2); }
     .trust-box strong { color: var(--text); font-size: 13.5px; }
 
@@ -210,15 +209,6 @@
     .grid-2 { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
     @media (min-width: 520px) { .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     .grid-2 > .field { margin-top: 10px; }
-
-    .plan-pick-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
-    .plan-pick {
-      text-align: left; padding: 11px 12px; border-radius: 16px; border: 1px solid var(--line-2);
-      background: var(--inset); display: flex; flex-direction: column; gap: 3px; min-width: 0;
-    }
-    .plan-pick.active { border-color: var(--gold-line); background: var(--gold-soft); }
-    .plan-pick strong { font-size: 13px; }
-    .plan-pick span { font-family: var(--mono); font-size: 11.5px; color: var(--gold-text); font-weight: 700; }
 
     .chk-row { display: flex; align-items: flex-start; gap: 9px; margin-top: 12px; font-size: 12.5px; color: var(--text-2); cursor: pointer; }
     .chk-row input { width: 18px; height: 18px; margin-top: 1px; flex: none; accent-color: var(--gold); }
@@ -274,12 +264,26 @@
 
   <main>
     <section class="card" id="auth-context-card">
-      <span class="kicker">Cuenta médica obligatoria</span>
+      <span class="kicker">Cuenta gratuita · Sin suscripciones</span>
       <h1>Inicia sesión o crea tu cuenta</h1>
-      <p class="muted">Para abrir tus apps necesitas una cuenta. Entra con Google, Apple, Microsoft, tu correo o crea tu cuenta con PIN en este equipo. Una vez dentro, todo sigue funcionando sin internet.</p>
+      <p class="muted">Entra con Google, Apple, Microsoft, tu correo o tu PIN personal. Una vez que entras en este equipo, las 21 apps siguen funcionando sin internet.</p>
       <div class="dest-pill hidden" id="auth-dest-pill"></div>
 
-      <div class="preview-box" id="auth-plan-preview"></div>
+      <div class="preview-box" id="auth-included-box">
+        <div class="preview-head">
+          <div>
+            <span class="kicker">Incluido gratis con tu cuenta</span>
+            <div class="preview-name">Las 21 apps completas</div>
+          </div>
+          <span class="preview-tag">100 % gratis</span>
+        </div>
+        <ul class="cap-list">
+          <li><span class="cap-dot">✓</span><span>15 especialidades clínicas con escalas, dosis y notas NOM-004</span></li>
+          <li><span class="cap-dot">✓</span><span>Recetario Art. 29–30 RIS (222 plantillas) y expediente cifrado</span></li>
+          <li><span class="cap-dot">✓</span><span>ENARM (1,708 reactivos), Study (120 temas), USMLE, MIR y Ritmo</span></li>
+          <li><span class="cap-dot">✓</span><span>Funciona sin internet en guardias y rotaciones tras entrar</span></li>
+        </ul>
+      </div>
 
       <div class="trust-box">
         <strong>Privacidad clínica primero</strong>
@@ -323,9 +327,6 @@
       </div>
 
       <div id="panel-register" class="hidden">
-        <span class="kicker">1. Elige el plan con el que iniciarás</span>
-        <div class="plan-pick-grid" id="reg-plan-grid"></div>
-
         <label class="field">Correo profesional<input type="email" id="reg-email" placeholder="medico@ejemplo.mx" autocomplete="email" /></label>
         <div class="grid-2">
           <label class="field">Nombre para recetas (opcional)<input type="text" id="reg-med-nombre" placeholder="Dr(a). Nombre Apellido" /></label>
@@ -342,7 +343,7 @@
         </div>
         <label class="field">Código de 6 dígitos recibido en tu correo<input type="text" id="reg-otp" maxlength="6" placeholder="123456" inputmode="numeric" /></label>
         <div class="btn-row">
-          <button type="button" class="btn btn-primary" id="btn-reg-verify">Crear cuenta y entrar</button>
+          <button type="button" class="btn btn-primary" id="btn-reg-verify">Crear cuenta gratis y entrar</button>
         </div>
       </div>
 
@@ -364,7 +365,6 @@
     </section>
   </main>
 
-  <script src="../core/ra-plans-1.0.js"></script>
   <script src="../core/ra-e2ee-1.0.js"></script>
   <script src="../core/ra-cloud-1.0.js"></script>
   <script>
@@ -380,11 +380,6 @@
         usmle: "USMLE Assist", mir: "MIR Assist", ritmo: "Ritmo"
       };
       var $ = function (id) { return document.getElementById(id); };
-      var esc = function (s) {
-        return String(s == null ? "" : s)
-          .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
-          .replace(/"/g, "&quot;").replace(/'/g, "&#039;");
-      };
 
       function sanitizeNext(raw) {
         var s = String(raw || "").trim();
@@ -396,12 +391,8 @@
 
       var params = new URLSearchParams(location.search);
       var hashParams = new URLSearchParams(location.hash ? location.hash.slice(1) : "");
-      var P = window.RAPlans;
-      var qPlan = params.get("plan");
       var qModo = (params.get("modo") || "").toLowerCase();
       var qNext = sanitizeNext(params.get("next") || hashParams.get("next"));
-      var qInterval = (params.get("interval") || "").toLowerCase();
-      if (qInterval !== "year") qInterval = "month";
       var isLocal = location.hostname === "localhost" || location.hostname === "127.0.0.1";
       var qApi = isLocal ? (params.get("api") || "").trim() : "";
 
@@ -416,8 +407,7 @@
         $("auth-dest-pill").classList.remove("hidden");
       }
 
-      var selectedPlan = P ? P.resolveEffectivePlan(qPlan || "free") : "free";
-      var currentMode = (qModo === "registro" || (qPlan && qModo !== "login")) ? "register" : "login";
+      var currentMode = qModo === "registro" ? "register" : "login";
 
       function readSavedCloudUrl() {
         try { return String(localStorage.getItem("ra_v1_cloud_url") || "").trim(); } catch (_) { return ""; }
@@ -488,36 +478,6 @@
         });
       }
 
-      function renderPlanPreview() {
-        var box = $("auth-plan-preview");
-        if (!box || !P) return;
-        var plan = P.getPlan(selectedPlan);
-        var caps = P.getCapabilities(plan.id);
-        var effInterval = (qInterval === "season" && plan.seasonMxn) ? "season" : (qInterval === "year" ? "year" : "month");
-        box.innerHTML =
-          '<div class="preview-head">' +
-            '<div><span class="kicker">' + esc(plan.badge) + '</span><div class="preview-name">' + esc(plan.name) + '</div></div>' +
-            '<div class="preview-price">' + esc(P.formatPrice(plan.id, effInterval)) + '</div>' +
-          '</div>' +
-          '<p class="muted" style="margin-top:6px">' + esc(plan.tagline) + '</p>' +
-          '<ul class="cap-list">' + caps.map(function (c) {
-            return '<li><span class="cap-dot' + (c.unlocked ? "" : " lock") + '">' + (c.unlocked ? "✓" : "·") + '</span><span style="' + (c.unlocked ? "" : "opacity:0.8") + '">' + esc(c.title) + '</span></li>';
-          }).join("") + '</ul>';
-      }
-
-      function renderRegPlanPicker() {
-        var host = $("reg-plan-grid");
-        if (!host || !P) return;
-        var plans = P.listPlans();
-        host.innerHTML = plans.map(function (p) {
-          var pickInterval = (qInterval === "season" && p.seasonMxn) ? "season" : (qInterval === "year" ? "year" : "month");
-          return '<button type="button" class="plan-pick' + (p.id === selectedPlan ? " active" : "") + '" data-plan-pick="' + esc(p.id) + '">' +
-            '<strong>' + esc(p.name) + '</strong>' +
-            '<span>' + esc(P.formatPrice(p.id, pickInterval)) + '</span>' +
-          '</button>';
-        }).join("");
-      }
-
       function setAuthTab(mode) {
         currentMode = mode === "register" ? "register" : "login";
         $("tab-login").classList.toggle("active", currentMode === "login");
@@ -530,17 +490,7 @@
       $("tab-login").addEventListener("click", function () { setAuthTab("login"); });
       $("tab-register").addEventListener("click", function () { setAuthTab("register"); });
 
-      if ($("reg-plan-grid")) {
-        $("reg-plan-grid").addEventListener("click", function (e) {
-          var b = e.target.closest("[data-plan-pick]");
-          if (!b || !P) return;
-          selectedPlan = P.resolveEffectivePlan(b.getAttribute("data-plan-pick"));
-          renderRegPlanPicker();
-          renderPlanPreview();
-        });
-      }
-
-      function completeAuthAndRedirect(res, desiredPlan, providerName) {
+      function completeAuthAndRedirect(res, providerName) {
         if (!res || !res.user || !res.user.email) {
           setStatus("No se recibió información válida de usuario.", "danger");
           return;
@@ -569,9 +519,7 @@
             email: res.user.email,
             planId: res.user.planId || "free",
             planStatus: res.user.planStatus || "active",
-            apiUrl: url,
-            desiredPlan: desiredPlan || "",
-            desiredInterval: (qInterval === "season" && desiredPlan === "enarm") ? "season" : ""
+            apiUrl: url
           }));
         } catch (_) {}
         if (qNext) {
@@ -581,7 +529,6 @@
         location.href = "../";
       }
 
-      /* Google, Apple y Microsoft (OAuth 2.0 / OIDC por redirección, sin SDKs de terceros) */
       if ($("oauth-providers")) {
         $("oauth-providers").addEventListener("click", function (e) {
           var btn = e.target.closest("[data-oauth]");
@@ -656,7 +603,7 @@
           var code = $("login-otp").value.trim();
           var totp = $("login-totp").value.trim();
           client.loginVerify(email, code, totp).then(function (res) {
-            completeAuthAndRedirect(res, "", "email");
+            completeAuthAndRedirect(res, "email");
           }, function (e) {
             var f = friendlyAuthError(e, "No se pudo verificar el código.");
             setStatus(f.msg, f.kind);
@@ -712,7 +659,7 @@
               });
             });
           }).then(function (res) {
-            completeAuthAndRedirect(res, "", "passkey");
+            completeAuthAndRedirect(res, "passkey");
           }, function (e) {
             var f = friendlyAuthError(e, "No se pudo iniciar sesión con Face ID / huella.");
             setStatus(f.msg, f.kind);
@@ -748,7 +695,7 @@
           var email = $("reg-email").value.trim();
           var code = $("reg-otp").value.trim();
           client.registerVerify(email, code).then(function (res) {
-            completeAuthAndRedirect(res, selectedPlan, "email");
+            completeAuthAndRedirect(res, "email");
           }, function (e) {
             var f = friendlyAuthError(e, "No se pudo completar el registro.");
             setStatus(f.msg, f.kind);
@@ -781,7 +728,7 @@
         if (st === "ok" && client) {
           setStatus("Verificando tu sesión con " + provLabel + "…", "");
           client.refreshSession().then(function (res) {
-            completeAuthAndRedirect(res, currentMode === "register" ? selectedPlan : "", prov);
+            completeAuthAndRedirect(res, prov);
           }, function () {
             setStatus("No pudimos confirmar tu sesión con " + provLabel + ". Revisa que las cookies estén permitidas e intenta de nuevo.", "danger");
           });
@@ -789,8 +736,6 @@
       }
 
       applyTheme(document.documentElement.dataset.initTheme !== "light", false);
-      renderRegPlanPicker();
-      renderPlanPreview();
       setAuthTab(currentMode);
       handleOauthReturn();
     })();

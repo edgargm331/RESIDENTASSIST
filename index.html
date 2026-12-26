@@ -1073,13 +1073,13 @@
       <div class="brand">
         <svg class="brand-sym" aria-hidden="true"><use href="#ra-simbolo"/></svg>
         <div class="brand-copy">
-          <h1><span class="brand-name">Resident Assist</span> <span class="ver-pill">v0.46</span></h1>
+          <h1><span class="brand-name">Resident Assist</span> <span class="ver-pill">v0.47</span></h1>
           <span class="domain-lbl" id="header-sub">Tu compañero de estudio y guardia</span>
         </div>
       </div>
       <nav class="header-nav" aria-label="Secciones principales">
         <a href="./inicio/">Inicio</a>
-        <a href="#sec-plan-workspace">Mi Plan</a>
+        <a href="#sec-plan-workspace">Mi cuenta</a>
         <a href="#sec-especialidades">Especialidades</a>
         <button type="button" id="nav-open-cie10">CIE-10</button>
         <button type="button" id="nav-open-dgis">DGIS</button>
@@ -1149,13 +1149,12 @@
       </div>
       <div class="plan-session-bar" id="plan-session-bar">
         <div class="psb-info">
-          <span class="plan-pill" id="hub-plan-pill">Gratis Offline</span>
-          <span class="psb-lbl" id="hub-session-lbl">Sin cuenta · las 21 apps funcionan gratis en este equipo</span>
+          <span class="plan-pill" id="hub-plan-pill">Cuenta gratuita</span>
+          <span class="psb-lbl" id="hub-session-lbl">Cuenta activa · las 21 apps funcionan gratis en este equipo</span>
         </div>
         <div class="psb-actions" id="hub-session-actions">
-          <a class="btn btn-primary btn-sm" href="./acceso/?modo=registro" id="btn-hub-signup">Crear cuenta</a>
-          <a class="btn btn-secondary btn-sm" href="./acceso/?modo=login" id="btn-hub-login">Iniciar sesión</a>
-          <a class="btn btn-secondary btn-sm" href="./inicio/" id="btn-hub-landing">Ver planes</a>
+          <a class="btn btn-primary btn-sm" href="./acceso/?modo=login" id="btn-hub-login">Conectar nube</a>
+          <a class="btn btn-secondary btn-sm" href="./inicio/" id="btn-hub-landing">Acerca de</a>
         </div>
       </div>
 
@@ -1195,7 +1194,7 @@
             </div>
             <div id="search-menu" class="search-menu hidden"></div>
           </div>
-          <button type="button" class="ra-plan-mini" id="ra-plan-mini" data-ra-tab="mas"><span class="ra-plan-dot" aria-hidden="true"></span><span class="ra-plan-txt">Plan: <b id="ra-plan-mini-name">Gratis Offline</b></span><span class="ra-plan-go">Ver planes</span></button>
+          <button type="button" class="ra-plan-mini" id="ra-plan-mini" data-ra-tab="mas"><span class="ra-plan-dot" aria-hidden="true"></span><span class="ra-plan-txt">Cuenta: <b id="ra-plan-mini-name">Cuenta gratuita</b></span><span class="ra-plan-go">Mi cuenta</span></button>
 
           <div class="quick-wrap" id="quick-wrap">
             <div class="quick-lbl" id="quick-lbl">Acceso rápido</div>
@@ -1265,21 +1264,21 @@
     <section class="sec" id="sec-plan-workspace">
       <div class="sec-head">
         <div>
-          <span class="sec-kicker" id="pw-kicker">Espacio según tu plan</span>
-          <h3 id="pw-title">Capacidades activas · Gratis Offline</h3>
-          <p class="hero-sub" id="pw-sub" style="margin-top:6px">Trabaja 100 % sin conexión gratis o inicia sesión para habilitar sincronización en la nube y Consultorio Lite.</p>
+          <span class="sec-kicker" id="pw-kicker">100 % gratis con tu cuenta</span>
+          <h3 id="pw-title">Todo incluido en tu equipo</h3>
+          <p class="hero-sub" id="pw-sub" style="margin-top:6px">Las 21 apps clínicas, de estudio y consultorio son gratuitas y funcionan sin internet una vez que entras.</p>
         </div>
-        <div class="pills" id="plan-preview-pills" role="group" aria-label="Comparar funciones por plan">
-          <button type="button" class="pill active" data-plan-preview="free">Gratis Offline</button>
-          <button type="button" class="pill" data-plan-preview="enarm">ENARM Pro</button>
-          <button type="button" class="pill" data-plan-preview="residente">Residente</button>
-          <button type="button" class="pill" data-plan-preview="consultorio">Consultorio Lite</button>
+        <div class="pills hidden" id="plan-preview-pills" role="group" aria-label="Comparar funciones">
+          <button type="button" class="pill active" data-plan-preview="free">Gratis</button>
+          <button type="button" class="pill" data-plan-preview="enarm">Estudio</button>
+          <button type="button" class="pill" data-plan-preview="residente">Residencia</button>
+          <button type="button" class="pill" data-plan-preview="consultorio">Consultorio</button>
         </div>
       </div>
       <div id="plan-upgrade-msg" class="alert" role="status" style="margin-top:0"></div>
       <div class="cap-grid" id="plan-capabilities-grid"></div>
       <div class="plan-rec-box" id="plan-rec-box">
-        <div class="quick-lbl" id="plan-rec-lbl">Módulos recomendados para este plan</div>
+        <div class="quick-lbl" id="plan-rec-lbl">Módulos recomendados para empezar</div>
         <div class="plan-rec-strip" id="plan-recommended-apps"></div>
       </div>
     </section>
@@ -1293,7 +1292,7 @@
         </div>
         <div class="pills" id="filter-pills" role="tablist">
           <button type="button" class="pill active" data-filter="all">Todas</button>
-          <button type="button" class="pill" data-filter="myplan" id="pill-myplan">Para mi plan</button>
+          <button type="button" class="pill" data-filter="myplan" id="pill-myplan">Recomendadas</button>
           <button type="button" class="pill" data-filter="live" id="pill-live">Activas (21)</button>
           <button type="button" class="pill" data-filter="pinned" id="pill-pinned">Fijadas</button>
           <button type="button" class="pill" data-filter="troncal">Troncales</button>
@@ -1387,7 +1386,7 @@
   <footer class="site-foot">
     <div class="foot-grid">
       <div>
-        <div class="foot-brand"><svg class="brand-sym" aria-hidden="true"><use href="#ra-simbolo"/></svg>Resident Assist <span class="foot-ver">v0.46</span></div>
+        <div class="foot-brand"><svg class="brand-sym" aria-hidden="true"><use href="#ra-simbolo"/></svg>Resident Assist <span class="foot-ver">v0.47</span></div>
         <p class="foot-copy">Herramienta de apoyo clínico determinístico para residentes y médicos en México. No sustituye el juicio clínico ni los protocolos institucionales. Privacidad LFPDPPP: los datos de pacientes permanecen únicamente en este dispositivo.</p>
       </div>
       <div class="foot-links">
@@ -1795,7 +1794,7 @@
       <div class="cloud-tabs" role="tablist">
         <button type="button" class="pill active" data-cl-tab="auth">1. Resident ID</button>
         <button type="button" class="pill" data-cl-tab="vault">2. Bóveda E2EE y Sync</button>
-        <button type="button" class="pill" data-cl-tab="plans">3. Planes y Consultorio</button>
+        <button type="button" class="pill" data-cl-tab="plans">3. Cuenta y Consultorio</button>
         <button type="button" class="pill" data-cl-tab="fase3">4. Clínica, ARCO y CFDI</button>
       </div>
 
@@ -1877,11 +1876,10 @@
 
       <div class="cloud-panel" id="cl-panel-plans">
         <div class="modal-section" style="margin-top:8px;padding-top:10px">
-          <h4>Planes MXN (Stripe México)</h4>
-          <p class="cfg-help">El uso 100 % offline en un dispositivo es gratuito. Las suscripciones habilitan sincronización E2EE y Consultorio Lite. <strong>Próximamente:</strong> timbrado CFDI PAC, WhatsApp Cloud y constancia PSC NOM-151.</p>
+          <h4>Estado de tu cuenta (100 % gratis)</h4>
+          <p class="cfg-help">Resident Assist es gratis para médicos, residentes y estudiantes. Las 21 apps funcionan en tu equipo sin cobros ni suscripciones. <strong>Próximamente:</strong> timbrado CFDI PAC, WhatsApp Cloud y constancia PSC NOM-151.</p>
           <div class="btn-row">
-            <button type="button" class="btn btn-secondary btn-sm" id="btn-cl-load-plans">Actualizar planes</button>
-            <button type="button" class="btn btn-secondary btn-sm" id="btn-cl-portal">Administrar suscripción</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-cl-load-plans">Actualizar estado</button>
           </div>
           <div id="cl-plan-msg" class="alert" style="margin-top:10px"></div>
           <div id="cl-plans-grid" class="plan-grid"></div>
@@ -2382,7 +2380,7 @@
           id: "receta",
           name: "Recetario",
           appName: "Recetario",
-          version: "v1.71",
+          version: "v1.72",
           status: "live",
           group: "spec",
           href: "./apps/receta/",
@@ -2862,38 +2860,34 @@
         const isPreview = dispId !== effId;
 
         if ($("hub-plan-pill")) {
-          $("hub-plan-pill").textContent = effPlan.name + (hubPlanState.planStatus && !/^(active|trialing)$/i.test(hubPlanState.planStatus) ? " (" + hubPlanState.planStatus + ")" : "");
+          const pillNombre = effId === "free" ? "Cuenta gratuita" : effPlan.name;
+          $("hub-plan-pill").textContent = pillNombre + (hubPlanState.planStatus && !/^(active|trialing)$/i.test(hubPlanState.planStatus) ? " (" + hubPlanState.planStatus + ")" : "");
         }
         if ($("hub-session-lbl")) {
           $("hub-session-lbl").textContent = hubPlanState.authenticated
-            ? hubPlanState.email + " · Sesión Resident ID activa"
-            : "Sin cuenta · las 21 apps funcionan gratis en este equipo";
+            ? hubPlanState.email + " · Sesión en la nube activa"
+            : "Cuenta activa · las 21 apps funcionan gratis en este equipo";
         }
         if ($("hub-session-actions")) {
           if (hubPlanState.authenticated) {
             $("hub-session-actions").innerHTML =
-              '<button type="button" class="btn btn-primary btn-sm" id="btn-hub-plans">Cambiar plan</button>' +
-              '<a class="btn btn-secondary btn-sm" href="./inicio/" id="btn-hub-landing">Inicio</a>' +
+              '<button type="button" class="btn btn-primary btn-sm" id="btn-hub-plans">Mi cuenta</button>' +
+              '<a class="btn btn-secondary btn-sm" href="./inicio/" id="btn-hub-landing">Acerca de</a>' +
               '<button type="button" class="btn btn-danger btn-sm" id="btn-hub-logout">Cerrar sesión</button>';
           } else {
             $("hub-session-actions").innerHTML =
-              '<a class="btn btn-primary btn-sm" href="./acceso/?modo=registro" id="btn-hub-signup">Crear cuenta</a>' +
-              '<a class="btn btn-secondary btn-sm" href="./acceso/?modo=login" id="btn-hub-login">Iniciar sesión</a>' +
-              '<a class="btn btn-secondary btn-sm" href="./inicio/" id="btn-hub-landing">Ver planes</a>';
+              '<a class="btn btn-primary btn-sm" href="./acceso/?modo=login" id="btn-hub-login">Conectar nube</a>' +
+              '<a class="btn btn-secondary btn-sm" href="./inicio/" id="btn-hub-landing">Acerca de</a>';
           }
         }
         if ($("pw-kicker")) {
-          $("pw-kicker").textContent = isPreview
-            ? "Vista previa: " + dispPlan.name + " · Plan activo real: " + effPlan.name
-            : "Espacio según tu plan";
+          $("pw-kicker").textContent = "100 % gratis con tu cuenta";
         }
         if ($("pw-title")) {
-          $("pw-title").textContent = isPreview
-            ? "Comparando " + dispPlan.name + " (tu plan activo es " + effPlan.name + ")"
-            : "Capacidades activas · " + effPlan.name;
+          $("pw-title").textContent = "Todo incluido en tu equipo";
         }
         if ($("pw-sub")) {
-          $("pw-sub").textContent = dispPlan.tagline;
+          $("pw-sub").textContent = "Las 21 apps clínicas, de estudio y consultorio son gratuitas y funcionan sin internet una vez que entras.";
         }
         if ($("plan-preview-pills")) {
           $("plan-preview-pills").querySelectorAll("[data-plan-preview]").forEach((b) => {
@@ -2903,13 +2897,8 @@
         if ($("plan-capabilities-grid")) {
           const realCaps = P.getCapabilities(effId);
           $("plan-capabilities-grid").innerHTML = realCaps.map((c) => {
-            const previewIncluded = P.canUse(dispId, c.id);
-            const badgeTxt = c.unlocked
-              ? "Activo en tu plan"
-              : (isPreview && previewIncluded ? "Vista previa · " + c.requiredPlanName : "Requiere " + c.requiredPlanName);
-            const actTxt = c.unlocked
-              ? "Abrir herramienta →"
-              : "Desbloquear ($" + c.requiredPlanMonthlyMxn + " MXN/mes) →";
+            const badgeTxt = c.unlocked ? "Disponible gratis" : "Nube opcional · Gratis";
+            const actTxt = c.unlocked ? "Abrir herramienta →" : "Ver cómo activar →";
             return '<button type="button" class="cap-card" data-cap-id="' + escapeHtml(c.id) + '" data-cap-state="' + (c.unlocked ? "unlocked" : "locked") + '">' +
               '<div class="cap-top"><span class="cap-badge">' + escapeHtml(badgeTxt) + '</span></div>' +
               '<div class="cap-title">' + escapeHtml(c.title) + '</div>' +
@@ -2919,7 +2908,7 @@
           }).join("");
         }
         if ($("plan-recommended-apps") && $("plan-rec-lbl")) {
-          $("plan-rec-lbl").textContent = "Módulos recomendados para " + dispPlan.name;
+          $("plan-rec-lbl").textContent = "Módulos recomendados para empezar";
           const recIds = P.getRecommendedAppIds(dispId);
           $("plan-recommended-apps").innerHTML = recIds.map((id) => {
             const sp = SPECIALTIES.find((x) => x.id === id);
@@ -2951,18 +2940,16 @@
         const cap = P.getCapabilities(effId).find((x) => x.id === capId);
         if (!cap) return;
         if (!cap.unlocked) {
-          const targetPlan = cap.requiredPlanId;
           if (hubPlanState.authenticated) {
             setPlanUpgradeNotice(
-              '<strong>' + escapeHtml(cap.title) + '</strong> requiere <strong>' + escapeHtml(cap.requiredPlanName) + '</strong> ($' + cap.requiredPlanMonthlyMxn + ' MXN/mes). ' +
-              '<button type="button" class="btn btn-primary btn-sm" id="btn-pw-open-plans" style="margin-left:8px">Ver planes y activar</button>',
+              '<strong>' + escapeHtml(cap.title) + '</strong> es una función opcional en la nube (sin costo). ' +
+              '<button type="button" class="btn btn-primary btn-sm" id="btn-pw-open-plans" style="margin-left:8px">Ver estado de cuenta</button>',
               "warn"
             );
           } else {
             setPlanUpgradeNotice(
-              '<strong>' + escapeHtml(cap.title) + '</strong> requiere cuenta Resident ID y plan <strong>' + escapeHtml(cap.requiredPlanName) + '</strong> ($' + cap.requiredPlanMonthlyMxn + ' MXN/mes). ' +
-              '<a class="btn btn-primary btn-sm" href="./acceso/?modo=registro&plan=' + encodeURIComponent(targetPlan) + '" style="margin-left:8px">Crear cuenta con este plan</a> ' +
-              '<a class="btn btn-secondary btn-sm" href="./acceso/?modo=login" style="margin-left:4px">Iniciar sesión</a>',
+              '<strong>' + escapeHtml(cap.title) + '</strong> usa tu sesión en la nube (gratis, sin suscripción). ' +
+              '<a class="btn btn-primary btn-sm" href="./acceso/?modo=login" style="margin-left:8px">Conectar sesión nube</a>',
               "warn"
             );
           }
@@ -3017,16 +3004,8 @@
           hubPlanState.desiredPlan = meta.desiredPlan || "";
           applyServerEntitlements(ent);
           const eff = getEffectivePlanId();
-          if (hubPlanState.desiredPlan && window.RAPlans.getPlan(hubPlanState.desiredPlan).tier > window.RAPlans.getPlan(eff).tier) {
-            const want = window.RAPlans.getPlan(hubPlanState.desiredPlan);
-            const priceLabel = (meta.desiredInterval === "season" && want.seasonMxn)
-              ? window.RAPlans.formatPrice(want.id, "season")
-              : ("$" + want.monthlyMxn + " MXN/mes");
-            setPlanUpgradeNotice(
-              'Tu cuenta (' + escapeHtml((ref && ref.user && ref.user.email) || hubPlanState.email) + ') está activa en <strong>' + escapeHtml(window.RAPlans.getPlan(eff).name) + '</strong>. Elegiste <strong>' + escapeHtml(want.name) + '</strong> (' + escapeHtml(priceLabel) + '): ' +
-              '<button type="button" class="btn btn-primary btn-sm" id="btn-pw-open-plans" style="margin-left:8px">Activar suscripción</button>',
-              "ok"
-            );
+          if (ref && ref.user && ref.user.email && !eff) {
+            setPlanUpgradeNotice("", "");
           }
         } catch {
           clearSessionMeta();
@@ -3123,27 +3102,14 @@
           cloudClient.sendTelemetryEvent(eventType, moduleId, meta || {}).catch(() => {});
         } catch {}
       }
-      function renderPlansFallback(plans, activeId, checkoutEnabled) {
-        const list = plans || (window.RAPlans ? window.RAPlans.listPlans() : [
-          { id: "free", name: "Gratis Offline", monthlyMxn: 0, features: ["21 módulos offline", "Respaldo AES-GCM manual"] },
-          { id: "enarm", name: "ENARM Pro", monthlyMxn: 199, features: ["Resident ID + Sync estudio SM-2"] },
-          { id: "residente", name: "Plan Residente", monthlyMxn: 299, features: ["Sync E2EE 15 apps + HC NOM-004"] },
-          { id: "consultorio", name: "Consultorio Lite", monthlyMxn: 499, features: ["Agenda pública sin PII + .ics + Recetario"] }
-        ]);
+      function renderPlansFallback(plans, activeId) {
         if (!$("cl-plans-grid")) return;
-        $("cl-plans-grid").innerHTML = list.map((p) => {
-          const buyBtn = p.id !== "free"
-            ? '<button type="button" class="btn btn-primary btn-sm" data-cl-buy="' + escapeHtml(p.id) + '" data-cl-interval="month">' + (checkoutEnabled ? "Suscribirme" : "Suscribirme (pendiente Stripe)") + "</button>"
-            : "";
-          // Temporada ENARM oculta hasta revisión legal (TRASPASO.md fila 123, paso 2).
-          const seasonBtn = "";
-          return '<div class="plan-card' + (p.id === activeId ? " active" : "") + '">'
-            + '<strong>' + escapeHtml(p.name) + '</strong>'
-            + '<div class="plan-price">' + (p.monthlyMxn ? "$" + p.monthlyMxn + " MXN/mes" : "$0 MXN") + '</div>'
-            + '<div class="cfg-help" style="margin:0">' + escapeHtml((p.features || []).join(" · ")) + '</div>'
-            + buyBtn + seasonBtn
-            + "</div>";
-        }).join("");
+        $("cl-plans-grid").innerHTML =
+          '<div class="plan-card active">'
+          + '<strong>Cuenta gratuita Resident Assist</strong>'
+          + '<div class="plan-price">100 % gratis</div>'
+          + '<div class="cfg-help" style="margin:0">Las 21 apps clínicas, de estudio y consultorio, expediente cifrado en tu equipo y respaldos sin cobros ni suscripciones.</div>'
+          + '</div>';
       }
       function openCloudModal(initialTab) {
         const m = $("modal-cloud");
@@ -4926,7 +4892,7 @@
       }
       function syncPlanMini() {
         var pill = document.getElementById("hub-plan-pill"), out = document.getElementById("ra-plan-mini-name");
-        if (pill && out) out.textContent = (pill.textContent || "").trim() || "Gratis Offline";
+        if (pill && out) out.textContent = (pill.textContent || "").trim() || "Cuenta gratuita";
       }
       function fromHash() {
         var v = HASH_VIEW[location.hash];

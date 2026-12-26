@@ -30,12 +30,12 @@ const ok = (name, cond, extra) => { if (cond) pass++; else fail++; console.log((
       launches: document.querySelectorAll('#spec-grid [data-launch]').length,
       ls: Object.keys(localStorage).filter((k) => !/^(ra_v1_theme|ra_v1_cuenta_activa|tyo_theme_v2|tyo_dark)$/.test(k)).length
     }));
-    ok('Hub v0.46 en 390 px arranca en Inicio con barra de 5 pestañas', boot.ver === 'v0.46' && boot.tabs && boot.view === 'inicio' && boot.tabCount === 5, JSON.stringify(boot));
+    ok('Hub v0.47 en 390 px arranca en Inicio con barra de 5 pestañas', boot.ver === 'v0.47' && boot.tabs && boot.view === 'inicio' && boot.tabCount === 5, JSON.stringify(boot));
     ok('Hub v0.37: el buscador #global-search tiene nombre para lector de pantalla', await p.evaluate(() => { const g = document.getElementById('global-search'); return !!g && g.getAttribute('aria-label') === 'Buscar especialidad, escala o diagnóstico CIE-10'; }));
     ok('Hub v0.38: los buscadores de CIE-10, CIE-9-MC, CNIS y evidencia tienen nombre para lector de pantalla', await p.evaluate((esperado) => Object.keys(esperado).every((id) => { const el = document.getElementById(id); return !!el && el.getAttribute('aria-label') === esperado[id]; }), {"cie10-search": "Buscar diagnóstico CIE-10 por nombre, código o sigla", "dgis-cie9-q": "Buscar procedimiento CIE-9-MC por nombre o código", "dgis-cnis-q": "Buscar medicamento del CNIS por principio activo o clave", "f4-rag-q": "Buscar evidencia en los temas aprobados de Study"}));
     ok('Hub v0.38 carga RASheet 1.0 (teclado iOS y deslizar para cerrar) y sincroniza --ra-vvh', await p.evaluate(() => !!window.RASheet && window.RASheet.version === '1.0.0' && document.documentElement.style.getPropertyValue('--ra-vvh') !== ''));
     ok('Inicio cabe en ~1 pantalla (≤ 1.3 × 844 px) con 8 accesos en «Tus apps»', boot.h <= 1100 && boot.quick === 8, 'h=' + boot.h + ', quick=' + boot.quick);
-    ok('Saludo y línea de plan sincronizada con #hub-plan-pill', /^Buen(os|as) /.test(boot.greet) && boot.planMini === 'Gratis Offline', boot.greet + ' | ' + boot.planMini);
+    ok('Saludo y línea de cuenta sincronizada con #hub-plan-pill', /^Buen(os|as) /.test(boot.greet) && boot.planMini === 'Cuenta gratuita', boot.greet + ' | ' + boot.planMini);
     ok('Barra de sesión vive en «Más» en móvil y siguen las 21 apps; arranque sin claves nuevas (solo las de tema de siempre)', boot.barInMas && boot.launches === 21 && boot.ls === 0, 'ls=' + boot.ls);
 
     const vis = (sel) => p.evaluate((s) => { const e = document.querySelector(s); return !!e && e.getClientRects().length > 0 && getComputedStyle(e).visibility !== 'hidden'; }, sel);
@@ -62,8 +62,7 @@ const ok = (name, cond, extra) => { if (cond) pass++; else fail++; console.log((
       if (opened) await p.click(close);
     }
     await p.click('.ra-tab[data-ra-tab="mas"]');
-    await p.click('#plan-preview-pills [data-plan-preview="enarm"]');
-    ok('«Más» conserva la comparación por plan (#plan-preview-pills)', await p.evaluate(() => document.querySelector('#plan-preview-pills .active').dataset.planPreview === 'enarm'));
+    ok('«Más» muestra herramientas gratuitas sin precios ni selector de cobro', await p.evaluate(() => document.getElementById('plan-preview-pills').classList.contains('hidden') && !/\$199|\$299|\$499|MXN\/mes/i.test(document.getElementById('sec-plan-workspace').innerText)));
 
     // Apps: filtros, enfoque y fijar
     await p.click('.ra-tab[data-ra-tab="apps"]');

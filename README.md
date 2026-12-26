@@ -1,4 +1,4 @@
-# Resident Assist (`residentassist.app`) — v0.46
+# Resident Assist (`residentassist.app`) — v0.47
 
 Plataforma de apps de guardia offline-first para residentes y médicos en México. Una app por especialidad con la interfaz Base44, publicadas juntas en GitHub Pages bajo `residentassist.app`.
 
@@ -10,7 +10,7 @@ Plataforma de apps de guardia offline-first para residentes y médicos en Méxic
 ├── inicio/index.html      Página de inicio comercial sin conexión (`v0.31` con la Marca 2.0, ENARM + Guardia con 1,708 reactivos aprobados en lenguaje médico claro; Pase $899 oculto hasta opinión legal), planes MXN, #sec-proximamente y enlaces Registro/Acceso/Offline
 ├── diagnostico/index.html Embudo gratuito sin registro: 5 preguntas clínicas del banco ENARM aprobado, brechas por área y enlace directo a Study / cuenta gratuita
 ├── acceso/index.html      Portal dedicado de Iniciar sesión y Crear cuenta (código por correo / Face ID / huella sin jerga técnica, entrega cookie HttpOnly sin tokens y aviso amable en pausa de correo)
-├── index.html             Hub v0.46 (acceso obligatorio con Google, Apple, Microsoft, correo/Face ID o cuenta con PIN; composición a 2 columnas en computadora y sin puertas para entrar sin cuenta; con cuenta activa, entrada a tu página principal y `/?apps` para el catálogo, «Guardia primero» móvil + bienvenida médica en 30 s, panel por plan `#plan-session-bar` y `#sec-plan-workspace`, bóveda IndexedDB `RAVaultIDB`, CSP cerrada en 21 apps, `#wedge-focus-bar`, CIE-10 bajo demanda, telemetría opt-in y Fase 4)
+├── index.html             Hub v0.47 (100 % gratis sin precios ni cobros + acceso obligatorio con Google, Apple, Microsoft, correo/Face ID o cuenta con PIN; composición a 2 columnas en computadora y sin puertas para entrar sin cuenta; con cuenta activa, entrada a tu página principal y `/?apps` para el catálogo, «Guardia primero» móvil + bienvenida médica en 30 s, bóveda IndexedDB `RAVaultIDB`, CSP cerrada en 21 apps, `#wedge-focus-bar`, CIE-10 bajo demanda, telemetría opt-in y Fase 4)
 ├── citas/index.html   Consultorio Lite: página pública de reservas sin PII clínica + recordatorio .ics RFC 5545 + enlace nube oficial
 ├── manifest.json · sw.js · icon.svg · img/tyo.svg
 ├── 404.html           Regresa al Hub (sin bucle en carpetas inexistentes)

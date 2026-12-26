@@ -144,6 +144,10 @@ test("la portada muestra acceso obligatorio (Google, Apple, Microsoft y perfiles
   const acceso = lee("acceso/index.html"), inicio = lee("inicio/index.html");
   assert.ok(!acceso.includes("Entrar gratis sin cuenta"), "/acceso/ no debe permitir entrar sin cuenta");
   assert.ok(!inicio.includes("Entrar sin cuenta"), "/inicio/ no debe ofrecer entrar sin cuenta");
+  assert.ok(inicio.includes('id="cta-hero-register" href="../apps/receta/#registro"'), "/inicio/ Crear cuenta gratis debe llevar al registro nuevo");
+  for (const [nom, html] of [["/inicio/", inicio], ["/acceso/", acceso], ["Hub", hub]]) {
+    assert.doesNotMatch(html, /\$199|\$299|\$499|\$899|MXN\/mes|MXN\/año|Paga solo/i, nom + " no debe mostrar precios");
+  }
   for (const p of ["google", "apple", "microsoft"]) {
     assert.ok(acceso.includes(`data-oauth="${p}"`), "/acceso/ debe ofrecer " + p);
     assert.ok(codigo.includes(`"${p}"`), "principal.js debe ofrecer " + p);

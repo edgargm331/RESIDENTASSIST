@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="description" content="Resident Assist. Tu compañero de estudio y guardia: 15 especialidades, ENARM, recetas y expediente en tu teléfono. Gratis y funciona sin internet." />
+  <meta name="description" content="Resident Assist. Tu compañero de estudio y guardia: 15 especialidades, ENARM, recetas y expediente en tu teléfono. 100 % gratis y funciona sin internet." />
   <link rel="canonical" href="https://residentassist.app/inicio/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Resident Assist" />
   <meta property="og:locale" content="es_MX" />
   <meta property="og:url" content="https://residentassist.app/inicio/" />
   <meta property="og:title" content="Resident Assist · Tu compañero de estudio y guardia" />
-  <meta property="og:description" content="Tu compañero de estudio y guardia: 15 especialidades, ENARM, recetas y expediente en tu teléfono. Gratis y funciona sin internet." />
+  <meta property="og:description" content="Tu compañero de estudio y guardia: 15 especialidades, ENARM, recetas y expediente en tu teléfono. 100 % gratis y funciona sin internet." />
   <meta property="og:image" content="https://residentassist.app/img/og-residentassist.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -33,7 +33,7 @@
     })();
   </script>
   <style>
-    /* Inicio · Marca 2.0 (docs/MARCA.md): una promesa, una acción principal y el producto a la vista */
+    /* Inicio · Marca 2.0 (docs/MARCA.md): 100 % gratis, una promesa, una acción principal y el producto a la vista */
     @font-face { font-family: "Crimson Pro"; src: url("../fonts/crimson-pro.woff2") format("woff2"); font-weight: 500 700; font-style: normal; font-display: swap; }
     @font-face { font-family: "Commissioner"; src: url("../fonts/commissioner.woff2") format("woff2"); font-weight: 400 700; font-style: normal; font-display: swap; }
     :root {
@@ -86,7 +86,6 @@
     .btn:active { transform: scale(0.98); }
     .btn-primary { background: var(--gold); border-color: transparent; color: var(--gold-ink); }
     .btn-primary:hover { background: var(--gold-hi); }
-    .btn-sm { min-height: 44px; padding: 8px 18px; font-size: 14.5px; }
 
     .hero { padding: clamp(34px, 6vw, 78px) var(--gutter) 0; overflow: hidden; }
     .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 44px; align-items: center; }
@@ -137,27 +136,18 @@
     .cinco .btn:hover { background: #2a2723; }
     .cinco :focus-visible { outline-color: #141312; }
 
-    .bill-switch { display: inline-flex; padding: 4px; border-radius: 999px; background: var(--tint); border: 1px solid var(--line); gap: 2px; max-width: 100%; margin-top: 20px; }
-    .pill { min-height: 40px; padding: 0 18px; border-radius: 999px; border: 0; background: transparent; color: var(--text-2); font-size: 14px; font-weight: 600; }
-    .pill.active { background: var(--text); color: var(--bg); }
-    .plans-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
-    @media (min-width: 680px) { .plans-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (min-width: 1080px) { .plans-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-    .p-card { background: var(--card); border: 1px solid var(--line); border-radius: 24px; padding: 24px 22px 22px; display: flex; flex-direction: column; }
-    .p-card.featured { border-color: var(--gold-line); }
-    .p-badge { font-size: 13px; font-weight: 600; color: var(--muted); }
-    .p-card.featured .p-badge { color: var(--gold-text); }
-    .p-card h3 { margin-top: 4px; font-size: 27px; letter-spacing: -0.016em; line-height: 1.1; }
-    .p-price { margin-top: 12px; font-size: 21px; font-weight: 700; font-variant-numeric: tabular-nums; }
-    .p-tag { margin-top: 10px; font-size: 14.5px; color: var(--text-2); line-height: 1.5; }
-    .p-list { list-style: none; margin: 18px 0 0; padding: 16px 0 0; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px; font-size: 14px; color: var(--text-2); line-height: 1.4; }
-    .p-list li { display: flex; align-items: flex-start; gap: 9px; }
-    .p-dot { flex: none; width: 16px; text-align: center; font-weight: 700; color: var(--ok); }
-    .p-dot.lock { color: var(--muted); }
-    .p-foot { margin-top: auto; padding-top: 22px; display: flex; flex-direction: column; gap: 8px; }
-    .p-foot .btn { width: 100%; }
-    .p-card:not(.featured) .p-foot .btn-primary { background: transparent; border-color: var(--line-2); color: var(--text); }
-    .p-card:not(.featured) .p-foot .btn-primary:hover { border-color: var(--gold-line); }
+    .gratis-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+    @media (min-width: 820px) { .gratis-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .g-card { background: var(--card); border: 1px solid var(--line); border-radius: 24px; padding: 24px 22px; display: flex; flex-direction: column; gap: 12px; }
+    .g-card.dest { border-color: var(--gold-line); }
+    .g-kicker { font-size: 13px; font-weight: 600; color: var(--gold-text); }
+    .g-card h3 { font-size: 27px; letter-spacing: -0.016em; line-height: 1.1; }
+    .g-card p { font-size: 14.5px; color: var(--text-2); line-height: 1.5; }
+    .g-list { list-style: none; margin: 4px 0 0; padding: 14px 0 0; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 9px; font-size: 14px; color: var(--text-2); line-height: 1.4; }
+    .g-list li { display: flex; align-items: flex-start; gap: 9px; }
+    .g-dot { flex: none; width: 16px; text-align: center; font-weight: 700; color: var(--ok); }
+    .gratis-cta { margin-top: 26px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+    .gratis-cta span { font-size: 14.5px; color: var(--muted); }
 
     .priv { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 48px; border-top: 1px solid var(--line); }
     @media (min-width: 860px) { .priv { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
@@ -190,12 +180,12 @@
       <nav class="hd-nav" aria-label="Navegación de inicio">
         <a href="#sec-pilares">Apps</a>
         <a href="../diagnostico/">Las 5</a>
-        <a href="#sec-planes">Planes</a>
+        <a href="#sec-gratis">Gratis</a>
         <a href="#sec-privacidad">Privacidad</a>
       </nav>
       <div class="hd-actions">
         <a class="hbtn" href="../acceso/?modo=login" id="nav-login-btn">Entrar</a>
-        <a class="hbtn" href="../acceso/?modo=registro" id="nav-register-btn">Crear cuenta</a>
+        <a class="hbtn" href="../apps/receta/#registro" id="nav-register-btn">Crear cuenta</a>
         <button type="button" class="hbtn hbtn-round" id="btn-theme" aria-label="Cambiar tema"><svg class="ic"><use href="#i-sun"/></svg></button>
       </div>
     </div>
@@ -206,9 +196,9 @@
       <div class="hero-grid">
         <div>
           <h1>Tu compañero de estudio y <span class="oro">guardia.</span></h1>
-          <p class="hero-sub">15 especialidades, preparación para el ENARM, recetas y expediente en tu teléfono. Ábrelo una vez con internet y sigue funcionando cuando el hospital se queda sin señal.</p>
+          <p class="hero-sub">15 especialidades, preparación para el ENARM, recetas y expediente cifrado en tu teléfono. 100 % gratis: crea tu cuenta una vez y sigue trabajando cuando el hospital se queda sin señal.</p>
           <div class="cta-row">
-            <a class="btn btn-primary" id="cta-hero-register" href="../acceso/?modo=registro">Crear cuenta gratis <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn-primary" id="cta-hero-register" href="../apps/receta/#registro">Crear cuenta gratis <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
             <a class="btn" id="cta-hero-login" href="../acceso/?modo=login">Iniciar sesión</a>
           </div>
           <p class="cta-nota">Entra con Google, Apple, Microsoft, correo o PIN. ¿Quieres probar antes? <a id="cta-hero-diag" href="../diagnostico/">Haz las 5 de hoy</a>.</p>
@@ -224,7 +214,7 @@
       <div><b>15</b><span>especialidades con escalas, dosis y notas</span></div>
       <div><b>1,708</b><span>reactivos ENARM aprobados, con explicación</span></div>
       <div><b>120</b><span>temas de especialidad con fuentes citadas</span></div>
-      <div><b>$0</b><span>para usar las 21 apps en tu teléfono</span></div>
+      <div><b>Gratis</b><span>las 21 apps completas con tu cuenta, sin suscripciones</span></div>
     </section>
 
     <section class="sec" id="sec-pilares">
@@ -254,17 +244,47 @@
       <a class="btn" href="../diagnostico/">Empezar <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
     </section>
 
-    <section class="sec" id="sec-planes">
+    <section class="sec" id="sec-gratis">
       <div class="sec-head">
-        <h2>Empieza gratis. Paga solo por la nube.</h2>
-        <p>Las 21 apps son gratis en tu teléfono. Los planes agregan sincronización entre equipos y herramientas de consultorio.</p>
-        <div class="bill-switch" role="group" aria-label="Periodo de facturación">
-          <button type="button" class="pill active" id="btn-bill-month">Mensual</button>
-          <button type="button" class="pill" id="btn-bill-year">Anual (ahorra ~25 %)</button>
-          <button type="button" class="pill" id="btn-bill-season" hidden>Temporada ENARM · $899</button>
-        </div>
+        <h2>100 % gratis. Sin cobros ni suscripciones.</h2>
+        <p>Solo necesitas crear tu cuenta para abrir tu página principal con tu especialidad, tu expediente cifrado y tus herramientas de estudio.</p>
       </div>
-      <div class="plans-grid" id="landing-plans-grid"></div>
+      <div class="gratis-grid">
+        <article class="g-card">
+          <span class="g-kicker">Médico general y especialista</span>
+          <h3>Consulta y guardia</h3>
+          <p>Tu especialidad y tu expediente en la misma pantalla, cambiando de servicio en un toque sin perder al paciente.</p>
+          <ul class="g-list">
+            <li><span class="g-dot">✓</span><span>15 especialidades con escalas y dosis con tope</span></li>
+            <li><span class="g-dot">✓</span><span>Recetario Art. 29–30 RIS con 222 plantillas y PDF</span></li>
+            <li><span class="g-dot">✓</span><span>Notas e Historia clínica NOM-004 cifradas en tu equipo</span></li>
+          </ul>
+        </article>
+        <article class="g-card dest">
+          <span class="g-kicker">Residente</span>
+          <h3>Guardia, piso y estudio</h3>
+          <p>Diseñado para pasar de la guardia a estudiar sin cambiar de aplicación y sin depender de la señal del hospital.</p>
+          <ul class="g-list">
+            <li><span class="g-dot">✓</span><span>Rol de guardias y entrega en Ritmo</span></li>
+            <li><span class="g-dot">✓</span><span>120 temas con fuentes citadas y videoclases</span></li>
+            <li><span class="g-dot">✓</span><span>Funciona sin internet después de entrar una vez</span></li>
+          </ul>
+        </article>
+        <article class="g-card">
+          <span class="g-kicker">Estudiante e interno</span>
+          <h3>Examen y práctica</h3>
+          <p>Casos clínicos seriados con explicación inmediata y expediente de práctica con pacientes ficticios marcados.</p>
+          <ul class="g-list">
+            <li><span class="g-dot">✓</span><span>ENARM (1,708 reactivos), USMLE y MIR</span></li>
+            <li><span class="g-dot">✓</span><span>Repaso espaciado y reto diario Las 5 de hoy</span></li>
+            <li><span class="g-dot">✓</span><span>Casos ficticios para practicar notas sin riesgo</span></li>
+          </ul>
+        </article>
+      </div>
+      <div class="gratis-cta">
+        <a class="btn btn-primary" href="../apps/receta/#registro" id="cta-gratis-register">Crear cuenta gratis <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <span>Con Google, Apple, Microsoft, correo o PIN en menos de un minuto.</span>
+      </div>
     </section>
 
     <section class="sec" id="sec-privacidad">
@@ -290,29 +310,21 @@
   <footer>
     <div>
       <a class="brand" href="./"><svg class="brand-sym" aria-hidden="true"><use href="#ra-simbolo"/></svg><span class="brand-name">Resident Assist</span></a>
-      <p>Hecho en México por un médico, para médicos. <span class="ver-pill">v0.31</span></p>
+      <p>Hecho en México por un médico, para médicos. <span class="ver-pill">v0.32</span></p>
     </div>
     <div class="foot-links">
       <a href="../diagnostico/">Las 5 de hoy</a>
       <a href="../acceso/?modo=login">Iniciar sesión</a>
-      <a href="../acceso/?modo=registro">Crear cuenta</a>
+      <a href="../apps/receta/#registro">Crear cuenta gratis</a>
       <a href="../citas/">Citas en línea</a>
       <a href="#sec-privacidad">Privacidad</a>
     </div>
   </footer>
 
-  <script src="../core/ra-plans-1.0.js"></script>
   <script>
     (function () {
       "use strict";
       var $ = function (id) { return document.getElementById(id); };
-      var esc = function (s) {
-        return String(s == null ? "" : s)
-          .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
-          .replace(/"/g, "&quot;").replace(/'/g, "&#039;");
-      };
-      var interval = "month";
-
       function applyTheme(dark, persist) {
         document.body.classList.toggle("dark", dark);
         document.documentElement.style.background = dark ? "#0b0b0c" : "#f6f3ee";
@@ -325,53 +337,12 @@
           try { localStorage.setItem("ra_v1_theme", dark ? "dark" : "light"); } catch (_) {}
         }
       }
-
       if ($("btn-theme")) {
         $("btn-theme").addEventListener("click", function () {
           applyTheme(!document.body.classList.contains("dark"), true);
         });
       }
-
-      function renderPlans() {
-        var grid = $("landing-plans-grid");
-        var P = window.RAPlans;
-        if (!grid || !P) return;
-        var plans = P.listPlans();
-        grid.innerHTML = plans.map(function (p) {
-          var caps = P.getCapabilities(p.id);
-          var featured = p.id === "residente" ? " featured" : "";
-          var priceTxt = P.formatPrice(p.id, interval);
-          var ctaHref = "../acceso/?modo=registro&plan=" + esc(p.id) + (interval === "season" && p.seasonMxn ? "&interval=season" : "");
-          var ctaHtml = p.id === "free"
-            ? '<a class="btn btn-primary btn-sm" href="../acceso/?modo=registro&plan=free" data-plan-cta="free">Crear cuenta gratis</a>'
-            : '<a class="btn btn-primary btn-sm" href="' + ctaHref + '" data-plan-cta="' + esc(p.id) + '">' + (interval === "season" && p.seasonMxn ? "Elegir Pase Temporada ($899)" : ("Elegir " + esc(p.name))) + '</a>';
-          var capItems = caps.map(function (c) {
-            return '<li><span class="p-dot' + (c.unlocked ? "" : " lock") + '">' + (c.unlocked ? "✓" : "·") + '</span><span style="' + (c.unlocked ? "" : "opacity:0.8") + '">' + esc(c.title) + '</span></li>';
-          }).join("");
-          return '<article class="p-card' + featured + '" data-landing-plan="' + esc(p.id) + '">' +
-            '<span class="p-badge">' + esc(p.badge) + '</span>' +
-            '<h3>' + esc(p.name) + '</h3>' +
-            '<div class="p-price">' + esc(priceTxt) + '</div>' +
-            '<p class="p-tag">' + esc(p.tagline) + '</p>' +
-            '<ul class="p-list">' + capItems + '</ul>' +
-            '<div class="p-foot">' + ctaHtml + '</div>' +
-          '</article>';
-        }).join("");
-      }
-
-      function setBillingInterval(next) {
-        interval = next;
-        if ($("btn-bill-month")) $("btn-bill-month").classList.toggle("active", next === "month");
-        if ($("btn-bill-year")) $("btn-bill-year").classList.toggle("active", next === "year");
-        if ($("btn-bill-season")) $("btn-bill-season").classList.toggle("active", next === "season");
-        renderPlans();
-      }
-      if ($("btn-bill-month")) $("btn-bill-month").addEventListener("click", function () { setBillingInterval("month"); });
-      if ($("btn-bill-year")) $("btn-bill-year").addEventListener("click", function () { setBillingInterval("year"); });
-      if ($("btn-bill-season")) $("btn-bill-season").addEventListener("click", function () { setBillingInterval("season"); });
-
       applyTheme(document.documentElement.dataset.initTheme !== "light", false);
-      renderPlans();
     })();
   </script>
 </body>
