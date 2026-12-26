@@ -160,7 +160,7 @@ recorridos.candado = async ({ p, ok, foto }) => {
   ok('Al bloquear no queda nada del paciente en pantalla', !/Hugo|Disnea|cardiaca/.test(queda) && (await p.$$('#pr-marcos iframe')).length === 0);
   const guardado = await p.evaluate(() => localStorage.getItem('ra_v1_receta_consulta') || '');
   ok('Lo que estabas escribiendo quedó cifrado', guardado.length > 60 && !/Disnea|Hugo/.test(guardado), guardado.slice(0, 60));
-  ok('Las calculadoras se pueden usar sin PIN', await seVe(p, '.pr-afuera a'));
+  ok('Al bloquear no queda puerta para usar las apps sin entrar', !(await seVe(p, '.pr-afuera a')));
   await entra(p); await pausa(p, 500);
   ok('Con el PIN regresa a la misma consulta', (await seVe(p, '#pr-consulta')) && (await p.inputValue('#pr-nota')).startsWith('Disnea') && (await p.inputValue('#pr-dx')) === 'Insuficiencia cardiaca');
   await p.reload(); await pausa(p, 600); await entra(p); const t = await texto(p, '#pr-inicio');
@@ -212,7 +212,8 @@ recorridos.yaexistia = async ({ p, ok, foto }) => {
   await p.click('[data-pr="ahora-no"]'); await pausa(p, 200); ok('«Ahora no» la deja como estaba', (await seVe(p, '#vault-open-dash')) && (await p.evaluate(() => localStorage.getItem('ra_v1_principal'))) === '0');
   await p.click('.nav-bar:not(.pr-nav) [data-tab="perfil"]'); await pausa(p, 200); await p.click('#pr-activar button'); await pausa(p, 400); await p.click('#pr-hoja [data-r="general"]'); await pausa(p, 500); await p.click('[data-pr="elegir-esp"][data-e="cx"]'); await pausa(p, 700);
   ok('Se enciende después desde Perfil', /En Cx Assist/.test(await texto(p, '#pr-inicio')));
-  await p.click('.pr-nav [data-tab="mas"]'); await p.click('[data-pr="quien-soy"]'); await pausa(p, 200); await p.click('[data-pr="clasica"]'); await pausa(p, 900);
+  await p.click('.pr-nav [data-tab="mas"]'); await p.click('[data-pr="quien-soy"]'); await pausa(p, 200);
+  await Promise.all([p.waitForNavigation({ waitUntil: 'load', timeout: 10000 }).catch(() => {}), p.click('[data-pr="clasica"]')]); await pausa(p, 600);
   ok('Y se puede volver a la vista clásica', (await p.evaluate(() => localStorage.getItem('ra_v1_principal'))) === '0' && (await seVe(p, '#vault-unlock-card')));
 };
 
@@ -386,14 +387,53 @@ recorridos.respaldo = async ({ p, ok }) => {
 };
 
 recorridos.hub = async ({ p, ok, foto }) => {
-  await p.goto(BASE + '/'); await pausa(p, 900); const r = await p.evaluate(() => ({ claves: Object.keys(localStorage).filter((k) => !/theme|tyo_dark/.test(k)), caja: document.getElementById('hub-casa').getBoundingClientRect().height, busca: document.getElementById('global-search').getBoundingClientRect().top, barra: getComputedStyle(document.querySelector('.ra-tabbar')).display })); await foto('nuevo');
-  ok('Hub, primera vez: pregunta quién eres, sin guardar nada', (await seVe(p, '.casa-registro')) && !r.claves.length && !(await seVe(p, '#hub-welcome-bar')), r); ok('La pregunta llena la pantalla: el catálogo y la barra no compiten con ella', r.caja > 640 && r.busca > 760 && r.barra === 'none', r); ok('Cada opción dice qué te da', /Residente\s*Tu especialidad, tus pacientes y tus guardias/.test(await texto(p, '.casa-registro')));
-  await p.click('[data-casa-no]:visible'); ok('«Ahora no» la quita y deja el Hub completo, con su barra y la bienvenida de 30 s', !(await seVe(p, '#hub-casa')) && (await seVe(p, '#hub-welcome-bar')) && (await seVe(p, '.ra-tabbar')) && (await p.evaluate(() => document.documentElement.scrollHeight)) <= 1200); await p.reload(); await pausa(p, 700); ok('No vuelve a salir', !(await seVe(p, '#hub-casa')) && (await seVe(p, '.ra-tabbar')));
-  await p.evaluate(() => { localStorage.clear(); localStorage.setItem('ra_v1_mg_fichas', '[]'); }); await p.reload(); await pausa(p, 700); ok('A quien ya usó una app no le esconde nada', (await seVe(p, '.casa-registro')) && (await seVe(p, '.ra-tabbar')) && (await seVe(p, '#ra-greet'))); await p.evaluate(() => localStorage.clear());
-  await registra(p, 'general', 'mg', 'Dr. Luis Prueba Soto', '1234567'); const cae = async (u) => { await p.goto(BASE + u); await pausa(p, 1100); return /apps\/receta/.test(p.url()); };
-  ok('Con cuenta, residentassist.app abre tu página principal', (await cae('/')) && (await cae('/?de=wa'))); ok('Un enlace a una sección del Hub se respeta', !(await cae('/?r=1#sec-mas')));
-  await p.goto(BASE + '/apps/receta/'); await pausa(p, 400); await p.click('.pr-afuera a'); await pausa(p, 900); ok('«Usar las apps sin entrar» abre el catálogo y ahí se queda', (await seVe(p, '#spec-grid')) && !(await cae('/')) && (await seVe(p, '.casa-volver'))); await foto('volver');
-  await p.click('#btn-casa-volver'); await pausa(p, 900); ok('«Volver» regresa, y el Hub vuelve a llevarte', /apps\/receta/.test(p.url()) && (await cae('/')));
+  await p.goto(BASE + '/'); await pausa(p, 900);
+  const r = await p.evaluate(() => ({
+    claves: Object.keys(localStorage).filter((k) => !/theme|tyo_dark/.test(k)),
+    sinCuenta: document.documentElement.dataset.sinCuenta,
+    oauth: [...document.querySelectorAll('[data-hub-oauth]')].map((e) => e.getAttribute('data-hub-oauth')),
+    hayBypass: !!document.querySelector('.casa-registro [data-casa-no]'),
+    catVis: document.getElementById('spec-grid').getClientRects().length > 0,
+    barra: getComputedStyle(document.querySelector('.ra-tabbar')).display
+  }));
+  await foto('nuevo');
+  ok('Hub v0.46, sin cuenta: exige iniciar sesión o crear cuenta con Google, Apple, Microsoft o perfil; cero bypass y catálogo oculto',
+    (await seVe(p, '.casa-registro')) && !r.claves.length && r.sinCuenta === '1' &&
+    r.oauth.join(',') === 'google,apple,microsoft' && !r.hayBypass && !r.catVis && r.barra === 'none', r);
+  ok('Cada opción de perfil dice qué te da', /Residente\s*Tu especialidad, tus pacientes y tus guardias/.test(await texto(p, '.casa-registro')));
+
+  // ?apps sin cuenta tampoco deja entrar al catálogo
+  await p.goto(BASE + '/?apps'); await pausa(p, 600);
+  ok('«/?apps» sin cuenta sigue bloqueado en la puerta de acceso', (await seVe(p, '.casa-registro')) && !(await seVe(p, '#spec-grid')));
+
+  // Abrir una app directa sin cuenta redirige a /acceso/?next=/apps/<id>/
+  for (const id of ['tyo', 'mg', 'enarm', 'ritmo']) {
+    await p.goto(BASE + '/apps/' + id + '/'); await pausa(p, 500);
+    const u = new URL(p.url());
+    ok(`Sin cuenta, /apps/${id}/ redirige a /acceso/ con next=/apps/${id}/`, u.pathname === '/acceso/' && u.searchParams.get('next') === `/apps/${id}/`, p.url());
+  }
+  ok('/acceso/ ofrece Google, Apple, Microsoft y crear cuenta con PIN, sin «entrar sin cuenta»',
+    (await seVe(p, '#btn-oauth-google')) && (await seVe(p, '#btn-oauth-apple')) && (await seVe(p, '#btn-oauth-microsoft')) &&
+    (await seVe(p, '#btn-auth-pin-account')) && !(await seVe(p, '#btn-auth-offline')));
+
+  // Páginas públicas siguen abiertas sin cuenta
+  for (const pub of ['/inicio/', '/citas/', '/diagnostico/']) {
+    await p.goto(BASE + pub); await pausa(p, 500);
+    ok(`Ruta pública ${pub} sigue abierta sin cuenta`, new URL(p.url()).pathname === pub, p.url());
+  }
+
+  // Con cuenta creada, el Hub lleva a la página principal y ?apps sí abre el catálogo; el candado ya no tiene «Usar las apps sin entrar»
+  await registra(p, 'general', 'mg', 'Dr. Luis Prueba Soto', '1234567');
+  const cae = async (u) => { await p.goto(BASE + u); await pausa(p, 1100); return /apps\/receta/.test(p.url()); };
+  ok('Con cuenta, residentassist.app abre tu página principal', (await cae('/')) && (await cae('/?de=wa')));
+  ok('Con cuenta, un enlace a una sección del Hub se respeta', !(await cae('/?r=1#sec-mas')));
+  await p.goto(BASE + '/apps/receta/'); await pausa(p, 400);
+  ok('Candado del Recetario sin escape «Usar las apps sin entrar»', (await seVe(p, '#vault-unlock-card')) && !(await seVe(p, '.pr-afuera')));
+  await p.goto(BASE + '/?apps#sec-especialidades'); await pausa(p, 900);
+  const vioCat = await seVe(p, '#spec-grid'), quedaEnHub = !(await cae('/'));
+  ok('Con cuenta, /?apps abre el catálogo y muestra «Volver»', vioCat && quedaEnHub && (await seVe(p, '.casa-volver'))); await foto('volver');
+  await p.click('#btn-casa-volver'); await pausa(p, 900);
+  ok('«Volver» regresa, y el Hub vuelve a llevarte', /apps\/receta/.test(p.url()) && (await cae('/')));
 };
 
 /* Red lenta: cada .js tarda 6 s. La portada pregunta sin esperarlos y el Recetario avisa que está abriendo, sin enseñar la vista anterior */
@@ -429,8 +469,8 @@ recorridos.escritorio = async ({ p, ok }) => {
   await p.setViewportSize({ width: 1440, height: 900 });
   await p.goto(BASE + '/'); await pausa(p, 500);
   const hub2 = await p.evaluate(() => {
-    const h = document.querySelector('#hub-casa h3').getBoundingClientRect(), r = document.querySelector('#hub-casa .casa-roles').getBoundingClientRect();
-    return { dosCols: r.left > h.right + 16, overflow: document.documentElement.scrollWidth <= innerWidth + 1 };
+    const h = document.querySelector('#hub-casa h3').getBoundingClientRect(), panel = document.querySelector('#hub-casa .casa-panel').getBoundingClientRect();
+    return { dosCols: panel.left > h.right + 16, overflow: document.documentElement.scrollWidth <= innerWidth + 1 };
   });
   ok('Escritorio 1440 px: primera visita del Hub en 2 columnas sin desbordamiento', hub2.dosCols && hub2.overflow, hub2);
   await registra(p, 'residente', 'tyo', 'Dra. Sofía Márquez', '1234567');

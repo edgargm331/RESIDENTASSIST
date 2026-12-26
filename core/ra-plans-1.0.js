@@ -22,7 +22,7 @@
       monthlyMxn: 0,
       annualMxn: 0,
       badge: "Para empezar",
-      tagline: "Las 21 apps completas en tu teléfono, sin internet y sin cuenta.",
+      tagline: "Las 21 apps completas en tu teléfono, gratis y sin internet al entrar.",
       features: [
         "21 apps que funcionan sin internet",
         "Expediente local cifrado",

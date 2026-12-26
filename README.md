@@ -1,4 +1,4 @@
-# Resident Assist (`residentassist.app`) — v0.45
+# Resident Assist (`residentassist.app`) — v0.46
 
 Plataforma de apps de guardia offline-first para residentes y médicos en México. Una app por especialidad con la interfaz Base44, publicadas juntas en GitHub Pages bajo `residentassist.app`.
 
@@ -10,7 +10,7 @@ Plataforma de apps de guardia offline-first para residentes y médicos en Méxic
 ├── inicio/index.html      Página de inicio comercial sin conexión (`v0.31` con la Marca 2.0, ENARM + Guardia con 1,708 reactivos aprobados en lenguaje médico claro; Pase $899 oculto hasta opinión legal), planes MXN, #sec-proximamente y enlaces Registro/Acceso/Offline
 ├── diagnostico/index.html Embudo gratuito sin registro: 5 preguntas clínicas del banco ENARM aprobado, brechas por área y enlace directo a Study / cuenta gratuita
 ├── acceso/index.html      Portal dedicado de Iniciar sesión y Crear cuenta (código por correo / Face ID / huella sin jerga técnica, entrega cookie HttpOnly sin tokens y aviso amable en pausa de correo)
-├── index.html             Hub v0.45 (la primera visita es una sola pregunta a 2 columnas en computadora y sale al instante, entrada a tu página principal, `/?apps` para el catálogo, «Guardia primero» móvil + bienvenida médica en 30 s, panel por plan `#plan-session-bar` y `#sec-plan-workspace`, bóveda IndexedDB `RAVaultIDB`, CSP cerrada en 21 apps, `#wedge-focus-bar`, CIE-10 bajo demanda, telemetría opt-in y Fase 4)
+├── index.html             Hub v0.46 (acceso obligatorio con Google, Apple, Microsoft, correo/Face ID o cuenta con PIN; composición a 2 columnas en computadora y sin puertas para entrar sin cuenta; con cuenta activa, entrada a tu página principal y `/?apps` para el catálogo, «Guardia primero» móvil + bienvenida médica en 30 s, panel por plan `#plan-session-bar` y `#sec-plan-workspace`, bóveda IndexedDB `RAVaultIDB`, CSP cerrada en 21 apps, `#wedge-focus-bar`, CIE-10 bajo demanda, telemetría opt-in y Fase 4)
 ├── citas/index.html   Consultorio Lite: página pública de reservas sin PII clínica + recordatorio .ics RFC 5545 + enlace nube oficial
 ├── manifest.json · sw.js · icon.svg · img/tyo.svg
 ├── 404.html           Regresa al Hub (sin bucle en carpetas inexistentes)
@@ -30,7 +30,7 @@ Plataforma de apps de guardia offline-first para residentes y médicos en Méxic
     ├── radio/ Radio Assist v1.13 (74 pruebas · ficha rápida · HC NOM-004 · Escriba 1.1 audio · informe a Expediente · «Estudiar este tema»)
     ├── derma/ Derma Assist v1.9 (96 pruebas · HC NOM-004 · ficha rápida · Escriba 1.1 audio · nota a Expediente · «Estudiar este tema»)
     ├── uci/   UCI Assist v1.10  (96 pruebas · ajuste móvil 390 px · HC NOM-004 · ficha rápida · Escriba 1.1 audio · nota a Expediente · «Estudiar este tema», medicina crítica)
-    ├── receta/ Recetario v1.71     (189 pruebas · 222 plantillas en 15 esp., página principal simplificada con registro por perfil y tu especialidad adentro [`docs/PLAN-PAGINA-PRINCIPAL.md`], Consultorio Lite citas en línea sin PII + citaRef, expediente NOM-004 cifrado, notas SOAP con adenda, descarga local HL7 FHIR R4 de notas emitidas vía `core/ra-fhir-r4-1.0.js` sin envío al backend; interoperabilidad técnica R4, no implica perfil DGIS ni certificación NOM-024)
+    ├── receta/ Recetario v1.72     (190 pruebas · 222 plantillas en 15 esp., acceso obligatorio con Google, Apple, Microsoft o PIN sin puertas para entrar sin cuenta, página principal simplificada con registro por perfil y tu especialidad adentro [`docs/PLAN-PAGINA-PRINCIPAL.md`], Consultorio Lite citas en línea sin PII + citaRef, expediente NOM-004 cifrado, notas SOAP con adenda, descarga local HL7 FHIR R4 de notas emitidas vía `core/ra-fhir-r4-1.0.js` sin envío al backend; interoperabilidad técnica R4, no implica perfil DGIS ni certificación NOM-024)
     ├── study/ Resident Study v1.9 (65 pruebas, buscador RAG local trazable `RARagSearch 1.0.1` sobre 120 temas aprobados, audio offline `speechSynthesis`, enlace directo `#mod=&tema=`, compendio ilustrado R1–R4 + 5 lecciones en borrador offline, motor SM-2, Plan + Ritmo)
     ├── enarm/ ENARM Assist v1.26 (86 pruebas, esquema 1.1, 859 casos / 2,364 reactivos, 1,146 perlas. Volúmenes 6–11 en revisión con 312 casos y 656 reactivos. Filtros por volumen, dificultad y búsqueda, Plan + Ritmo)
     ├── usmle/ USMLE Assist v1.14 (85 pruebas, Step 1 con 296 casos y 560 preguntas, Step 2 CK con 175 casos y 316 preguntas en 16 bloques, 50 perlas SM-2. Bancos en revisión clínica)

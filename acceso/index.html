@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="description" content="Iniciar sesión o crear tu cuenta médica en Resident Assist — Privacidad protegida sin guardar contraseñas en el navegador." />
+  <meta name="description" content="Iniciar sesión o crear tu cuenta en Resident Assist con Google, Apple, Microsoft, correo o PIN personal." />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://residentassist-cloud.edgargm331.workers.dev https://*.residentassist.app http://localhost:* http://127.0.0.1:*; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'" />
   <meta name="theme-color" content="#0b0b0c" id="meta-theme-color" />
   <link rel="icon" href="../favicon.ico" sizes="48x48" />
@@ -58,15 +58,18 @@
       --ok-bg: rgba(34, 139, 94, 0.10);
       --ok-line: rgba(34, 139, 94, 0.28);
       --ok-ink: #1f6b47;
+      --warn-bg: rgba(183, 134, 44, 0.11);
+      --warn-line: rgba(183, 134, 44, 0.36);
+      --warn-ink: #7a540d;
       --danger-bg: rgba(200, 50, 50, 0.08);
       --danger-line: rgba(200, 50, 50, 0.32);
       --danger-ink: #a12a22;
       --shadow: 0 12px 30px rgba(60, 45, 20, 0.07);
       --font: "Commissioner", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
       --font-display: "Crimson Pro", Georgia, serif;
-      --mono: var(--font); /* Marca 2.0: solo dos tipografías */
+      --mono: var(--font);
       --marca-vara: #141312; --marca-serp: #b07e22;
-      --gutter: max(16px, calc((100% - 1120px) / 2));
+      --gutter: max(16px, calc((100% - 1080px) / 2));
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
     body.dark {
@@ -93,6 +96,9 @@
       --ok-bg: rgba(63, 191, 143, 0.10);
       --ok-line: rgba(63, 191, 143, 0.28);
       --ok-ink: #9fe3c4;
+      --warn-bg: rgba(214, 165, 64, 0.10);
+      --warn-line: rgba(214, 165, 64, 0.34);
+      --warn-ink: #ecc672;
       --danger-bg: rgba(229, 72, 77, 0.11);
       --danger-line: rgba(229, 72, 77, 0.34);
       --danger-ink: #f2a199;
@@ -144,15 +150,20 @@
       position: relative; z-index: 1; padding: 24px var(--gutter) calc(40px + env(safe-area-inset-bottom));
       display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; align-items: start;
     }
-    @media (min-width: 900px) { main { grid-template-columns: 0.92fr 1.08fr; gap: 24px; padding-top: 32px; } }
+    @media (min-width: 900px) { main { grid-template-columns: 0.92fr 1.08fr; gap: 28px; padding-top: 36px; } }
 
     .card {
-      background: var(--card); border: 1px solid var(--line-2); border-radius: 26px; padding: 22px; box-shadow: var(--shadow);
+      background: var(--card); border: 1px solid var(--line-2); border-radius: 26px; padding: 24px; box-shadow: var(--shadow);
       min-width: 0;
     }
     .kicker { display: block; font-size: 13.5px; color: var(--gold-text); font-weight: 600; }
-    h1 { font-family: var(--font-display); font-size: clamp(28px, 4vw, 38px); font-weight: 600; line-height: 1.04; margin-top: 6px; letter-spacing: -0.02em; }
+    h1 { font-family: var(--font-display); font-size: clamp(30px, 4vw, 42px); font-weight: 600; line-height: 1.04; margin-top: 6px; letter-spacing: -0.022em; }
     .muted { color: var(--muted); font-size: 13.5px; line-height: 1.5; margin-top: 8px; }
+    .dest-pill {
+      display: inline-flex; align-items: center; gap: 7px; margin-top: 14px; padding: 7px 12px;
+      border-radius: 999px; background: var(--gold-soft); border: 1px solid var(--gold-line);
+      color: var(--gold-text); font-size: 12.5px; font-weight: 650;
+    }
 
     /* Context plan preview */
     .preview-box { margin-top: 16px; padding: 16px; border-radius: 18px; background: var(--tint-1); border: 1px solid var(--gold-line); }
@@ -163,14 +174,32 @@
     .cap-list li { display: flex; align-items: flex-start; gap: 8px; }
     .cap-dot { width: 16px; height: 16px; border-radius: 50%; flex: none; margin-top: 1px; display: inline-flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; background: var(--ok-bg); border: 1px solid var(--ok-line); color: var(--ok-ink); }
     .cap-dot.lock { background: var(--tint-2); border-color: var(--line); color: var(--muted); }
-    .offline-box { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px; }
+    .trust-box { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--text-2); }
+    .trust-box strong { color: var(--text); font-size: 13.5px; }
+
+    /* OAuth providers */
+    .oauth-stack { display: flex; flex-direction: column; gap: 9px; margin-bottom: 16px; }
+    .oauth-btn {
+      display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 48px;
+      padding: 10px 16px; border-radius: 14px; border: 1px solid var(--line-2);
+      background: var(--card-2); color: var(--text); font-size: 14.5px; font-weight: 650;
+      transition: border-color 0.16s var(--ease), background-color 0.16s var(--ease), transform 0.12s var(--ease);
+    }
+    .oauth-btn:hover { border-color: var(--gold-line); background: var(--tint-2); }
+    .oauth-btn:active { transform: scale(0.99); }
+    .oauth-btn svg { width: 19px; height: 19px; flex: none; display: block; }
+    .oauth-sep {
+      display: flex; align-items: center; gap: 12px; margin: 14px 0 12px;
+      color: var(--muted); font-size: 12.5px; font-weight: 550;
+    }
+    .oauth-sep::before, .oauth-sep::after { content: ""; flex: 1; height: 1px; background: var(--line); }
 
     /* Tabs & Forms */
     .tab-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; padding: 4px; border-radius: 999px; background: var(--inset); border: 1px solid var(--line); margin-bottom: 16px; }
     .tab-btn {
       min-height: 40px; border-radius: 999px; border: none; background: transparent; color: var(--text-2); font-size: 13.5px; font-weight: 650;
     }
-    .tab-btn.active { background: linear-gradient(90deg, var(--gold-2), var(--gold)); color: var(--gold-ink); font-weight: 700; }
+    .tab-btn.active { background: var(--gold); color: var(--gold-ink); font-weight: 700; }
 
     .field { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: var(--text-2); margin-top: 12px; min-width: 0; }
     .field input {
@@ -201,14 +230,22 @@
       background: var(--card-2); color: var(--text); font-size: 13.5px; font-weight: 700;
     }
     .btn:hover { border-color: var(--gold-line); }
-    .btn-primary { background: linear-gradient(90deg, var(--gold-2), var(--gold)); border-color: transparent; color: var(--gold-ink); }
+    .btn-primary { background: var(--gold); border-color: transparent; color: var(--gold-ink); }
     .btn-sm { min-height: 38px; padding: 6px 14px; font-size: 12.5px; }
+
+    .pin-box {
+      margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .pin-box p { font-size: 13px; color: var(--muted); flex: 1; min-width: 180px; }
+    .pin-box strong { color: var(--text); display: block; font-size: 13.5px; margin-bottom: 2px; }
 
     details.srv-box { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
     details.srv-box summary { cursor: pointer; font-size: 12.5px; font-weight: 600; color: var(--muted); }
     .alert { margin-top: 12px; padding: 11px 13px; border-radius: 14px; font-size: 13px; line-height: 1.45; border: 1px solid var(--line); background: var(--tint-1); color: var(--text-2); word-break: break-word; }
     .alert:empty { display: none; }
     .alert.ok { background: var(--ok-bg); border-color: var(--ok-line); color: var(--ok-ink); }
+    .alert.warn { background: var(--warn-bg); border-color: var(--warn-line); color: var(--warn-ink); }
     .alert.danger { background: var(--danger-bg); border-color: var(--danger-line); color: var(--danger-ink); }
   </style>
 </head>
@@ -217,6 +254,9 @@
     <symbol id="ra-simbolo" viewBox="0 0 245.05 328"><path style="fill:var(--marca-vara)" d="M55 118L55 22A22 22 0 0 1 99 22L99 118ZM55 188L55 298A22 22 0 0 0 99 298L99 188Z"/><path style="fill:var(--marca-serp)" d="M112 19L150 19A78 78 0 0 1 150 175L42 175L42 231.28A50.5 50.5 0 0 1 50.5 131L150 131A34 34 0 0 0 150 63L112 63ZM112 189.29A126 126 0 0 1 190.52 233.01L239.9 291.86A22 22 0 0 1 206.2 320.14L156.82 261.29A82 82 0 0 0 112 234Z"/></symbol>
     <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
     <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+    <symbol id="i-google" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47a5.53 5.53 0 0 1-2.4 3.63v3.02h3.88c2.27-2.09 3.54-5.17 3.54-8.89Z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.94-2.91l-3.88-3.02c-1.08.72-2.45 1.15-4.06 1.15-3.12 0-5.77-2.11-6.72-4.95H1.27v3.12A12 12 0 0 0 12 24Z"/><path fill="#FBBC05" d="M5.28 14.27A7.2 7.2 0 0 1 4.9 12c0-.79.14-1.56.38-2.27V6.61H1.27A12 12 0 0 0 0 12c0 1.94.46 3.77 1.27 5.39l4.01-3.12Z"/><path fill="#EA4335" d="M12 4.78c1.76 0 3.34.61 4.58 1.79l3.44-3.44C17.95 1.19 15.24 0 12 0 7.31 0 3.25 2.69 1.27 6.61l4.01 3.12C6.23 6.89 8.88 4.78 12 4.78Z"/></symbol>
+    <symbol id="i-apple" viewBox="0 0 24 24"><path fill="currentColor" d="M16.37 12.64c-.02-2.28 1.86-3.38 1.94-3.43-1.06-1.55-2.71-1.76-3.29-1.78-1.4-.14-2.74.83-3.45.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.75 2.28-1.6 2.78-.41 6.9 1.15 9.15.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.59-.74 2.98-.74 1.39 0 1.79.74 3 .71 1.24-.02 2.02-1.12 2.77-2.22.88-1.28 1.24-2.52 1.26-2.58-.03-.01-2.44-.94-2.47-3.73ZM14.12 5.95c.63-.77 1.06-1.84.94-2.91-.91.04-2.02.61-2.67 1.37-.58.67-1.1 1.76-.96 2.81 1.02.08 2.06-.51 2.69-1.27Z"/></symbol>
+    <symbol id="i-microsoft" viewBox="0 0 24 24"><rect x="1.5" y="1.5" width="9.8" height="9.8" fill="#F25022"/><rect x="12.7" y="1.5" width="9.8" height="9.8" fill="#7FBA00"/><rect x="1.5" y="12.7" width="9.8" height="9.8" fill="#00A4EF"/><rect x="12.7" y="12.7" width="9.8" height="9.8" fill="#FFB900"/></symbol>
   </svg>
 
   <header class="top-hd">
@@ -226,8 +266,7 @@
       </a>
       <div class="hd-actions">
         <a class="hbtn solo-ancho" href="../inicio/">Inicio</a>
-        <a class="hbtn solo-ancho" href="../diagnostico/">Las 5</a>
-        <a class="hbtn" href="../">Abrir las apps</a>
+        <a class="hbtn" href="../diagnostico/">Las 5</a>
         <button type="button" class="hbtn hbtn-round" id="btn-theme" aria-label="Cambiar tema"><svg class="ic"><use href="#i-sun"/></svg></button>
       </div>
     </div>
@@ -235,15 +274,16 @@
 
   <main>
     <section class="card" id="auth-context-card">
-      <span class="kicker">Tu cuenta médica</span>
-      <h1>Tu avance, en todos tus equipos</h1>
-      <p class="muted">Entra con un código enviado a tu correo o con Face ID / huella para respaldar tu avance entre teléfono y computadora o activar Consultorio Lite. Tu sesión queda protegida sin guardar contraseñas en el navegador.</p>
+      <span class="kicker">Cuenta médica obligatoria</span>
+      <h1>Inicia sesión o crea tu cuenta</h1>
+      <p class="muted">Para abrir tus apps necesitas una cuenta. Entra con Google, Apple, Microsoft, tu correo o crea tu cuenta con PIN en este equipo. Una vez dentro, todo sigue funcionando sin internet.</p>
+      <div class="dest-pill hidden" id="auth-dest-pill"></div>
 
       <div class="preview-box" id="auth-plan-preview"></div>
 
-      <div class="offline-box">
-        <span class="muted" style="margin:0">¿Prefieres trabajar ahora mismo sin conexión ni cuenta? Todos los cálculos clínicos y escalas siguen disponibles.</span>
-        <a class="btn" id="btn-auth-offline" href="../">Entrar gratis sin cuenta (100 % sin internet)</a>
+      <div class="trust-box">
+        <strong>Privacidad clínica primero</strong>
+        <span>Google, Apple o Microsoft solo verifican tu acceso. Tus expedientes, notas y recetas quedan cifrados únicamente en tu equipo.</span>
       </div>
     </section>
 
@@ -252,6 +292,20 @@
         <button type="button" class="tab-btn active" id="tab-login" data-auth-tab="login">Iniciar sesión</button>
         <button type="button" class="tab-btn" id="tab-register" data-auth-tab="register">Crear cuenta</button>
       </div>
+
+      <div class="oauth-stack" id="oauth-providers">
+        <button type="button" class="oauth-btn" id="btn-oauth-google" data-oauth="google">
+          <svg aria-hidden="true"><use href="#i-google"/></svg><span>Continuar con Google</span>
+        </button>
+        <button type="button" class="oauth-btn" id="btn-oauth-apple" data-oauth="apple">
+          <svg aria-hidden="true"><use href="#i-apple"/></svg><span>Continuar con Apple</span>
+        </button>
+        <button type="button" class="oauth-btn" id="btn-oauth-microsoft" data-oauth="microsoft">
+          <svg aria-hidden="true"><use href="#i-microsoft"/></svg><span>Continuar con Microsoft</span>
+        </button>
+      </div>
+
+      <div class="oauth-sep">o con tu correo profesional</div>
 
       <div id="panel-login">
         <label class="field">Correo profesional<input type="email" id="login-email" placeholder="medico@ejemplo.mx" autocomplete="email" /></label>
@@ -264,7 +318,7 @@
           <label class="field">Código de seguridad adicional (opcional)<input type="text" id="login-totp" maxlength="6" placeholder="Opcional" inputmode="numeric" /></label>
         </div>
         <div class="btn-row">
-          <button type="button" class="btn btn-primary" id="btn-login-verify">Iniciar sesión y abrir mi panel</button>
+          <button type="button" class="btn btn-primary" id="btn-login-verify">Iniciar sesión y entrar</button>
         </div>
       </div>
 
@@ -288,11 +342,16 @@
         </div>
         <label class="field">Código de 6 dígitos recibido en tu correo<input type="text" id="reg-otp" maxlength="6" placeholder="123456" inputmode="numeric" /></label>
         <div class="btn-row">
-          <button type="button" class="btn btn-primary" id="btn-reg-verify">Crear cuenta y entrar al panel</button>
+          <button type="button" class="btn btn-primary" id="btn-reg-verify">Crear cuenta y entrar</button>
         </div>
       </div>
 
       <div id="auth-status" class="alert" role="status" aria-live="polite"></div>
+
+      <div class="pin-box">
+        <p><strong>¿Sin señal o prefieres entrar solo con PIN?</strong>Crea tu cuenta cifrada en este equipo en 30 segundos y entra directo a tu especialidad.</p>
+        <a class="btn btn-sm" id="btn-auth-pin-account" href="../apps/receta/#registro">Crear cuenta con PIN</a>
+      </div>
 
       <details class="srv-box hidden" id="auth-srv-details">
         <summary>Servidor Resident ID · Avanzado</summary>
@@ -312,6 +371,14 @@
     (function () {
       "use strict";
       var OFFICIAL_CLOUD = "https://residentassist-cloud.edgargm331.workers.dev";
+      var PROV_NAMES = { google: "Google", apple: "Apple", microsoft: "Microsoft" };
+      var APP_LABELS = {
+        mg: "MG Assist", pedi: "Pedi Assist", gyo: "GyO Assist", mi: "MI Assist", cx: "Cx Assist",
+        tyo: "TyO Assist", urg: "Urg Assist", anest: "Anest Assist", uci: "UCI Assist", psiq: "Psiq Assist",
+        geri: "Geri Assist", orl: "ORL Assist", oftalmo: "Oftalmo Assist", derma: "Derma Assist",
+        radio: "Radio Assist", receta: "Recetario", enarm: "ENARM Assist", study: "Resident Study",
+        usmle: "USMLE Assist", mir: "MIR Assist", ritmo: "Ritmo"
+      };
       var $ = function (id) { return document.getElementById(id); };
       var esc = function (s) {
         return String(s == null ? "" : s)
@@ -319,19 +386,34 @@
           .replace(/"/g, "&quot;").replace(/'/g, "&#039;");
       };
 
+      function sanitizeNext(raw) {
+        var s = String(raw || "").trim();
+        if (!s || s.length > 160 || /[\r\n\0]/.test(s)) return "";
+        if (s === "/" || s === "/index.html") return "/";
+        if (/^\/apps\/[a-z0-9]{2,12}\/(?:[?#][A-Za-z0-9_=&%./-]{0,120})?$/.test(s)) return s;
+        return "";
+      }
+
       var params = new URLSearchParams(location.search);
+      var hashParams = new URLSearchParams(location.hash ? location.hash.slice(1) : "");
       var P = window.RAPlans;
       var qPlan = params.get("plan");
       var qModo = (params.get("modo") || "").toLowerCase();
+      var qNext = sanitizeNext(params.get("next") || hashParams.get("next"));
       var qInterval = (params.get("interval") || "").toLowerCase();
-      // Temporada ENARM ($899) oculta hasta revisión legal (TRASPASO.md fila 123, paso 2).
-      // Solo se aceptan intervalos month y year; season cae a month.
       if (qInterval !== "year") qInterval = "month";
       var isLocal = location.hostname === "localhost" || location.hostname === "127.0.0.1";
       var qApi = isLocal ? (params.get("api") || "").trim() : "";
 
       if ($("auth-srv-details") && (isLocal || params.get("debug") === "1")) {
         $("auth-srv-details").classList.remove("hidden");
+      }
+
+      if (qNext && $("auth-dest-pill")) {
+        var mApp = /^\/apps\/([a-z0-9]+)\//.exec(qNext);
+        var destNombre = mApp && APP_LABELS[mApp[1]] ? APP_LABELS[mApp[1]] : "tu app";
+        $("auth-dest-pill").textContent = "Al entrar irás directo a " + destNombre;
+        $("auth-dest-pill").classList.remove("hidden");
       }
 
       var selectedPlan = P ? P.resolveEffectivePlan(qPlan || "free") : "free";
@@ -374,7 +456,7 @@
         if (isPaused) {
           return {
             kind: "warn",
-            msg: "El envío de códigos por correo está en pausa temporal durante el piloto por invitación. Puedes usar hoy mismo las 21 especialidades gratis tocando «Entrar gratis sin cuenta» arriba."
+            msg: "El envío de códigos por correo está en pausa temporal. Puedes entrar con Google, Apple o Microsoft, o crear tu cuenta con PIN aquí abajo."
           };
         }
         return { kind: "danger", msg: raw || fallbackMsg || "No se pudo completar la operación." };
@@ -458,25 +540,29 @@
         });
       }
 
-      function completeAuthAndRedirect(res, desiredPlan) {
+      function completeAuthAndRedirect(res, desiredPlan, providerName) {
         if (!res || !res.user || !res.user.email) {
           setStatus("No se recibió información válida de usuario.", "danger");
           return;
         }
         var url = getCurrentBaseUrl();
         safeLsSet("ra_v1_cloud_url", url);
-        if (currentMode === "register") {
-          var nom = ($("reg-med-nombre") && $("reg-med-nombre").value.trim()) || "";
-          var tit = ($("reg-med-titulo") && $("reg-med-titulo").value.trim()) || "";
-          if (nom) {
-            safeLsSet("ra_v1_med_nombre", nom);
-            safeLsSet("tyo_medico", nom);
-          }
-          if (tit) {
-            safeLsSet("ra_v1_med_titulo_prof", tit);
-            safeLsSet("tyo_titulo_prof", tit);
-          }
+        var nom = ($("reg-med-nombre") && $("reg-med-nombre").value.trim()) || res.user.displayName || "";
+        var tit = ($("reg-med-titulo") && $("reg-med-titulo").value.trim()) || "";
+        if (nom && !localStorage.getItem("ra_v1_med_nombre")) {
+          safeLsSet("ra_v1_med_nombre", nom);
+          safeLsSet("tyo_medico", nom);
         }
+        if (currentMode === "register" && tit) {
+          safeLsSet("ra_v1_med_titulo_prof", tit);
+          safeLsSet("tyo_titulo_prof", tit);
+        }
+        safeLsSet("ra_v1_cuenta_activa", JSON.stringify({
+          email: res.user.email,
+          name: nom || "",
+          provider: providerName || ((res.user.providers && res.user.providers[0]) || "email"),
+          ts: Date.now()
+        }));
         try {
           sessionStorage.setItem("ra_v1_auth_hint", "1");
           sessionStorage.setItem("ra_v1_auth_meta", JSON.stringify({
@@ -488,7 +574,41 @@
             desiredInterval: (qInterval === "season" && desiredPlan === "enarm") ? "season" : ""
           }));
         } catch (_) {}
+        if (qNext) {
+          location.href = qNext;
+          return;
+        }
         location.href = "../";
+      }
+
+      /* Google, Apple y Microsoft (OAuth 2.0 / OIDC por redirección, sin SDKs de terceros) */
+      if ($("oauth-providers")) {
+        $("oauth-providers").addEventListener("click", function (e) {
+          var btn = e.target.closest("[data-oauth]");
+          if (!btn || !client) return;
+          var prov = btn.getAttribute("data-oauth");
+          try {
+            var base = getCurrentBaseUrl();
+            if (isLocal && base !== OFFICIAL_CLOUD) safeLsSet("ra_v1_cloud_url", base);
+            var startUrl = client.buildOauthStartUrl(prov, {
+              returnPath: "/acceso/",
+              next: qNext || "",
+              modo: currentMode
+            });
+            setStatus("Abriendo acceso con " + (PROV_NAMES[prov] || prov) + "…", "");
+            location.href = startUrl;
+          } catch (err) {
+            setStatus((err && err.message) || "No se pudo iniciar el acceso.", "danger");
+          }
+        });
+      }
+
+      if ($("btn-auth-pin-account")) {
+        $("btn-auth-pin-account").addEventListener("click", function () {
+          if (qNext) {
+            try { sessionStorage.setItem("ra_v1_post_auth_next", qNext); } catch (_) {}
+          }
+        });
       }
 
       if ($("btn-auth-srv-official")) {
@@ -536,7 +656,7 @@
           var code = $("login-otp").value.trim();
           var totp = $("login-totp").value.trim();
           client.loginVerify(email, code, totp).then(function (res) {
-            completeAuthAndRedirect(res, "");
+            completeAuthAndRedirect(res, "", "email");
           }, function (e) {
             var f = friendlyAuthError(e, "No se pudo verificar el código.");
             setStatus(f.msg, f.kind);
@@ -567,7 +687,7 @@
         try {
           getCurrentBaseUrl();
           if (!window.PublicKeyCredential) {
-            setStatus("Face ID / huella no disponible en este navegador. Usa el código por correo.", "warn");
+            setStatus("Face ID / huella no disponible en este navegador. Usa Google, Apple, Microsoft o tu correo.", "warn");
             return;
           }
           var email = $("login-email").value.trim();
@@ -592,9 +712,9 @@
               });
             });
           }).then(function (res) {
-            completeAuthAndRedirect(res, "");
+            completeAuthAndRedirect(res, "", "passkey");
           }, function (e) {
-            var f = friendlyAuthError(e, "No se pudo iniciar sesión con Face ID / huella. Usa el código por correo.");
+            var f = friendlyAuthError(e, "No se pudo iniciar sesión con Face ID / huella.");
             setStatus(f.msg, f.kind);
           });
         } catch (e) {
@@ -628,7 +748,7 @@
           var email = $("reg-email").value.trim();
           var code = $("reg-otp").value.trim();
           client.registerVerify(email, code).then(function (res) {
-            completeAuthAndRedirect(res, selectedPlan);
+            completeAuthAndRedirect(res, selectedPlan, "email");
           }, function (e) {
             var f = friendlyAuthError(e, "No se pudo completar el registro.");
             setStatus(f.msg, f.kind);
@@ -638,10 +758,41 @@
         }
       });
 
+      /* Retorno desde Google / Apple / Microsoft */
+      function handleOauthReturn() {
+        var st = hashParams.get("oauth");
+        var err = hashParams.get("oauth_error");
+        var prov = hashParams.get("provider") || "";
+        var provLabel = PROV_NAMES[prov] || "ese proveedor";
+        if (!st && !err) return;
+        try { history.replaceState(history.state, "", location.pathname + location.search); } catch (_) {}
+        if (err) {
+          if (err === "provider_disabled" || err === "server_not_ready") {
+            setStatus("El acceso con " + provLabel + " estará activo en cuanto se configuren sus llaves en Cloudflare. Mientras tanto, puedes crear tu cuenta con PIN aquí abajo o entrar con tu correo.", "warn");
+          } else if (err === "cancelled") {
+            setStatus("Cancelaste el acceso con " + provLabel + ". Puedes intentarlo otra vez o elegir otra opción.", "warn");
+          } else if (err === "email_unverified") {
+            setStatus("Tu cuenta de " + provLabel + " no tiene el correo verificado. Verifícalo o crea tu cuenta con PIN aquí abajo.", "danger");
+          } else {
+            setStatus("No se pudo completar el inicio de sesión con " + provLabel + ". Intenta de nuevo.", "danger");
+          }
+          return;
+        }
+        if (st === "ok" && client) {
+          setStatus("Verificando tu sesión con " + provLabel + "…", "");
+          client.refreshSession().then(function (res) {
+            completeAuthAndRedirect(res, currentMode === "register" ? selectedPlan : "", prov);
+          }, function () {
+            setStatus("No pudimos confirmar tu sesión con " + provLabel + ". Revisa que las cookies estén permitidas e intenta de nuevo.", "danger");
+          });
+        }
+      }
+
       applyTheme(document.documentElement.dataset.initTheme !== "light", false);
       renderRegPlanPicker();
       renderPlanPreview();
       setAuthTab(currentMode);
+      handleOauthReturn();
     })();
   </script>
 </body>

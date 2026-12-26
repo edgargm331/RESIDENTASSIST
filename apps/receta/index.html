@@ -13,9 +13,9 @@
   <link rel="preload" as="script" href="../../core/ra-cloud-1.0.js" />
   <link rel="preload" as="script" href="../../core/ra-fhir-r4-1.0.js" />
   <link rel="preload" as="script" href="../../core/ra-qr-1.0.js" />
-  <link rel="preload" as="script" href="./catalogo.js?v=1.71" />
-  <link rel="preload" as="script" href="./plantillas.js?v=1.71" />
-  <link rel="preload" as="script" href="./principal.js?v=1.71" />
+  <link rel="preload" as="script" href="./catalogo.js?v=1.72" />
+  <link rel="preload" as="script" href="./plantillas.js?v=1.72" />
+  <link rel="preload" as="script" href="./principal.js?v=1.72" />
   <meta name="theme-color" content="#0b0b0c" id="meta-theme-color" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -627,7 +627,7 @@
     }
   </style>
   <link rel="stylesheet" href="../../core/ra-ds-1.0.css" />
-  <link rel="stylesheet" href="./principal.css?v=1.71" />
+  <link rel="stylesheet" href="./principal.css?v=1.72" />
 </head>
 <body>
   <script>/* v1.70 · el tema, desde el primer pintado */ document.body.classList.toggle("dark", document.documentElement.dataset.initTheme !== "light");</script>
@@ -655,7 +655,7 @@
       <div class="brand-left">
         <a href="../../" class="back-hub" aria-label="Volver al Hub de Resident Assist"><svg class="ic"><use href="#i-back"/></svg></a>
         <div class="brand-title">
-          <h1>Recetario <span class="spec-pill">v1.71</span></h1>
+          <h1>Recetario <span class="spec-pill">v1.72</span></h1>
           <span class="brand-sub" id="hdr-med-sub">Offline · Sesión cifrada · Sin IA</span>
         </div>
       </div>
@@ -2042,9 +2042,9 @@
   <script src="../../core/ra-cloud-1.0.js"></script>
   <script src="../../core/ra-fhir-r4-1.0.js"></script>
   <script src="../../core/ra-qr-1.0.js"></script>
-  <script src="./catalogo.js?v=1.71"></script>
-  <script src="./plantillas.js?v=1.71"></script>
-  <script src="./principal.js?v=1.71"></script>
+  <script src="./catalogo.js?v=1.72"></script>
+  <script src="./plantillas.js?v=1.72"></script>
+  <script src="./principal.js?v=1.72"></script>
   <!-- v1.62: ../../core/ra-cie10-1.0.js y ./jspdf.umd.min.js se cargan bajo demanda (cargarCie10 / cargarJsPdf) -->
   <script>
     (function () {
@@ -9808,7 +9808,7 @@
         return new Promise((listo, falla) => {
           if (raCargarPruebas.listo) { listo(); return; } /* solo lo que cargó este mismo onload */
           const s = document.createElement("script");
-          s.src = "./selftest.js?v=1.71";
+          s.src = "./selftest.js?v=1.72";
           s.onload = () => { raCargarPruebas.listo = true; listo(); };
           s.onerror = () => {
             const msj = "No se pudo cargar el autodiagnóstico (selftest.js). Abre la app con internet una vez para guardarlo sin conexión.";
@@ -9865,8 +9865,40 @@
         }));
         return statePacientes.map((p, i) => ({ p, i, u: t.get(p.id) || "", dx: dx.get(p.id) || "" })).sort((a, b) => (a.u < b.u ? 1 : a.u > b.u ? -1 : a.i - b.i)).slice(0, n);
       };
+      const OFFICIAL_CLOUD_URL = "https://residentassist-cloud.edgargm331.workers.dev";
+      const prCloudUrl = () => {
+        const isLocal = location.hostname === "localhost" || location.hostname === "127.0.0.1";
+        const qApi = isLocal ? (new URLSearchParams(location.search).get("api") || "").trim() : "";
+        let saved = "";
+        try { saved = String(localStorage.getItem("ra_v1_cloud_url") || "").trim(); } catch (_) {}
+        return qApi || (isLocal ? saved : "") || OFFICIAL_CLOUD_URL;
+      };
+      const prCuentaNube = () => {
+        try {
+          const d = JSON.parse(localStorage.getItem("ra_v1_cuenta_activa") || "null");
+          return d && d.email ? d : null;
+        } catch (_) { return null; }
+      };
       const prBase = {
         esc, toast: showToast, confirmar: appConfirm, setTab, renderAll, actividad: touchActivity, atenderKey: ATENDER_KEY,
+        cuentaNube: prCuentaNube,
+        oauthUrl: (prov, extra) => {
+          if (!window.RACloud || typeof window.RACloud.createClient !== "function") return "";
+          const base = prCloudUrl();
+          if ((location.hostname === "localhost" || location.hostname === "127.0.0.1") && base !== OFFICIAL_CLOUD_URL) safeSet("ra_v1_cloud_url", base);
+          return window.RACloud.createClient({ baseUrl: base }).buildOauthStartUrl(prov, Object.assign({ returnPath: "/apps/receta/" }, extra || {}));
+        },
+        completarOauth: async (prov) => {
+          if (!window.RACloud || typeof window.RACloud.createClient !== "function") throw new Error("RACloud no disponible");
+          const cli = window.RACloud.createClient({ baseUrl: prCloudUrl() });
+          const res = await cli.refreshSession();
+          if (!res || !res.user || !res.user.email) throw new Error("Sesión no confirmada");
+          const u = { email: res.user.email, name: res.user.displayName || "", provider: prov || ((res.user.providers && res.user.providers[0]) || "email"), ts: Date.now() };
+          safeSet("ra_v1_cuenta_activa", JSON.stringify(u));
+          if (u.name && !localStorage.getItem(MK("med_nombre"))) { safeSet(MK("med_nombre"), u.name); loadMedicoUi(); }
+          try { sessionStorage.setItem("ra_v1_auth_hint", "1"); } catch (_) {}
+          return u;
+        },
         abierta: () => !!vaultDek, hayCuenta: () => !!localStorage.getItem(RK("boveda")), bloquear: () => { lockVault("Sesión cerrada"); showToast("Sesión cerrada."); },
         hayPendiente: () => !!(accionHashPending || importHashPending || notaHashPending || readInbox().ok || readNotaInbox().ok || readHcInbox().ok),
         /* v1.69 · lo que mandó una especialidad y no se recibió sigue a la vista en Inicio, hasta que caduca */

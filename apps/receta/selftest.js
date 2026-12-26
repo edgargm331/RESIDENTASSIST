@@ -2217,6 +2217,11 @@ window.RA_SELFTEST["receta"] = function (__raAmbito) {
           const css = [...document.styleSheets].filter((sh) => /principal\.css/.test(sh.href || "")).flatMap((sh) => { try { return [...sh.cssRules].map((r) => r.cssText); } catch (_) { return []; } }).join(" ");
           return !css || (/pr-ini-grid/.test(css) && /pr-c-grid/.test(css) && /pr-mas-grid/.test(css) && /pr-nav-brand/.test(css));
         });
+        t("190. v1.72 Acceso obligatorio: Google, Apple y Microsoft en RACloud y sin puerta «Usar las apps sin entrar»", () => {
+          const cli = window.RACloud && window.RACloud.createClient({ baseUrl: "https://residentassist-cloud.edgargm331.workers.dev" });
+          return !document.querySelector(".pr-afuera") && !!cli && typeof cli.buildOauthStartUrl === "function" &&
+            ["google", "apple", "microsoft"].every((p) => cli.buildOauthStartUrl(p, { returnPath: "/apps/receta/" }).includes("/v1/auth/oauth/" + p + "/start"));
+        });
         const passCount = res.filter((x) => x.pass).length;
         const fails = res.filter((x) => !x.pass).map((x) => x.name);
         $("selftest-output").innerHTML = fails.length === 0

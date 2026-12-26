@@ -208,10 +208,10 @@
           <h1>Tu compañero de estudio y <span class="oro">guardia.</span></h1>
           <p class="hero-sub">15 especialidades, preparación para el ENARM, recetas y expediente en tu teléfono. Ábrelo una vez con internet y sigue funcionando cuando el hospital se queda sin señal.</p>
           <div class="cta-row">
-            <a class="btn btn-primary" id="cta-hero-diag" href="../diagnostico/">Haz las 5 de hoy <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-            <a class="btn" id="cta-hero-offline" href="../">Abrir las apps</a>
+            <a class="btn btn-primary" id="cta-hero-register" href="../acceso/?modo=registro">Crear cuenta gratis <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="btn" id="cta-hero-login" href="../acceso/?modo=login">Iniciar sesión</a>
           </div>
-          <p class="cta-nota">Gratis y sin registro. ¿Quieres guardar tu avance? <a id="cta-hero-register" href="../acceso/?modo=registro">Crea tu cuenta</a> o <a id="cta-hero-login" href="../acceso/?modo=login">inicia sesión</a>.</p>
+          <p class="cta-nota">Entra con Google, Apple, Microsoft, correo o PIN. ¿Quieres probar antes? <a id="cta-hero-diag" href="../diagnostico/">Haz las 5 de hoy</a>.</p>
         </div>
         <div class="tels">
           <div class="tel"><img class="solo-oscuro" src="../img/pantallas/hub-oscuro.webp" alt="Pantalla de inicio de Resident Assist con tus apps" width="390" height="844" /><img class="solo-claro" src="../img/pantallas/hub-claro.webp" alt="Pantalla de inicio de Resident Assist con tus apps" width="390" height="844" loading="lazy" /></div>
@@ -294,7 +294,6 @@
     </div>
     <div class="foot-links">
       <a href="../diagnostico/">Las 5 de hoy</a>
-      <a href="../">Abrir las apps</a>
       <a href="../acceso/?modo=login">Iniciar sesión</a>
       <a href="../acceso/?modo=registro">Crear cuenta</a>
       <a href="../citas/">Citas en línea</a>
@@ -344,7 +343,7 @@
           var priceTxt = P.formatPrice(p.id, interval);
           var ctaHref = "../acceso/?modo=registro&plan=" + esc(p.id) + (interval === "season" && p.seasonMxn ? "&interval=season" : "");
           var ctaHtml = p.id === "free"
-            ? '<a class="btn btn-primary btn-sm" href="../acceso/?modo=registro&plan=free" data-plan-cta="free">Crear cuenta gratis</a><a class="btn btn-sm" href="../">Entrar sin cuenta</a>'
+            ? '<a class="btn btn-primary btn-sm" href="../acceso/?modo=registro&plan=free" data-plan-cta="free">Crear cuenta gratis</a>'
             : '<a class="btn btn-primary btn-sm" href="' + ctaHref + '" data-plan-cta="' + esc(p.id) + '">' + (interval === "season" && p.seasonMxn ? "Elegir Pase Temporada ($899)" : ("Elegir " + esc(p.name))) + '</a>';
           var capItems = caps.map(function (c) {
             return '<li><span class="p-dot' + (c.unlocked ? "" : " lock") + '">' + (c.unlocked ? "✓" : "·") + '</span><span style="' + (c.unlocked ? "" : "opacity:0.8") + '">' + esc(c.title) + '</span></li>';

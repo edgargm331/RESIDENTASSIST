@@ -228,9 +228,23 @@ body.pr-reg #vault-create-card { display: none !important; }
 .pr-lugar b { color: var(--text); }
 .pr-ligas { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; margin-top: 18px; }
 .pr-ligas .pr-liga { min-height: 44px; display: flex; align-items: center; text-align: left; }
-/* Con la sesión cerrada, las calculadoras se usan sin PIN */
-.pr-afuera { display: none; align-items: center; }
-body.pr-on:not(.pr-abierta) .pr-afuera { display: flex; }
+/* Acceso con Google, Apple y Microsoft en el registro */
+.pr-oauth { display: flex; flex-direction: column; gap: 9px; margin-top: 16px; }
+.pr-oauth-btn {
+  display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 48px;
+  padding: 10px 16px; border: 1px solid var(--line-2); border-radius: 15px; background: var(--card);
+  color: var(--text); font-size: 14.5px; font-weight: 650; box-shadow: var(--pr-elev);
+  transition: border-color 0.16s ease, background-color 0.15s ease, transform 0.12s ease;
+}
+.pr-oauth-btn:hover { border-color: var(--gold-line); background: var(--tint-1); }
+.pr-oauth-btn:active { background: var(--tint-2); transform: scale(0.99); }
+.pr-oauth-btn svg { width: 19px; height: 19px; flex: none; display: block; }
+.pr-sep { display: flex; align-items: center; gap: 12px; margin: 16px 0 4px; color: var(--muted); font-size: 12.5px; font-weight: 550; }
+.pr-sep::before, .pr-sep::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.pr-oauth-msg { margin-top: 14px; padding: 11px 14px; border-radius: 14px; border: 1px solid var(--line-2); background: var(--card); font-size: 13.5px; line-height: 1.45; color: var(--text-2); }
+.pr-oauth-msg.ok { background: var(--ok-bg); border-color: var(--ok-line); color: var(--ok-ink); }
+.pr-oauth-msg.warn { background: var(--warn-bg); border-color: var(--warn-line); color: var(--warn-ink); }
+.pr-oauth-msg.danger { background: var(--danger-bg); border-color: var(--danger-line); color: var(--danger-ink); }
 
 /* ---------- Capas: consulta, app dentro de la página y hojas ---------- */
 .pr-capa {
@@ -307,7 +321,6 @@ body.pr-on #pr-panel { display: flex; }
   body.pr-reg .pr-registro:has(.pr-rej) { max-width: 660px; }
   body.pr-reg .pr-registro > div { padding: 36px 40px 38px; border: 1px solid var(--line); border-radius: 28px; background: var(--card); box-shadow: var(--pr-elev-hi); }
   body.pr-on:not(.pr-abierta) #vault-unlock-card { margin-top: 9vh; }
-  body.pr-on:not(.pr-abierta) .pr-afuera { justify-content: center; }
   body.pr-on.pr-abierta .app-header { background: transparent; border-bottom: 0; -webkit-backdrop-filter: none; backdrop-filter: none; }
   body.pr-on.pr-abierta .app-header-in { max-width: 1120px; width: 100%; margin: 0 auto; padding-top: 16px; padding-bottom: 6px; }
   body.pr-on.pr-abierta main { max-width: 1120px; width: 100%; margin-left: auto; margin-right: auto; padding-top: 10px; padding-bottom: 52px; }

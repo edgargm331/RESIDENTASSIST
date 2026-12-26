@@ -1,4 +1,4 @@
-# Página principal (Recetario v1.71 + Hub v0.45)
+# Página principal y acceso obligatorio (Recetario v1.72 + Hub v0.46)
 
 **Qué pidió el médico (24 y 25 dic 2026):** una página principal hecha con el Recetario, que pida registrarse y decir si eres médico general, residente o estudiante; con el Expediente a la mano y la app de tu especialidad ahí mismo, que se pueda cambiar cuando quieras, «de una manera fluida y sin trabas»; y simplificarla para usuarios nuevos sin perder funcionalidad ni calidad. Vio la maqueta y respondió «IMPLEMENTALO».
 
@@ -10,7 +10,8 @@
 | Residente | Próxima guardia (Ritmo o TyO), «Nueva consulta», acceso directo a su app («Abrir …»), buscar, guía rápida la primera vez, sus pacientes, seis herramientas | Citas en Inicio (siguen en «Más») |
 | Estudiante | «Las 5 de hoy», acceso directo a su rotación («Abrir …»), guía rápida la primera vez, tres casos ficticios, ENARM y Study, seis herramientas | Recetar, referir, consentimientos, agenda y caja |
 
-- **Registro en tres pasos:** quién eres → especialidad → nombre y PIN (cédula opcional). No pide correo: la cuenta es la bóveda cifrada de siempre y queda en el teléfono. El código de recuperación trae botón «Copiar código» para guardarlo sin transcribirlo a mano.
+- **Acceso obligatorio (v1.72 / Hub v0.46):** nadie entra al Hub (`/`) ni a ninguna de las 21 apps (`/apps/*/`) sin iniciar sesión o crear cuenta. Se ofrecen **Google, Apple y Microsoft** (OAuth 2.0 / OIDC por redirección vía `residentassist-cloud v1.6.0`, sin SDKs externos y con CSP intacta), correo/Face ID y creación de cuenta cifrada con PIN en este equipo. Solo permanecen públicas `/inicio/`, `/citas/` (para pacientes), `/diagnostico/` (`/las5/`), `/r1/` y `/sin-senal/`. Guía de activación de llaves: [GUIA-OAUTH-GOOGLE-APPLE-MICROSOFT.md](GUIA-OAUTH-GOOGLE-APPLE-MICROSOFT.md).
+- **Registro en tres pasos:** quién eres → especialidad → nombre y PIN (cédula opcional). Si entraste con Google, Apple o Microsoft, tu nombre llega prellenado y el PIN cifra tu expediente localmente en el teléfono. El código de recuperación trae botón «Copiar código» para guardarlo sin transcribirlo a mano.
 - **Inicio directo a tu especialidad y guía para nuevos:** tarjeta visible «Abrir <App>» justo debajo de la acción principal, bloque «Primeros pasos» que se oculta en un toque («Entendido») o al registrar el primer paciente, y «Cómo funciona esta página» siempre disponible en «Más».
 - **Alta rápida de paciente sin saturar:** muestra las 4 alergias más frecuentes (penicilinas, cefalosporinas, sulfas, AINEs) y agrupa las otras 14 clases + alergia libre en «Otras 14 alergias», conservando íntegras todas las alertas RIS.
 - **Consulta compacta:** paciente y alergia arriba, bloque compacto de tu app (abrir completa, cambiar de especialidad y seis accesos rápidos), nota con pistas claras, diagnóstico (CIE-10), plan y guardar. Dentro de la app, botón claro «‹ Consulta» o «‹ Inicio». «Guardar y recetar» sigue en la receta de siempre.
@@ -43,7 +44,8 @@ Las seis de cada app están en `ES`, al inicio de `principal.js`: nombre y selec
 | `ra_v1_principal_guia` | `1` si ya cerró el bloque «Primeros pasos» de Inicio |
 | `ra_v1_principal_invitada` | `1` si a una cuenta de antes ya se le ofreció la página principal (sale una sola vez) |
 | `ra_v1_receta_consulta` | Consultas a medias, cifradas con la llave de la cuenta |
-| `ra_v1_hub_casa_skip` | `1` si dijo «Ahora no» en el Hub |
+| `ra_v1_cuenta_activa` | Sesión no secreta tras Google/Apple/Microsoft o correo (`email`, `name`, `provider`, `ts`); permite abrir las apps sin internet tras iniciar sesión (cero tokens) |
+| `ra_v1_hub_casa_skip` | `1` si dijo «Ahora no» al aviso «Estrena tu página principal» (solo cuentas previas) |
 | `sessionStorage["ra_v1_hub_apps"]` | Esta pestaña salió al catálogo; el Hub no la regresa |
 
 ### Direcciones

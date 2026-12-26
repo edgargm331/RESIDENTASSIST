@@ -177,6 +177,32 @@
     }
 
     function health() { return rawRequest("GET", "/v1/health", undefined, { noAuth: true }); }
+    function getAuthProviders() { return rawRequest("GET", "/v1/auth/providers", undefined, { noAuth: true }); }
+    function buildOauthStartUrl(provider, o) {
+      var p = String(provider || "").toLowerCase();
+      if (p !== "google" && p !== "apple" && p !== "microsoft") {
+        throw new Error("Proveedor no soportado.");
+      }
+      if (!baseUrl) throw new Error("Configura primero la URL del servidor nube.");
+      o = o || {};
+      var q = [];
+      if (o.returnPath === "/acceso/" || o.returnPath === "/apps/receta/") {
+        q.push("return=" + encodeURIComponent(o.returnPath));
+      }
+      if (o.next && /^\/(?:apps\/[a-z0-9]{2,12}\/(?:[?#][A-Za-z0-9_=&%./-]{0,120})?)?$/.test(String(o.next))) {
+        q.push("next=" + encodeURIComponent(String(o.next)));
+      }
+      if (o.rol === "general" || o.rol === "residente" || o.rol === "estudiante") {
+        q.push("rol=" + encodeURIComponent(o.rol));
+      }
+      if (o.esp && /^[a-z]{2,10}$/.test(String(o.esp))) {
+        q.push("esp=" + encodeURIComponent(String(o.esp)));
+      }
+      if (o.modo === "registro" || o.modo === "login") {
+        q.push("modo=" + encodeURIComponent(o.modo));
+      }
+      return baseUrl + "/v1/auth/oauth/" + p + "/start" + (q.length ? "?" + q.join("&") : "");
+    }
     function registerStart(email) { return rawRequest("POST", "/v1/auth/register/start", { email: email }, { noAuth: true }); }
     function registerVerify(email, code) {
       return rawRequest("POST", "/v1/auth/register/verify", { email: email, code: code, deviceId: deviceId }, { noAuth: true }).then(applyAuthResponse);
@@ -397,6 +423,8 @@
       setSession: setSession,
       clearSession: clearSession,
       health: health,
+      getAuthProviders: getAuthProviders,
+      buildOauthStartUrl: buildOauthStartUrl,
       registerStart: registerStart,
       registerVerify: registerVerify,
       loginStart: loginStart,

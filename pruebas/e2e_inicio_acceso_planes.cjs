@@ -51,30 +51,42 @@ async function sendStripeWebhook(event) {
       txtMonth: (document.getElementById("landing-plans-grid") || {}).textContent || "",
       ctaReg: (document.getElementById("cta-hero-register") || {}).getAttribute("href"),
       ctaLog: (document.getElementById("cta-hero-login") || {}).getAttribute("href"),
-      ctaOff: (document.getElementById("cta-hero-offline") || {}).getAttribute("href")
+      ctaDiag: (document.getElementById("cta-hero-diag") || {}).getAttribute("href"),
+      ctaOff: document.getElementById("cta-hero-offline")
     }));
     await pInit.click("#btn-bill-year");
     const txtYear = await pInit.textContent("#landing-plans-grid");
     ok(
-      "/inicio/ carga offline (0 red, 0 localStorage), muestra 4 planes MXN y alterna Mensual/Anual",
+      "/inicio/ carga offline (0 red, 0 localStorage), muestra 4 planes MXN, alterna Mensual/Anual y sin botón de entrar sin cuenta",
       cloudInit === 0 && lsInit.length === 0 && cardsInit.count === 4 &&
         /\$199 MXN\/mes/.test(cardsInit.txtMonth) && /\$4,490 MXN\/año/.test(txtYear) &&
-        cardsInit.ctaReg === "../acceso/?modo=registro" && cardsInit.ctaLog === "../acceso/?modo=login" && cardsInit.ctaOff === "../",
+        cardsInit.ctaReg === "../acceso/?modo=registro" && cardsInit.ctaLog === "../acceso/?modo=login" &&
+        cardsInit.ctaDiag === "../diagnostico/" && !cardsInit.ctaOff,
       `cards=${cardsInit.count}, ls=${lsInit.length}`
     );
 
-    // 2. Acceso /acceso/: 0 red y 0 localStorage al abrir, entrada offline sin cuenta -> Hub free
+    // 2. Acceso /acceso/: 0 red y 0 localStorage al abrir, ofrece Google/Apple/Microsoft + PIN, sin botón offline bypass
     const pAccOff = await ctx1.newPage();
     pAccOff.on("pageerror", (e) => errs.push("accesoOff: " + e.message));
     let cloudAccBoot = 0;
     pAccOff.on("request", (q) => { if (q.url().startsWith(CLOUD)) cloudAccBoot++; });
     await pAccOff.goto(BASE + "/acceso/", { waitUntil: "networkidle" });
     const lsAccBoot = await pAccOff.evaluate(() => Object.keys(localStorage));
-    await Promise.all([
-      pAccOff.waitForURL(BASE + "/"),
-      pAccOff.click("#btn-auth-offline")
-    ]);
-    await pAccOff.waitForLoadState("networkidle");
+    const accUi = await pAccOff.evaluate(() => ({
+      oauth: [...document.querySelectorAll("[data-oauth]")].map((b) => b.getAttribute("data-oauth")),
+      pinLink: (document.getElementById("btn-auth-pin-account") || {}).getAttribute("href"),
+      offlineBypass: !!document.getElementById("btn-auth-offline")
+    }));
+    ok(
+      "/acceso/ carga sin red ni localStorage, ofrece Google, Apple, Microsoft y cuenta con PIN, sin bypass sin cuenta",
+      cloudAccBoot === 0 && lsAccBoot.length === 0 &&
+        accUi.oauth.join(",") === "google,apple,microsoft" &&
+        accUi.pinLink === "../apps/receta/#registro" && !accUi.offlineBypass,
+      JSON.stringify(accUi)
+    );
+
+    // 2B. Hub v0.46 autenticado (vista clásica de _pw.cjs): capacidades y vista previa sin bypass
+    await pAccOff.goto(BASE + "/", { waitUntil: "networkidle" });
     const offStats = await pAccOff.evaluate(() => ({
       pill: (document.getElementById("hub-plan-pill") || {}).textContent || "",
       unlocked: document.querySelectorAll('#plan-capabilities-grid [data-cap-state="unlocked"]').length,
@@ -93,8 +105,8 @@ async function sendStripeWebhook(event) {
     const recCount = await pAccOff.evaluate(() => document.querySelectorAll("#spec-grid [data-launch]").length);
     await pAccOff.click('#filter-pills [data-filter="all"]');
     ok(
-      "/acceso/ offline entra a Hub v0.45 (2/6 desbloqueadas, vista previa no omite candado, filtro Para mi plan funciona)",
-      cloudAccBoot === 0 && lsAccBoot.length === 0 && offStats.unlocked === 2 && offStats.locked === 4 &&
+      "Hub v0.46 autenticado (2/6 desbloqueadas, vista previa no omite candado, filtro Para mi plan funciona)",
+      offStats.unlocked === 2 && offStats.locked === 4 &&
         offStats.lsCloud.length === 0 && offStats.launches === 21 && unlockedAfterPreview === 2 &&
         /ENARM Pro/.test(lockMsg) && recCount === 6,
       `off=${JSON.stringify(offStats)}, recCount=${recCount}`
@@ -234,12 +246,17 @@ async function sendStripeWebhook(event) {
       JSON.stringify(stPastDue)
     );
 
-    // 5. Cierre de sesion desde Hub limpia hint e interfaz
+    // 5. Cierre de sesion desde Hub limpia hint, cuenta activa y vuelve a la puerta de acceso obligatoria
     await irA(page, 'mas');
     await page.click("#btn-hub-logout");
-    await page.waitForFunction(() => /Sin cuenta/.test((document.getElementById("hub-session-lbl") || {}).textContent || ""), null, { timeout: 6000 });
-    const loggedOutHint = await page.evaluate(() => sessionStorage.getItem("ra_v1_auth_hint"));
-    ok("Cerrar sesion desde barra del Hub limpia ra_v1_auth_hint y vuelve a Modo offline local", loggedOutHint === null);
+    await page.waitForFunction(() => document.documentElement.dataset.sinCuenta === "1", null, { timeout: 6000 });
+    const loggedOutState = await page.evaluate(() => ({
+      hint: sessionStorage.getItem("ra_v1_auth_hint"),
+      cuenta: localStorage.getItem("ra_v1_cuenta_activa"),
+      sinCuenta: document.documentElement.dataset.sinCuenta
+    }));
+    ok("Cerrar sesion desde barra del Hub limpia hint/cuenta y vuelve a la puerta de acceso obligatoria",
+      loggedOutState.hint === null && loggedOutState.cuenta === null && loggedOutState.sinCuenta === "1", JSON.stringify(loggedOutState));
 
     // 5B. Iniciar sesion con cuenta existente en /acceso/?modo=login -> OTP -> rehidratacion HttpOnly en /
     await page.goto(BASE + "/acceso/?modo=login&api=" + encodeURIComponent(CLOUD), { waitUntil: "networkidle" });
